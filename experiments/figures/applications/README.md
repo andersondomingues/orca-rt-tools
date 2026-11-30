@@ -2,11 +2,11 @@
 
 One picture per application with one period that the paper simulates in RTL (20 applications: APP-SYN, APP-SYN-W, APP-CAR-V and the 17 applications of the STR2RTS benchmark). The paper shows three of them (APP-SYN, APP-CAR-V and APP-FFT); this directory has all of them, as PDF and as PNG.
 
-Each picture has three panels:
+Each picture has three panels and a legend:
 
-- **(i) Mapping.** The mesh, with tile (x, y) at column x and row y. A tile lists its tasks in dispatch order or, when they do not fit, their number. The values beside the mesh are the clock f of the RTL run, the phase T, the response bound R_bound and the end-to-end deadline D.
-- **(ii) Task graph.** One dot per task and one line per edge. The color of a task is the color of its PE in the mapping.
-- **(iii) Phases of one iteration.** The phase model of the analysis for one iteration from its release, with one row per PE. A colored bar spans S(v) to F(v) of a task in its phase n(v). A gray bar spans the same sequence of the PE in the other phases, where it serves other iterations. Each arrow is a packet between PEs, from its injection instant of the link schedule to the end of its occupancy. The black line marks R_bound and the red line marks D.
+- **(i) Mapping.** Each tile of the mesh is a PE, at column x and row y, with its color. A tile lists its tasks in dispatch order; the tasks T001, T002, ... of the STR2RTS applications appear by their numbers, and a tile with many tasks gives their count in parentheses. The values beside the mesh are the clock f of the RTL run, the phase T, the response bound R_bound and the end-to-end deadline D.
+- **(ii) Task graph.** One dot per task, with the color of its PE. A solid edge joins tasks on distinct PEs, so its message is a packet over the links of the NoC. A dashed edge joins tasks on one PE, which exchange the message in local memory. Applications with at most 30 tasks carry the name of each task.
+- **(iii) Phases of one iteration.** The phase model of the analysis for one iteration, with one row per PE and the time from the release of the iteration in milliseconds. A colored bar spans S(v) to F(v) of a task in its phase n(v). A new iteration starts every phase T, so the iterations overlap as in a pipeline: the gray bars are the same tasks of the PE in the other phases, where they serve the iterations released before and after. Each arrow is a packet over the NoC links, from its injection instant at the source PE to the end of its occupancy at the target PE. The black line marks R_bound and the red line marks D.
 
 APP-CAR and the APP-ENG workloads have several periods, so their schedule repeats over a hyperperiod and they have no picture here.
 
