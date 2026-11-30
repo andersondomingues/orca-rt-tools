@@ -2,6 +2,13 @@
 clock, simulated time, wall time of vsim, complete iterations and every check of the run against the
 phase model. Writes summary.json and summary.md next to this file.
 
+The response of a run counts from the release request of the log. `release_offset_cycles` (metrics.json,
+packets.release_offset_cycles of rttools.paper.rtlapp) is the time from that request to the release of the
+model, a multiple of the period from reset: 0 for the runs whose first release is at a multiple of the period,
+half a period for APP-DES and APP-FIRBANK (T = 2 ms, first release at 3 ms). `response_max_model_ms` is the
+largest response less this offset, the response from the release of the model, and
+`r_bound_above_response_percent` is R_bound above it; for the other runs it equals `response_max_ms`.
+
     python summary.py
 """
 from __future__ import annotations
@@ -30,6 +37,8 @@ def run_row(d, previous=None):
             if k:
                 wall = int(k.group(1) or 0) * 3600 + int(k.group(2)) * 60 + float(k.group(3))
     r, cw, tt, pc = m["responses"], m["cpu_windows"], m["tt"], m["phase_conformance"]
+    offset = m["packets"].get("release_offset_cycles", 0)
+    model_max = r["max_cycles"] - offset
     mesh = re.search(r"mesh=(\d+x\d+)", open(os.path.join(d, "RUN_INFO")).read()).group(1)
     pes = cw["pes"]
     row = {
@@ -40,6 +49,9 @@ def run_row(d, previous=None):
         "releases": m["releases"]["count"], "complete_iterations": r["complete"],
         "r_bound_ms": m["model"]["response_bound"]["ms"], "deadline_ms": m["model"]["deadline"]["ms"],
         "response_max_ms": r["max_ms"], "responses_above_r_bound": r["above_bound"],
+        "release_offset_cycles": offset,
+        "response_max_model_ms": round(model_max / m["model"]["clock_hz"] * 1e3, 9),
+        "r_bound_above_response_percent": 100 * (m["model"]["response_bound"]["cycles"] - model_max) / model_max,
         "responses_above_deadline": r["above_deadline"],
         "cpu_pes": len(pes), "cpu_pes_mean_above_estimate": sum(p["mean"] > p["estimated"] for p in pes.values()),
         "cpu_phases_above_estimate": sum(p["phases_above_estimate"] for p in pes.values()),
@@ -79,7 +91,10 @@ def main():
         f.write("\n")
     cols = [("mesh", "Mesh"), ("clock_hz", "F_CLK (MHz)"), ("costs", "Costs of the table"), ("ram_bytes", "RAM (B)"),
             ("sim_ms", "Simulated (ms)"), ("vsim_wall_s", "vsim wall (s)"), ("complete_iterations", "Iterations"),
-            ("response_max_ms", "Largest response (ms)"), ("r_bound_ms", "R_bound (ms)"), ("deadline_ms", "D (ms)"),
+            ("response_max_ms", "Largest response (ms)"), ("release_offset_cycles", "Release offset (cycles)"),
+            ("response_max_model_ms", "Largest response from the release of the model (ms)"),
+            ("r_bound_ms", "R_bound (ms)"), ("r_bound_above_response_percent", "R_bound above it (%)"),
+            ("deadline_ms", "D (ms)"),
             ("cpu_smallest_margin_percent", "Smallest CPU margin of a phase (%)"),
             ("packets_between_pes", "Packets"), ("packets_late", "Late"),
             ("packet_slack_min_cycles", "Smallest packet slack (cycles)"), ("jobs_after_F", "Jobs after F"),
@@ -89,6 +104,8 @@ def main():
     def cell(k, v):
         if k == "clock_hz":
             return f"{v / 1e6:.3f}"
+        if k == "r_bound_above_response_percent":
+            return f"{v:.2f}"
         if isinstance(v, float):
             return f"{v:.4f}" if k.endswith("_ms") else f"{v:.1f}"
         return "-" if v is None else str(v)
