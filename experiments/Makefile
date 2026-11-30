@@ -1,6 +1,6 @@
 # Pipelines, each checked against its stored reference:
 #   make          every directory of DIRS (exp23 and figures: stored log of
-#                 run E, and exp23 check-run: runs TG, TH, UG, UH, VG and VH; zll: GHDL testbench of the NoC, about 30 s; car-v:
+#                 run E, and exp23 check-run: runs TG, TH, UG, UH, VG and VH; zll: testbench of the NoC (Questa or GHDL, SIM=questa|ghdl), about 1 min; car-v:
 #                 generation of CAR-V and its analysis flow, seconds; car-full:
 #                 CAR with four periods and two cycles, general phase model,
 #                 about 10 s; wcet: static t(v) against the stored runs H and
@@ -11,6 +11,7 @@
 
 PYTHON ?= python3
 GHDL   ?= ghdl
+SIM    ?= auto
 DIRS   := ch7 exp23 figures zll car-v car-full wcet
 DIRS   += ch6# anon:drop-line
 # multiapp: CAR-V and application E on one NoC (rttools.multiapp), about 20 s
@@ -33,7 +34,7 @@ all: $(DIRS)
 
 # exp23: also the stored runs TG, TH, UG, UH, VG and VH of the release by tick (check-run)
 $(DIRS):
-	$(MAKE) -C $@ PYTHON=$(PYTHON) GHDL=$(GHDL) $(if $(filter exp23,$@),all check-run)
+	$(MAKE) -C $@ PYTHON=$(PYTHON) GHDL=$(GHDL) SIM=$(SIM) $(if $(filter exp23,$@),all check-run)
 
 # ablation reads the job tables of the runs (beta of the runs) that these directories build
 ablation: exp23 wcet multiapp car-v-rtl

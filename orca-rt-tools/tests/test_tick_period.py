@@ -141,10 +141,10 @@ def test_log_with_one_release_fails_without_error(tmp_path):
     assert "1 releases;" in r.stdout and "dispatch spacing none" in r.stdout and "FAIL" in r.stdout
 
 
-@pytest.mark.skipif(shutil.which("ghdl") is None, reason="ghdl ausente")
+@pytest.mark.skipif(shutil.which("vsim") is None and shutil.which("ghdl") is None, reason="vsim e ghdl ausentes")
 @pytest.mark.parametrize("variant", ["code", "ctc_plus_one"])
 def test_rtl_timer1_period(variant, tmp_path):
-    """GHDL on peripherals_minimal.vhd with the TIMER1CTC of hal.c: the
+    """Questa or GHDL on peripherals_minimal.vhd with the TIMER1CTC of hal.c: the
     measured tick equals the release period T x F_CLK; with TIMER1CTC + 1
     (the expression without - 1), it lasts 16 cycles more."""
     _, out = run("code")

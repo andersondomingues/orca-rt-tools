@@ -3,7 +3,7 @@
 #
 #   make analyze   static analysis of the stored images (E: listing of run H; CAR-V and WCET-E:
 #                  images/*.elf; bodies: pkt-sim/tests/rtl/wcet_bodies.elf), comparison with the
-#                  stored runs H and CV2 and the GHDL trace logs/bodies.trace.txt, flow of E with the
+#                  stored runs H and CV2 and the RTL trace logs/bodies.trace.txt, flow of E with the
 #                  static costs (rttools.paper.frequency --costs); into $(BUILD)
 #   make check     metrics against reference.json; the stored wcet_e.{c,json,sim} match a new
 #                  generation (default target: analyze check)
@@ -14,7 +14,7 @@
 #   make images    build car_v (F_CLK 380 MHz, the clock of run CV2) and wcet_e with
 #                  ../exp23/build_sw.sh (riscv64-elf toolchain; ENV_SETUP) into images/
 #   make bodies    build pkt-sim/tests/rtl/wcet_bodies.{elf,lst,hex} (CC, default riscv64-elf-gcc)
-#   make trace     GHDL run of tb_cpu_trace.vhd on wcet_bodies.hex into logs/bodies.trace.txt
+#   make trace     run of tb_cpu_trace.vhd (Questa or GHDL, TB_SIM of pkt-sim/tests/rtl/run.sh) on wcet_bodies.hex into logs/bodies.trace.txt
 #   make sim       RTL simulation of wcet_e (Questa and riscv64-elf; ENV_SETUP as in exp23) at F_CLK:
 #                  F_CLK=$(F_CLK) ../exp23/simulate.sh $(BUILD)/sim $(SIM_NS) wcet_e 2x2
 #   make run-analyze  static costs of the image of a run against its log ($(LOG), default the stored

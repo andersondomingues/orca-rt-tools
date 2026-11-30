@@ -50,8 +50,8 @@ The ORCA2 manycore has one RV32E core (HF-RISC), one dual-port RAM and one DDMA 
 | Use | Software |
 |---|---|
 | Analysis and pipelines | Python 3.10 or later, `pip install -r orca-rt-tools/requirements.txt` |
-| Tests | pytest; gcc with AddressSanitizer for the UCX-OS host tests; Verilator 5 and GHDL 4 for the RTL tests |
-| Zero-load latency pipeline (`experiments/zll`) | GHDL 4 |
+| Tests | pytest; gcc with AddressSanitizer for the UCX-OS host tests; Verilator 5 for the SystemVerilog RTL tests; Questa or GHDL 4 for the VHDL RTL tests |
+| Zero-load latency pipeline (`experiments/zll`) | Questa or GHDL 4 (`SIM=questa` or `SIM=ghdl`) |
 | New RTL simulation | Questa Sim or ModelSim, riscv64-elf-gcc 12.2.0 |
 
 ## Quick start
@@ -115,7 +115,7 @@ The repository includes tests for the Python tools, the UCX-OS NoC driver and th
 |---|---|---|
 | Python tools (`rttools`, bench, gff, rgg, log2gannt, appparser, TUI) | `orca-rt-tools/tests` | Python 3.10+, `orca-rt-tools/requirements.txt`, pytest |
 | UCX-OS driver (`lib/noc.c`, `device/ddma.c`) on the host | `pkt-sim/software/ucx-os/tests/host` | gcc with AddressSanitizer and UBSan |
-| RTL (DDMA, Hermes crossbar, TCD, manycore PE) | `pkt-sim/tests/rtl` | Verilator 5, GHDL 4 |
+| RTL (DDMA, Hermes crossbar, TCD, manycore PE) | `pkt-sim/tests/rtl` | Verilator 5; Questa or GHDL 4 (`TB_SIM`) |
 
 Run all tests:
 
@@ -124,7 +124,7 @@ pip install -r orca-rt-tools/requirements.txt pytest
 cd orca-rt-tools && python -m pytest -q
 ```
 
-The RTL tests skip when Verilator or GHDL is missing. `pkt-sim/software/ucx-os/tests/host/run.sh` and `pkt-sim/tests/rtl/run.sh` run the C and RTL tests without pytest.
+The RTL tests skip when Verilator is missing, or when neither Questa nor GHDL is on the PATH. `pkt-sim/software/ucx-os/tests/host/run.sh` and `pkt-sim/tests/rtl/run.sh` run the C and RTL tests without pytest.
 
 <!-- anon:drop-begin -->
 ## Command-line options

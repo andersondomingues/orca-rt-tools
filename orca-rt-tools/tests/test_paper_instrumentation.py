@@ -106,7 +106,7 @@ def test_software_record_of_run_f():
 
 # ------------------------------------------------------- cycle table
 
-@pytest.mark.skipif(shutil.which("ghdl") is None, reason="ghdl ausente")
+@pytest.mark.skipif(shutil.which("vsim") is None and shutil.which("ghdl") is None, reason="vsim e ghdl ausentes")
 def test_cycles_of_config_match_the_core(tmp_path):
     r = subprocess.run(["sh", os.path.join(RTL, "run.sh"), "tb_cpu_cycles"], env={**os.environ, "OUT": str(tmp_path)},
                        capture_output=True, text=True, timeout=600)

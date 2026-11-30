@@ -1,4 +1,4 @@
-# Zero-load latency of the Hermes NoC (GHDL).
+# Zero-load latency of the Hermes NoC (Questa or GHDL).
 #
 #   make        same as make zll
 #   make zll    8x3 mesh from two opposite corners to every node, p in {1, 4, 16, 64};
@@ -8,11 +8,14 @@
 #               p in {1, 4, 16, 64}); check against reference_contention.json
 #               (2 to 6 min on 2 vCPU)
 #   make polling  bound of the event-triggered baseline (rttools/modules/routing/wctt.py)
-#               against GHDL: 3x3 mesh, packets of four sources for the LOCAL output of
+#               against the router RTL: 3x3 mesh, packets of four sources for the LOCAL output of
 #               router 4 (tb_poll.vhd), 1000 random cases; check against
 #               reference_polling.json (about 1 min on 2 vCPU)
 #   make check  zll, contention and polling
 #   make clean
+#
+# SIM selects the simulator: questa (vlib, vcom, vopt and vsim on the PATH), ghdl, or auto (default:
+# questa when vsim is on the PATH, otherwise ghdl). Example: make check SIM=questa
 #
 # Outputs in $(BUILD)/<mesh>/: zll.csv (one line per packet), zll_table.txt
 # (latency per hop count m and payload size p) and zll_summary.txt. The
@@ -22,6 +25,7 @@
 # competing header, if a flit arrives with an error or if metrics.json differs
 # from reference_contention.json.
 
+SIM    ?= auto
 GHDL   ?= ghdl
 PYTHON ?= python3
 BUILD  ?= build
@@ -33,14 +37,14 @@ all: zll
 check: zll contention polling
 
 zll:
-	GHDL=$(GHDL) XR=8 YR=3 SRCS="0 23" PS="1 4 16 64" ./run.sh $(BUILD)/8x3
-	GHDL=$(GHDL) XR=2 YR=2 SRCS="0 1 2 3" PS="1 4 16 64" ./run.sh $(BUILD)/2x2
+	SIM=$(SIM) GHDL=$(GHDL) XR=8 YR=3 SRCS="0 23" PS="1 4 16 64" ./run.sh $(BUILD)/8x3
+	SIM=$(SIM) GHDL=$(GHDL) XR=2 YR=2 SRCS="0 1 2 3" PS="1 4 16 64" ./run.sh $(BUILD)/2x2
 
 contention:
-	$(PYTHON) contention.py $(BUILD)/contention --ghdl $(GHDL) --reference reference_contention.json
+	$(PYTHON) contention.py $(BUILD)/contention --sim $(SIM) --ghdl $(GHDL) --reference reference_contention.json
 
 polling:
-	$(PYTHON) polling.py $(BUILD)/polling --ghdl $(GHDL) --random 1000 --reference reference_polling.json
+	$(PYTHON) polling.py $(BUILD)/polling --sim $(SIM) --ghdl $(GHDL) --random 1000 --reference reference_polling.json
 
 clean:
 	rm -rf $(BUILD)

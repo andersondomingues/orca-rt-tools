@@ -225,7 +225,7 @@ def test_simulate_builds_with_the_writes(tmp_path):
     assert (tmp_path / "o" / "gcc.txt").read_text() == "gcc stub\n"
 
 
-@pytest.mark.skipif(shutil.which("ghdl") is None, reason="ghdl ausente")
+@pytest.mark.skipif(shutil.which("vsim") is None and shutil.which("ghdl") is None, reason="vsim e ghdl ausentes")
 def test_zll_2x2(tmp_path):
     r = subprocess.run(["sh", os.path.join(ZLL, "run.sh"), str(tmp_path)],
                        env={**os.environ, "XR": "2", "YR": "2", "SRCS": "0 3", "PS": "1 4"},
