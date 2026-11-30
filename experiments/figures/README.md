@@ -22,3 +22,5 @@
 | `exp23/flows.csv`, `tab-flows-rows.tex` | Per flow: payload, hops $m$ (XY routing), flits $p$, $L_0$, latency min and max (packets paired per flow in send order), model release and deadline, send offsets and maximum arrival offset from the start of the phase of the send |
 
 The CAR table, the choice of the criterion of application E, the Spiral Mapping of CAR (`python -m rttools.paper.figures spiral` on the output of `make car`) and the summary of the random graphs come from `experiments/ch7` (`make car`, `make graphs full stats`).
+
+The directory `applications` has one picture per application with one period (mapping, task graph and phases of one iteration), of which the paper shows three, and the script that draws them from the stored runs (`applications/README.md`).
