@@ -1,0 +1,140 @@
+% APP-CFAR: mapping, task graph and phase diagram of one iteration. Written by gen_app_phases.py.
+% 4 tasks, 3 edges, 3 flows between PEs, mesh 2x2, clock 409856000 Hz,
+% P = 204928 cycles, R_bound = 625801 cycles, D = 819712 cycles.
+\documentclass{article}
+\usepackage[paperwidth=17.02cm,paperheight=8.19cm,margin=0.02cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\definecolor{pe0}{HTML}{4E79A7}
+\definecolor{pe1}{HTML}{F28E2B}
+\definecolor{pe2}{HTML}{59A14F}
+\definecolor{pe3}{HTML}{E15759}
+\definecolor{pe4}{HTML}{B07AA1}
+\definecolor{pe5}{HTML}{76B7B2}
+\definecolor{pe6}{HTML}{EDC948}
+\definecolor{pe7}{HTML}{9C755F}
+\definecolor{pe8}{HTML}{FF9DA7}
+\definecolor{pe9}{HTML}{BAB0AC}
+\definecolor{pe10}{HTML}{1F77B4}
+\definecolor{pe11}{HTML}{D37295}
+\definecolor{pe12}{HTML}{8CD17D}
+\definecolor{pe13}{HTML}{499894}
+\definecolor{pe14}{HTML}{F1CE63}
+\definecolor{pe15}{HTML}{79706E}
+\definecolor{cGray}{HTML}{7F7F7F}
+\definecolor{cD}{HTML}{C00000}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1cm, y=1cm]
+  \tikzset{sn/.style={circle, inner sep=0pt, minimum size=#1, draw=black!70, line width=0.2pt},
+    en/.style={black!75, line width=0.4pt}, el/.style={cGray!80, line width=0.3pt, densely dashed},
+    tx/.style={font=\fontsize{7}{8}\selectfont, inner sep=0.5pt}, ts/.style={font=\fontsize{6}{6.6}\selectfont, inner sep=0.3pt},
+    tl/.style={font=\fontsize{5.5}{6}\selectfont, inner sep=0.4pt, text=black!85},
+    pcap/.style={font=\fontsize{8}{9}\selectfont, anchor=north, inner sep=1.5pt},
+    pk/.style={-{Stealth[length=1.3mm, width=1.0mm]}, black, line width=0.35pt}}
+  \path[use as bounding box] (0,-1.45) rectangle (16.96,6.66);
+  \draw[black!60, line width=0.3pt, fill=pe0!45] (0.320,4.080) rectangle ++(1.250,1.250);
+  \node[ts, align=center] at (0.945,4.705) {4};
+  \draw[black!60, line width=0.3pt, fill=pe1!45] (1.570,4.080) rectangle ++(1.250,1.250);
+  \node[ts, align=center] at (2.195,4.705) {3};
+  \draw[black!60, line width=0.3pt, fill=pe2!45] (0.320,5.330) rectangle ++(1.250,1.250);
+  \node[ts, align=center] at (0.945,5.955) {2};
+  \draw[black!60, line width=0.3pt, fill=pe3!45] (1.570,5.330) rectangle ++(1.250,1.250);
+  \node[ts, align=center] at (2.195,5.955) {1};
+  \node[tx, anchor=north] at (0.945,4.040) {0};
+  \node[tx, anchor=north] at (2.195,4.040) {1};
+  \node[tx, anchor=east] at (0.270,4.705) {0};
+  \node[tx, anchor=east] at (0.270,5.955) {1};
+  \node[pcap] at (1.57,3.78) {(i) Mapping: one tile per PE};
+  \node[tx, anchor=north west] at (3.020,6.550) {$f$ = 409.856\,MHz};
+  \node[tx, anchor=north west] at (3.020,6.190) {$T$ = 0.5\,ms};
+  \node[tx, anchor=north west] at (3.020,5.830) {$R_{\mathrm{bound}}$ = 1.527\,ms};
+  \node[tx, anchor=north west] at (3.020,5.470) {$D$ = 2\,ms};
+  \node[tx, anchor=north west] at (3.020,5.110) {3 packets between};
+  \node[tx, anchor=north west] at (3.020,4.750) {PEs per iteration};
+  \draw[black!25, line width=0.3pt, rounded corners=1pt] (0,0) rectangle (5.30,3.26);
+  \draw[en] (0.300,1.630) -- (1.783,1.630);
+  \draw[en] (1.783,1.630) -- (3.267,1.630);
+  \draw[en] (3.267,1.630) -- (4.750,1.630);
+  \node[sn=3.4pt, fill=pe3] at (0.300,1.630) {};
+  \node[tl, anchor=south west] at (0.340,1.660) {1};
+  \node[sn=3.4pt, fill=pe2] at (1.783,1.630) {};
+  \node[tl, anchor=south west] at (1.823,1.660) {2};
+  \node[sn=3.4pt, fill=pe1] at (3.267,1.630) {};
+  \node[tl, anchor=south west] at (3.307,1.660) {3};
+  \node[sn=3.4pt, fill=pe0] at (4.750,1.630) {};
+  \node[tl, anchor=south west] at (4.790,1.660) {4};
+  \node[pcap] at (2.65,-0.12) {(ii) Task graph (4 tasks, 3 edges)};
+  \draw[black!35, densely dashed, line width=0.25pt] (6.320,6.300) -- (6.320,3.780);
+  \draw[black!60, line width=0.3pt] (6.320,3.780) -- (6.320,3.710);
+  \node[tx, anchor=north] at (6.320,3.690) {0};
+  \draw[black!35, densely dashed, line width=0.25pt] (8.970,6.300) -- (8.970,3.780);
+  \draw[black!60, line width=0.3pt] (8.970,3.780) -- (8.970,3.710);
+  \node[tx, anchor=north] at (8.970,3.690) {0.5};
+  \draw[black!35, densely dashed, line width=0.25pt] (11.620,6.300) -- (11.620,3.780);
+  \draw[black!60, line width=0.3pt] (11.620,3.780) -- (11.620,3.710);
+  \node[tx, anchor=north] at (11.620,3.690) {1};
+  \draw[black!35, densely dashed, line width=0.25pt] (14.270,6.300) -- (14.270,3.780);
+  \draw[black!60, line width=0.3pt] (14.270,3.780) -- (14.270,3.710);
+  \node[tx, anchor=north] at (14.270,3.690) {1.5};
+  \draw[black!35, densely dashed, line width=0.25pt] (16.920,6.300) -- (16.920,3.780);
+  \draw[black!60, line width=0.3pt] (16.920,3.780) -- (16.920,3.710);
+  \node[tx, anchor=north east] at (16.920,3.690) {2};
+  \node[tx, anchor=north] at (11.620,3.400) {time from the release of the iteration (ms)};
+  \node[tx, anchor=south] at (7.645,6.310) {phase 0};
+  \node[tx, anchor=south] at (10.295,6.310) {phase 1};
+  \node[tx, anchor=south] at (12.945,6.310) {phase 2};
+  \node[tx, anchor=south] at (15.595,6.310) {phase 3};
+  \node[tx, anchor=east] at (6.270,5.970) {PE (0,0)};
+  \fill[black!10] (6.462,5.747) rectangle (6.462,6.193);
+  \fill[black!10] (9.112,5.747) rectangle (9.112,6.193);
+  \fill[black!10] (11.762,5.747) rectangle (11.762,6.193);
+  \fill[black!10] (14.412,5.747) rectangle (14.412,6.193);
+  \node[tx, anchor=east] at (6.270,5.350) {PE (1,0)};
+  \fill[black!10] (6.462,5.127) rectangle (6.470,5.573);
+  \fill[black!10] (9.112,5.127) rectangle (9.120,5.573);
+  \fill[black!10] (11.762,5.127) rectangle (11.770,5.573);
+  \fill[black!10] (14.412,5.127) rectangle (14.420,5.573);
+  \node[tx, anchor=east] at (6.270,4.730) {PE (0,1)};
+  \fill[black!10] (6.462,4.507) rectangle (6.476,4.953);
+  \fill[black!10] (9.112,4.507) rectangle (9.126,4.953);
+  \fill[black!10] (11.762,4.507) rectangle (11.776,4.953);
+  \fill[black!10] (14.412,4.507) rectangle (14.426,4.953);
+  \node[tx, anchor=east] at (6.270,4.110) {PE (1,1)};
+  \fill[black!10] (6.462,3.887) rectangle (8.770,4.333);
+  \fill[black!10] (9.112,3.887) rectangle (11.420,4.333);
+  \fill[black!10] (11.762,3.887) rectangle (14.070,4.333);
+  \fill[black!10] (14.412,3.887) rectangle (16.720,4.333);
+  \draw[black!70, line width=0.15pt, fill=pe0] (14.412,5.747) rectangle (14.462,6.193);
+  \draw[black!70, line width=0.15pt, fill=pe1] (11.762,5.127) rectangle (11.812,5.573);
+  \draw[black!70, line width=0.15pt, fill=pe2] (9.112,4.507) rectangle (9.162,4.953);
+  \draw[black!70, line width=0.15pt, fill=pe3] (6.462,3.887) rectangle (8.770,4.333);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.616,4.110) {1};
+  \draw[pk] (8.770,4.333) -- (8.970,4.507);
+  \draw[pk] (9.126,4.953) -- (9.324,5.127);
+  \draw[pk] (11.977,5.573) -- (12.174,5.747);
+  \node[tl, anchor=west, fill=white, fill opacity=0.75, text opacity=1] at (14.492,5.970) {4};
+  \node[tl, anchor=west, fill=white, fill opacity=0.75, text opacity=1] at (11.842,5.350) {3};
+  \node[tl, anchor=west, fill=white, fill opacity=0.75, text opacity=1] at (9.192,4.730) {2};
+  \draw[black!60, line width=0.3pt] (6.320,3.780) -- (16.920,3.780);
+  \draw[black, line width=0.7pt] (14.412,3.780) -- (14.412,6.300);
+  \draw[cD, line width=0.9pt] (16.920,3.780) -- (16.920,6.300);
+  \node[pcap] at (11.62,3.06) {(iii) Phases of one iteration: one row per PE};
+  \draw[black!70, line width=0.15pt, fill=pe0] (0.100,-0.920) rectangle (0.550,-0.740);
+  \node[tx, anchor=west] at (0.650,-0.830) {task of the iteration, from $S(v)$ to $F(v)$ (color and row: its PE)};
+  \fill[black!10] (7.300,-0.920) rectangle (7.750,-0.740);
+  \node[tx, anchor=west] at (7.850,-0.830) {same tasks of the PE, for the other iterations};
+  \draw[pk] (12.600,-0.740) -- (13.050,-0.920);
+  \node[tx, anchor=west] at (13.150,-0.830) {packet over the NoC links};
+  \draw[en] (0.100,-1.230) -- (0.550,-1.230);
+  \node[tx, anchor=west] at (0.650,-1.230) {edge between PEs (packet over the NoC)};
+  \draw[el] (5.300,-1.230) -- (5.750,-1.230);
+  \node[tx, anchor=west] at (5.850,-1.230) {edge inside a PE (local memory)};
+  \draw[black, line width=0.7pt] (9.700,-1.320) -- (9.700,-1.140);
+  \node[tx, anchor=west] at (10.250,-1.230) {response bound $R_{\mathrm{bound}}$};
+  \draw[cD, line width=0.9pt] (13.200,-1.320) -- (13.200,-1.140);
+  \node[tx, anchor=west] at (13.750,-1.230) {end-to-end deadline $D$};
+\end{tikzpicture}
+\end{document}

@@ -1,6 +1,6 @@
 # Mapping, task graph and phases of each application
 
-One picture per application with one period that the paper simulates in RTL (20 applications: APP-SYN, APP-SYN-W, APP-CAR-V and the 17 applications of the STR2RTS benchmark). The paper shows three of them (APP-SYN, APP-CAR-V and APP-FFT); this directory has all of them, as PDF and as PNG.
+One picture per application with one period that the paper simulates in RTL (20 applications: APP-SYN, APP-SYN-W, APP-CAR-V and the 17 applications of the STR2RTS benchmark). The paper shows two of them (APP-CAR-V and APP-FFT); this directory has all of them, as PDF and as PNG, with the TikZ source of each picture (`phases-<application>.tex`) next to it.
 
 Each picture has three panels and a legend:
 
@@ -17,6 +17,12 @@ APP-CAR and the APP-ENG workloads have several periods, so their schedule repeat
 ```sh
 python3 experiments/figures/applications/gen_app_phases.py . build/applications
 cd build/applications && for f in phases-*.tex; do pdflatex -interaction=batchmode $f; done
+```
+
+The `.tex` file next to each PDF of this directory is the document that `gen_app_phases.py` wrote for it, so one picture can also be changed by hand and compiled alone:
+
+```sh
+cd experiments/figures/applications && pdflatex -interaction=batchmode phases-fft.tex
 ```
 
 ## Pictures

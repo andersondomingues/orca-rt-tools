@@ -1,0 +1,356 @@
+% APP-CAR-V: mapping, task graph and phase diagram of one iteration. Written by gen_app_phases.py.
+% 23 tasks, 23 edges, 16 flows between PEs, mesh 4x4, clock 441088000 Hz,
+% P = 220544 cycles, R_bound = 977176 cycles, D = 1102720 cycles.
+\documentclass{article}
+\usepackage[paperwidth=17.02cm,paperheight=8.19cm,margin=0.02cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}\setlength{\parindent}{0pt}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\definecolor{pe0}{HTML}{4E79A7}
+\definecolor{pe1}{HTML}{F28E2B}
+\definecolor{pe2}{HTML}{59A14F}
+\definecolor{pe3}{HTML}{E15759}
+\definecolor{pe4}{HTML}{B07AA1}
+\definecolor{pe5}{HTML}{76B7B2}
+\definecolor{pe6}{HTML}{EDC948}
+\definecolor{pe7}{HTML}{9C755F}
+\definecolor{pe8}{HTML}{FF9DA7}
+\definecolor{pe9}{HTML}{BAB0AC}
+\definecolor{pe10}{HTML}{1F77B4}
+\definecolor{pe11}{HTML}{D37295}
+\definecolor{pe12}{HTML}{8CD17D}
+\definecolor{pe13}{HTML}{499894}
+\definecolor{pe14}{HTML}{F1CE63}
+\definecolor{pe15}{HTML}{79706E}
+\definecolor{cGray}{HTML}{7F7F7F}
+\definecolor{cD}{HTML}{C00000}
+\begin{document}
+\noindent\begin{tikzpicture}[x=1cm, y=1cm]
+  \tikzset{sn/.style={circle, inner sep=0pt, minimum size=#1, draw=black!70, line width=0.2pt},
+    en/.style={black!75, line width=0.4pt}, el/.style={cGray!80, line width=0.3pt, densely dashed},
+    tx/.style={font=\fontsize{7}{8}\selectfont, inner sep=0.5pt}, ts/.style={font=\fontsize{6}{6.6}\selectfont, inner sep=0.3pt},
+    tl/.style={font=\fontsize{5.5}{6}\selectfont, inner sep=0.4pt, text=black!85},
+    pcap/.style={font=\fontsize{8}{9}\selectfont, anchor=north, inner sep=1.5pt},
+    pk/.style={-{Stealth[length=1.3mm, width=1.0mm]}, black, line width=0.35pt}}
+  \path[use as bounding box] (0,-1.45) rectangle (16.96,6.66);
+  \draw[black!60, line width=0.3pt, fill=pe0!45] (0.320,4.080) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (0.633,4.393) {NAVC};
+  \draw[black!60, line width=0.3pt, fill=pe1!45] (0.945,4.080) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.258,4.393) {FBU4\\BFE4};
+  \draw[black!60, line width=0.3pt, fill=pe2!45] (1.570,4.080) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.883,4.393) {FBU1\\BFE1};
+  \draw[black!60, line width=0.3pt, fill=pe3!45] (2.195,4.080) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (2.507,4.393) {FBU2\\BFE2};
+  \draw[black!60, line width=0.3pt, fill=pe4!45] (0.320,4.705) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (0.633,5.018) {FBU3\\VOD1};
+  \draw[black!60, line width=0.3pt, fill=pe5!45] (0.945,4.705) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.258,5.018) {FBU8\\VOD2};
+  \draw[black!60, line width=0.3pt, fill=pe6!45] (1.570,4.705) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.883,5.018) {BFE3};
+  \draw[black!60, line width=0.3pt, fill=pe7!45] (2.195,4.705) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (2.507,5.018) {FBU5\\BFE5};
+  \draw[black!60, line width=0.3pt, fill=pe8!45] (0.320,5.330) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (0.633,5.643) {FBU7};
+  \draw[black!60, line width=0.3pt, fill=pe9!45] (0.945,5.330) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.258,5.643) {BFE8};
+  \draw[black!60, line width=0.3pt, fill=pe10!45] (1.570,5.330) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.883,5.643) {BFE7};
+  \draw[black!60, line width=0.3pt, fill=pe11!45] (2.195,5.330) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (2.507,5.643) {FBU6\\BFE6};
+  \draw[black!60, line width=0.3pt, fill=pe12!45] (0.320,5.955) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (0.633,6.268) {STPH};
+  \draw[black!60, line width=0.3pt, fill=pe13!45] (0.945,5.955) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.258,6.268) {FDF2};
+  \draw[black!60, line width=0.3pt, fill=pe14!45] (1.570,5.955) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (1.883,6.268) {FDF1};
+  \draw[black!60, line width=0.3pt, fill=pe15!45] (2.195,5.955) rectangle ++(0.625,0.625);
+  \node[ts, align=center] at (2.507,6.268) {OBMG};
+  \node[tx, anchor=north] at (0.633,4.040) {0};
+  \node[tx, anchor=north] at (1.258,4.040) {1};
+  \node[tx, anchor=north] at (1.883,4.040) {2};
+  \node[tx, anchor=north] at (2.507,4.040) {3};
+  \node[tx, anchor=east] at (0.270,4.393) {0};
+  \node[tx, anchor=east] at (0.270,5.018) {1};
+  \node[tx, anchor=east] at (0.270,5.643) {2};
+  \node[tx, anchor=east] at (0.270,6.268) {3};
+  \node[pcap] at (1.57,3.78) {(i) Mapping: one tile per PE};
+  \node[tx, anchor=north west] at (3.020,6.550) {$f$ = 441.088\,MHz};
+  \node[tx, anchor=north west] at (3.020,6.190) {$T$ = 0.5\,ms};
+  \node[tx, anchor=north west] at (3.020,5.830) {$R_{\mathrm{bound}}$ = 2.215\,ms};
+  \node[tx, anchor=north west] at (3.020,5.470) {$D$ = 2.5\,ms};
+  \node[tx, anchor=north west] at (3.020,5.110) {16 packets between};
+  \node[tx, anchor=north west] at (3.020,4.750) {PEs per iteration};
+  \draw[black!25, line width=0.3pt, rounded corners=1pt] (0,0) rectangle (5.30,3.26);
+  \draw[el] (0.300,1.394) -- (1.412,1.482);
+  \draw[el] (0.300,1.837) -- (1.412,1.778);
+  \draw[en] (1.412,1.482) -- (2.525,1.630);
+  \draw[en] (1.412,1.778) -- (2.525,1.630);
+  \draw[el] (0.300,0.596) -- (1.412,0.596);
+  \draw[el] (0.300,0.300) -- (1.412,0.300);
+  \draw[en] (0.300,1.394) -- (1.412,1.187);
+  \draw[el] (0.300,0.891) -- (1.412,0.891);
+  \draw[el] (0.300,2.369) -- (1.412,2.369);
+  \draw[el] (0.300,2.664) -- (1.412,2.664);
+  \draw[en] (0.300,2.960) -- (1.412,2.960);
+  \draw[en] (0.300,1.837) -- (1.412,2.073);
+  \draw[en] (1.412,0.596) -- (2.525,0.891);
+  \draw[en] (1.412,0.300) -- (2.525,0.891);
+  \draw[en] (1.412,1.187) -- (2.525,0.891);
+  \draw[en] (1.412,0.891) -- (2.525,0.891);
+  \draw[en] (1.412,2.369) -- (2.525,2.369);
+  \draw[en] (1.412,2.664) -- (2.525,2.369);
+  \draw[en] (1.412,2.960) -- (2.525,2.369);
+  \draw[en] (1.412,2.073) -- (2.525,2.369);
+  \draw[en] (2.525,0.891) -- (3.637,1.630);
+  \draw[en] (2.525,2.369) -- (3.637,1.630);
+  \draw[en] (3.637,1.630) -- (4.750,1.630);
+  \node[sn=3.4pt, fill=pe0] at (2.525,1.630) {};
+  \node[tl, anchor=south west] at (2.565,1.660) {NAVC};
+  \node[sn=3.4pt, fill=pe1] at (0.300,0.891) {};
+  \node[tl, anchor=south west] at (0.340,0.921) {FBU4};
+  \node[sn=3.4pt, fill=pe1] at (1.412,0.891) {};
+  \node[tl, anchor=south west] at (1.452,0.921) {BFE4};
+  \node[sn=3.4pt, fill=pe2] at (0.300,0.596) {};
+  \node[tl, anchor=south west] at (0.340,0.626) {FBU1};
+  \node[sn=3.4pt, fill=pe2] at (1.412,0.596) {};
+  \node[tl, anchor=south west] at (1.452,0.626) {BFE1};
+  \node[sn=3.4pt, fill=pe3] at (0.300,0.300) {};
+  \node[tl, anchor=south west] at (0.340,0.330) {FBU2};
+  \node[sn=3.4pt, fill=pe3] at (1.412,0.300) {};
+  \node[tl, anchor=south west] at (1.452,0.330) {BFE2};
+  \node[sn=3.4pt, fill=pe4] at (0.300,1.394) {};
+  \node[tl, anchor=south west] at (0.340,1.424) {FBU3};
+  \node[sn=3.4pt, fill=pe4] at (1.412,1.482) {};
+  \node[tl, anchor=south west] at (1.452,1.512) {VOD1};
+  \node[sn=3.4pt, fill=pe5] at (0.300,1.837) {};
+  \node[tl, anchor=south west] at (0.340,1.867) {FBU8};
+  \node[sn=3.4pt, fill=pe5] at (1.412,1.778) {};
+  \node[tl, anchor=south west] at (1.452,1.808) {VOD2};
+  \node[sn=3.4pt, fill=pe6] at (1.412,1.187) {};
+  \node[tl, anchor=south west] at (1.452,1.217) {BFE3};
+  \node[sn=3.4pt, fill=pe7] at (0.300,2.369) {};
+  \node[tl, anchor=south west] at (0.340,2.399) {FBU5};
+  \node[sn=3.4pt, fill=pe7] at (1.412,2.369) {};
+  \node[tl, anchor=south west] at (1.452,2.399) {BFE5};
+  \node[sn=3.4pt, fill=pe8] at (0.300,2.960) {};
+  \node[tl, anchor=south west] at (0.340,2.990) {FBU7};
+  \node[sn=3.4pt, fill=pe9] at (1.412,2.073) {};
+  \node[tl, anchor=south west] at (1.452,2.103) {BFE8};
+  \node[sn=3.4pt, fill=pe10] at (1.412,2.960) {};
+  \node[tl, anchor=south west] at (1.452,2.990) {BFE7};
+  \node[sn=3.4pt, fill=pe11] at (0.300,2.664) {};
+  \node[tl, anchor=south west] at (0.340,2.694) {FBU6};
+  \node[sn=3.4pt, fill=pe11] at (1.412,2.664) {};
+  \node[tl, anchor=south west] at (1.452,2.694) {BFE6};
+  \node[sn=3.4pt, fill=pe12] at (3.637,1.630) {};
+  \node[tl, anchor=south west] at (3.677,1.660) {STPH};
+  \node[sn=3.4pt, fill=pe13] at (2.525,2.369) {};
+  \node[tl, anchor=south west] at (2.565,2.399) {FDF2};
+  \node[sn=3.4pt, fill=pe14] at (2.525,0.891) {};
+  \node[tl, anchor=south west] at (2.565,0.921) {FDF1};
+  \node[sn=3.4pt, fill=pe15] at (4.750,1.630) {};
+  \node[tl, anchor=south west] at (4.790,1.660) {OBMG};
+  \node[pcap] at (2.65,-0.12) {(ii) Task graph (23 tasks, 23 edges)};
+  \draw[black!35, densely dashed, line width=0.25pt] (6.320,6.300) -- (6.320,0.980);
+  \draw[black!60, line width=0.3pt] (6.320,0.980) -- (6.320,0.910);
+  \node[tx, anchor=north] at (6.320,0.890) {0};
+  \draw[black!35, densely dashed, line width=0.25pt] (8.440,6.300) -- (8.440,0.980);
+  \draw[black!60, line width=0.3pt] (8.440,0.980) -- (8.440,0.910);
+  \node[tx, anchor=north] at (8.440,0.890) {0.5};
+  \draw[black!35, densely dashed, line width=0.25pt] (10.560,6.300) -- (10.560,0.980);
+  \draw[black!60, line width=0.3pt] (10.560,0.980) -- (10.560,0.910);
+  \node[tx, anchor=north] at (10.560,0.890) {1};
+  \draw[black!35, densely dashed, line width=0.25pt] (12.680,6.300) -- (12.680,0.980);
+  \draw[black!60, line width=0.3pt] (12.680,0.980) -- (12.680,0.910);
+  \node[tx, anchor=north] at (12.680,0.890) {1.5};
+  \draw[black!35, densely dashed, line width=0.25pt] (14.800,6.300) -- (14.800,0.980);
+  \draw[black!60, line width=0.3pt] (14.800,0.980) -- (14.800,0.910);
+  \node[tx, anchor=north] at (14.800,0.890) {2};
+  \draw[black!35, densely dashed, line width=0.25pt] (16.920,6.300) -- (16.920,0.980);
+  \draw[black!60, line width=0.3pt] (16.920,0.980) -- (16.920,0.910);
+  \node[tx, anchor=north east] at (16.920,0.890) {2.5};
+  \node[tx, anchor=north] at (11.620,0.600) {time from the release of the iteration (ms)};
+  \node[tx, anchor=south] at (7.380,6.310) {phase 0};
+  \node[tx, anchor=south] at (9.500,6.310) {phase 1};
+  \node[tx, anchor=south] at (11.620,6.310) {phase 2};
+  \node[tx, anchor=south] at (13.740,6.310) {phase 3};
+  \node[tx, anchor=south] at (15.860,6.310) {phase 4};
+  \node[tx, anchor=east] at (6.270,6.115) {PE (0,0)};
+  \fill[black!10] (6.426,5.996) rectangle (7.233,6.234);
+  \fill[black!10] (8.546,5.996) rectangle (9.353,6.234);
+  \fill[black!10] (10.666,5.996) rectangle (11.473,6.234);
+  \fill[black!10] (12.786,5.996) rectangle (13.593,6.234);
+  \fill[black!10] (14.906,5.996) rectangle (15.713,6.234);
+  \node[tx, anchor=east] at (6.270,5.785) {PE (1,0)};
+  \fill[black!10] (6.426,5.666) rectangle (7.877,5.904);
+  \fill[black!10] (8.546,5.666) rectangle (9.997,5.904);
+  \fill[black!10] (10.666,5.666) rectangle (12.117,5.904);
+  \fill[black!10] (12.786,5.666) rectangle (14.237,5.904);
+  \fill[black!10] (14.906,5.666) rectangle (16.357,5.904);
+  \node[tx, anchor=east] at (6.270,5.455) {PE (2,0)};
+  \fill[black!10] (6.426,5.336) rectangle (8.146,5.574);
+  \fill[black!10] (8.546,5.336) rectangle (10.266,5.574);
+  \fill[black!10] (10.666,5.336) rectangle (12.386,5.574);
+  \fill[black!10] (12.786,5.336) rectangle (14.506,5.574);
+  \fill[black!10] (14.906,5.336) rectangle (16.626,5.574);
+  \node[tx, anchor=east] at (6.270,5.125) {PE (3,0)};
+  \fill[black!10] (6.426,5.006) rectangle (8.146,5.244);
+  \fill[black!10] (8.546,5.006) rectangle (10.266,5.244);
+  \fill[black!10] (10.666,5.006) rectangle (12.386,5.244);
+  \fill[black!10] (12.786,5.006) rectangle (14.506,5.244);
+  \fill[black!10] (14.906,5.006) rectangle (16.626,5.244);
+  \node[tx, anchor=east] at (6.270,4.795) {PE (0,1)};
+  \fill[black!10] (6.426,4.676) rectangle (8.146,4.914);
+  \fill[black!10] (8.546,4.676) rectangle (10.266,4.914);
+  \fill[black!10] (10.666,4.676) rectangle (12.386,4.914);
+  \fill[black!10] (12.786,4.676) rectangle (14.506,4.914);
+  \fill[black!10] (14.906,4.676) rectangle (16.626,4.914);
+  \node[tx, anchor=east] at (6.270,4.465) {PE (1,1)};
+  \fill[black!10] (6.426,4.346) rectangle (8.146,4.584);
+  \fill[black!10] (8.546,4.346) rectangle (10.266,4.584);
+  \fill[black!10] (10.666,4.346) rectangle (12.386,4.584);
+  \fill[black!10] (12.786,4.346) rectangle (14.506,4.584);
+  \fill[black!10] (14.906,4.346) rectangle (16.626,4.584);
+  \node[tx, anchor=east] at (6.270,4.135) {PE (2,1)};
+  \fill[black!10] (6.426,4.016) rectangle (7.233,4.254);
+  \fill[black!10] (8.546,4.016) rectangle (9.353,4.254);
+  \fill[black!10] (10.666,4.016) rectangle (11.473,4.254);
+  \fill[black!10] (12.786,4.016) rectangle (13.593,4.254);
+  \fill[black!10] (14.906,4.016) rectangle (15.713,4.254);
+  \node[tx, anchor=east] at (6.270,3.805) {PE (3,1)};
+  \fill[black!10] (6.426,3.686) rectangle (8.146,3.924);
+  \fill[black!10] (8.546,3.686) rectangle (10.266,3.924);
+  \fill[black!10] (10.666,3.686) rectangle (12.386,3.924);
+  \fill[black!10] (12.786,3.686) rectangle (14.506,3.924);
+  \fill[black!10] (14.906,3.686) rectangle (16.626,3.924);
+  \node[tx, anchor=east] at (6.270,3.475) {PE (0,2)};
+  \fill[black!10] (6.426,3.356) rectangle (7.233,3.594);
+  \fill[black!10] (8.546,3.356) rectangle (9.353,3.594);
+  \fill[black!10] (10.666,3.356) rectangle (11.473,3.594);
+  \fill[black!10] (12.786,3.356) rectangle (13.593,3.594);
+  \fill[black!10] (14.906,3.356) rectangle (15.713,3.594);
+  \node[tx, anchor=east] at (6.270,3.145) {PE (1,2)};
+  \fill[black!10] (6.426,3.026) rectangle (7.233,3.264);
+  \fill[black!10] (8.546,3.026) rectangle (9.353,3.264);
+  \fill[black!10] (10.666,3.026) rectangle (11.473,3.264);
+  \fill[black!10] (12.786,3.026) rectangle (13.593,3.264);
+  \fill[black!10] (14.906,3.026) rectangle (15.713,3.264);
+  \node[tx, anchor=east] at (6.270,2.815) {PE (2,2)};
+  \fill[black!10] (6.426,2.696) rectangle (7.233,2.934);
+  \fill[black!10] (8.546,2.696) rectangle (9.353,2.934);
+  \fill[black!10] (10.666,2.696) rectangle (11.473,2.934);
+  \fill[black!10] (12.786,2.696) rectangle (13.593,2.934);
+  \fill[black!10] (14.906,2.696) rectangle (15.713,2.934);
+  \node[tx, anchor=east] at (6.270,2.485) {PE (3,2)};
+  \fill[black!10] (6.426,2.366) rectangle (8.146,2.604);
+  \fill[black!10] (8.546,2.366) rectangle (10.266,2.604);
+  \fill[black!10] (10.666,2.366) rectangle (12.386,2.604);
+  \fill[black!10] (12.786,2.366) rectangle (14.506,2.604);
+  \fill[black!10] (14.906,2.366) rectangle (16.626,2.604);
+  \node[tx, anchor=east] at (6.270,2.155) {PE (0,3)};
+  \fill[black!10] (6.426,2.036) rectangle (7.247,2.274);
+  \fill[black!10] (8.546,2.036) rectangle (9.367,2.274);
+  \fill[black!10] (10.666,2.036) rectangle (11.487,2.274);
+  \fill[black!10] (12.786,2.036) rectangle (13.607,2.274);
+  \fill[black!10] (14.906,2.036) rectangle (15.727,2.274);
+  \node[tx, anchor=east] at (6.270,1.825) {PE (1,3)};
+  \fill[black!10] (6.426,1.706) rectangle (7.382,1.944);
+  \fill[black!10] (8.546,1.706) rectangle (9.502,1.944);
+  \fill[black!10] (10.666,1.706) rectangle (11.622,1.944);
+  \fill[black!10] (12.786,1.706) rectangle (13.742,1.944);
+  \fill[black!10] (14.906,1.706) rectangle (15.862,1.944);
+  \node[tx, anchor=east] at (6.270,1.495) {PE (2,3)};
+  \fill[black!10] (6.426,1.376) rectangle (7.351,1.614);
+  \fill[black!10] (8.546,1.376) rectangle (9.471,1.614);
+  \fill[black!10] (10.666,1.376) rectangle (11.591,1.614);
+  \fill[black!10] (12.786,1.376) rectangle (13.711,1.614);
+  \fill[black!10] (14.906,1.376) rectangle (15.831,1.614);
+  \node[tx, anchor=east] at (6.270,1.165) {PE (3,3)};
+  \fill[black!10] (6.426,1.046) rectangle (7.233,1.284);
+  \fill[black!10] (8.546,1.046) rectangle (9.353,1.284);
+  \fill[black!10] (10.666,1.046) rectangle (11.473,1.284);
+  \fill[black!10] (12.786,1.046) rectangle (13.593,1.284);
+  \fill[black!10] (14.906,1.046) rectangle (15.713,1.284);
+  \draw[black!70, line width=0.15pt, fill=pe0] (8.546,5.996) rectangle (9.353,6.234);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (8.949,6.115) {NAVC};
+  \draw[black!70, line width=0.15pt, fill=pe1] (6.426,5.666) rectangle (6.964,5.904);
+  \draw[black!70, line width=0.15pt, fill=pe1] (7.070,5.666) rectangle (7.877,5.904);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.473,5.785) {BFE4};
+  \draw[black!70, line width=0.15pt, fill=pe2] (6.426,5.336) rectangle (7.233,5.574);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,5.455) {FBU1};
+  \draw[black!70, line width=0.15pt, fill=pe2] (7.339,5.336) rectangle (8.146,5.574);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,5.455) {BFE1};
+  \draw[black!70, line width=0.15pt, fill=pe3] (6.426,5.006) rectangle (7.233,5.244);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,5.125) {FBU2};
+  \draw[black!70, line width=0.15pt, fill=pe3] (7.339,5.006) rectangle (8.146,5.244);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,5.125) {BFE2};
+  \draw[black!70, line width=0.15pt, fill=pe4] (6.426,4.676) rectangle (7.233,4.914);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,4.795) {FBU3};
+  \draw[black!70, line width=0.15pt, fill=pe4] (7.339,4.676) rectangle (8.146,4.914);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,4.795) {VOD1};
+  \draw[black!70, line width=0.15pt, fill=pe5] (6.426,4.346) rectangle (7.233,4.584);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,4.465) {FBU8};
+  \draw[black!70, line width=0.15pt, fill=pe5] (7.339,4.346) rectangle (8.146,4.584);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,4.465) {VOD2};
+  \draw[black!70, line width=0.15pt, fill=pe6] (8.546,4.016) rectangle (9.353,4.254);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (8.949,4.135) {BFE3};
+  \draw[black!70, line width=0.15pt, fill=pe7] (6.426,3.686) rectangle (7.233,3.924);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,3.805) {FBU5};
+  \draw[black!70, line width=0.15pt, fill=pe7] (7.339,3.686) rectangle (8.146,3.924);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,3.805) {BFE5};
+  \draw[black!70, line width=0.15pt, fill=pe8] (6.426,3.356) rectangle (7.233,3.594);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,3.475) {FBU7};
+  \draw[black!70, line width=0.15pt, fill=pe9] (8.546,3.026) rectangle (9.353,3.264);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (8.949,3.145) {BFE8};
+  \draw[black!70, line width=0.15pt, fill=pe10] (8.546,2.696) rectangle (9.353,2.934);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (8.949,2.815) {BFE7};
+  \draw[black!70, line width=0.15pt, fill=pe11] (6.426,2.366) rectangle (7.233,2.604);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (6.829,2.485) {FBU6};
+  \draw[black!70, line width=0.15pt, fill=pe11] (7.339,2.366) rectangle (8.146,2.604);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (7.743,2.485) {BFE6};
+  \draw[black!70, line width=0.15pt, fill=pe12] (12.786,2.036) rectangle (13.607,2.274);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (13.196,2.155) {STPH};
+  \draw[black!70, line width=0.15pt, fill=pe13] (10.666,1.706) rectangle (11.622,1.944);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (11.144,1.825) {FDF2};
+  \draw[black!70, line width=0.15pt, fill=pe14] (10.666,1.376) rectangle (11.591,1.614);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (11.129,1.495) {FDF1};
+  \draw[black!70, line width=0.15pt, fill=pe15] (14.906,1.046) rectangle (15.713,1.284);
+  \node[tx, text=white, font=\fontsize{7}{8}\bfseries\selectfont] at (15.309,1.165) {OBMG};
+  \draw[pk] (8.293,4.914) -- (8.440,5.996);
+  \draw[pk] (8.146,4.584) -- (8.293,5.996);
+  \draw[pk] (7.233,4.676) -- (7.403,4.254);
+  \draw[pk] (7.233,3.356) -- (7.403,2.934);
+  \draw[pk] (7.233,4.346) -- (7.403,3.264);
+  \draw[pk] (8.300,5.336) -- (8.448,1.614);
+  \draw[pk] (8.146,5.006) -- (8.295,1.614);
+  \draw[pk] (9.642,4.016) -- (9.789,1.614);
+  \draw[pk] (7.877,5.666) -- (8.026,1.614);
+  \draw[pk] (8.146,3.686) -- (8.295,1.944);
+  \draw[pk] (8.300,2.366) -- (8.448,1.944);
+  \draw[pk] (9.795,2.696) -- (9.943,1.944);
+  \draw[pk] (9.949,3.026) -- (10.097,1.944);
+  \draw[pk] (11.591,1.614) -- (11.743,2.036);
+  \draw[pk] (11.756,1.944) -- (11.908,2.036);
+  \draw[pk] (14.030,2.036) -- (14.179,1.284);
+  \draw[black!60, line width=0.3pt] (6.320,0.980) -- (16.920,0.980);
+  \draw[black, line width=0.7pt] (15.713,0.980) -- (15.713,6.300);
+  \draw[cD, line width=0.9pt] (16.920,0.980) -- (16.920,6.300);
+  \node[pcap] at (11.62,0.26) {(iii) Phases of one iteration: one row per PE};
+  \draw[black!70, line width=0.15pt, fill=pe0] (0.100,-0.920) rectangle (0.550,-0.740);
+  \node[tx, anchor=west] at (0.650,-0.830) {task of the iteration, from $S(v)$ to $F(v)$ (color and row: its PE)};
+  \fill[black!10] (7.300,-0.920) rectangle (7.750,-0.740);
+  \node[tx, anchor=west] at (7.850,-0.830) {same tasks of the PE, for the other iterations};
+  \draw[pk] (12.600,-0.740) -- (13.050,-0.920);
+  \node[tx, anchor=west] at (13.150,-0.830) {packet over the NoC links};
+  \draw[en] (0.100,-1.230) -- (0.550,-1.230);
+  \node[tx, anchor=west] at (0.650,-1.230) {edge between PEs (packet over the NoC)};
+  \draw[el] (5.300,-1.230) -- (5.750,-1.230);
+  \node[tx, anchor=west] at (5.850,-1.230) {edge inside a PE (local memory)};
+  \draw[black, line width=0.7pt] (9.700,-1.320) -- (9.700,-1.140);
+  \node[tx, anchor=west] at (10.250,-1.230) {response bound $R_{\mathrm{bound}}$};
+  \draw[cD, line width=0.9pt] (13.200,-1.320) -- (13.200,-1.140);
+  \node[tx, anchor=west] at (13.750,-1.230) {end-to-end deadline $D$};
+\end{tikzpicture}
+\end{document}
