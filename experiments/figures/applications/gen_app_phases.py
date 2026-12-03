@@ -211,7 +211,7 @@ def draw(app):
         L.append(f"  \\node[tx, anchor=north] at ({mx + (x + 0.5) * side:.3f},{my - 0.04:.3f}) {{{x}}};")
     for y in range(Y):
         L.append(f"  \\node[tx, anchor=east] at ({mx - 0.05:.3f},{my + (y + 0.5) * side:.3f}) {{{y}}};")
-    L.append(f"  \\node[pcap] at ({mx + side * X / 2:.2f},{my - 0.3:.2f}) {{(i) Mapping: one tile per PE}};")
+    L.append(f"  \\node[pcap, anchor=north west] at (0,{my - 0.3:.2f}) {{(i) Mapping: one cluster per PE}};")
     info = [f"$f$ = {app['clock'] / 1e6:.3f}\\,MHz", f"$T$ = {P / app['clock'] * 1e3:.4g}\\,ms",
             f"$R_{{\\mathrm{{bound}}}}$ = {ms(app['rb'])}\\,ms", f"$D$ = {app['D'] / app['clock'] * 1e3:.4g}\\,ms",
             f"{len(app['flows'])} packets between", "PEs per iteration"]
