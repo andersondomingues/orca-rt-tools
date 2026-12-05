@@ -161,10 +161,9 @@ def placed_windows():
     """search.schedule_windows_fit only for a link schedule that places every
     packet. AGS leaves a packet released after its deadline without a start
     (the candidate is not feasible: the packet is in the skip list), and the
-    function of rttools.modules.frequency.search then takes the minimum of an
-    empty list when the handlers fit with the windows of the other packets;
-    the candidates of experiments/ablation never reach it with such a
-    schedule. Yields the count of the candidates that reach the windows test
+    function of rttools.modules.frequency.search answers False for such a
+    schedule; the candidates of experiments/ablation never reach it with one.
+    Yields the count of the candidates that reach the windows test
     (a link schedule whose handlers do not fit with the windows [F(u), a])
     and of those with a packet without a start."""
     fit = search.schedule_windows_fit

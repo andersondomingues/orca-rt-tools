@@ -94,6 +94,26 @@ def test_never_feasible_returns_none(monkeypatch):
     assert search.search_minimum_frequency(None, None, None, "x", cfg) is None
 
 
+def test_bracket_stops_at_the_frequency_ceiling(monkeypatch):
+    # no feasible frequency: the doubling stops before a candidate above max_frequency
+    seen = []
+    def never(app, noc, mapping, appname, frequency, cfg):
+        seen.append(frequency)
+        return fake_schedule_at(app, noc, mapping, appname, 0, cfg)
+    monkeypatch.setattr(search, "schedule_at", never)
+    cfg = dict(CFG, max_frequency=4 * CFG["frequency"])
+    assert search.search_minimum_frequency(None, None, None, "x", cfg) is None
+    assert seen == [CFG["frequency"], 2 * CFG["frequency"], 4 * CFG["frequency"]]
+    assert search.MAX_FREQUENCY >= 128e9
+
+
+def test_schedule_windows_reject_an_incomplete_link_schedule():
+    # packet 1 has no start on any link: the handler windows accept no such schedule
+    problem = {"packets": [{"flow": 0, "name": "a"}, {"flow": 1, "name": "b"}],
+               "links": [0, 1], "occupancy": [[5, None], [5, None]]}
+    assert search.schedule_windows_fit({}, None, None, problem, [[10, None], [16, None]]) is False
+
+
 def test_cli_svg_receives_found_frequency(monkeypatch, tmp_path):
     import rttools.__main__ as cli
     monkeypatch.setattr(search, "schedule_at", fake_schedule_at)
