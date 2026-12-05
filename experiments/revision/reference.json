@@ -1,0 +1,1921 @@
+{
+ "_doc": "rttools.paper.revision run --config config.json",
+ "ablation": {
+  "apps": {
+   "APP-80211A": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.3044361006814074,
+     "event_triggered_b100": 1.1987971074954804,
+     "event_triggered_runs": 1.3044361006814074
+    },
+    "f_cpu_hz": 531622000.0,
+    "flows": 148,
+    "flows_between_pes": 22,
+    "handlers": {
+     "inject": 622,
+     "receive": 11058
+    },
+    "mesh": "4x4",
+    "period_ms": 1.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.233,
+     "per_task": {
+      "T001": 0.313,
+      "T009": 0.376,
+      "T017": 0.687,
+      "T030": 0.404,
+      "T031": 0.904,
+      "T043": 0.43,
+      "T055": 0.402,
+      "T056": 0.937,
+      "T057": 0.896,
+      "T058": 0.889,
+      "T059": 0.848,
+      "T061": 0.849,
+      "T066": 0.752,
+      "T076": 0.533,
+      "T084": 0.233,
+      "T092": 0.396,
+      "T096": 0.802,
+      "T102": 0.663,
+      "T103": 0.638,
+      "T104": 0.597,
+      "T106": 0.582,
+      "T109": 0.618
+     },
+     "sources": 22,
+     "task": "T084"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 15171051.025390625
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 15171051.025390625
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 531622000.0,
+     "f_search_hz": 548629760.7421875
+    },
+    "tasks": 117,
+    "variants": {
+     "event_triggered": 715652465.8203125,
+     "event_triggered_b100": 657695770.2636719,
+     "event_triggered_runs": 715652465.8203125,
+     "flow": 548629760.7421875,
+     "links_only": 533378601.07421875,
+     "no_handlers": 548629760.7421875,
+     "no_wh": 548549652.0996094,
+     "no_wh_schedule_windows": 548549652.0996094,
+     "no_wni": 533458709.7167969,
+     "no_wni_schedule_windows": 533458709.7167969,
+     "schedule_windows": 548629760.7421875
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-AUDIOBEAM": {
+    "event_triggered_over_flow": {
+     "event_triggered": 5.380742687792567,
+     "event_triggered_b100": 5.349687405095768,
+     "event_triggered_runs": 5.380742687792567
+    },
+    "f_cpu_hz": 510598000.0,
+    "flows": 33,
+    "flows_between_pes": 29,
+    "handlers": {
+     "inject": 622,
+     "receive": 5976
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.45,
+     "per_task": {
+      "T001": 0.954,
+      "T002": 0.791,
+      "T003": 0.766,
+      "T004": 0.759,
+      "T005": 0.71,
+      "T006": 0.71,
+      "T007": 0.71,
+      "T008": 0.71,
+      "T009": 0.71,
+      "T010": 0.71,
+      "T011": 0.71,
+      "T012": 0.71,
+      "T013": 0.71,
+      "T014": 0.71,
+      "T015": 0.71,
+      "T018": 0.45,
+      "T019": 0.939
+     },
+     "sources": 17,
+     "task": "T018"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 160217.28515625,
+       "w_ni": 63613891.6015625
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 160217.28515625,
+       "w_ni": 63613891.6015625
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 510598000.0,
+     "f_search_hz": 728538513.1835938
+    },
+    "tasks": 20,
+    "variants": {
+     "event_triggered": 3920078277.5878906,
+     "event_triggered_b100": 3897453308.1054688,
+     "event_triggered_runs": 3920078277.5878906,
+     "flow": 728538513.1835938,
+     "links_only": 510673522.94921875,
+     "no_handlers": 728538513.1835938,
+     "no_wh": 728378295.8984375,
+     "no_wh_schedule_windows": 728378295.8984375,
+     "no_wni": 664924621.5820312,
+     "no_wni_schedule_windows": 664924621.5820312,
+     "schedule_windows": 728538513.1835938
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 5,
+      "with_unplaced_packet": 5
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-BEAMFORMER": {
+    "event_triggered_over_flow": {
+     "event_triggered": 3.2934733381418053,
+     "event_triggered_b100": 3.29343140379422,
+     "event_triggered_runs": 3.2934733381418053
+    },
+    "f_cpu_hz": 383595000.0,
+    "flows": 69,
+    "flows_between_pes": 29,
+    "handlers": {
+     "inject": 622,
+     "receive": 8142
+    },
+    "mesh": "4x4",
+    "period_ms": 1.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.365,
+     "per_task": {
+      "T001": 0.417,
+      "T004": 0.677,
+      "T005": 0.485,
+      "T010": 0.708,
+      "T013": 0.753,
+      "T016": 0.753,
+      "T019": 0.753,
+      "T022": 0.753,
+      "T025": 0.753,
+      "T028": 0.747,
+      "T031": 0.747,
+      "T034": 0.747,
+      "T037": 0.747,
+      "T040": 0.365,
+      "T041": 0.949,
+      "T044": 0.378,
+      "T045": 0.949,
+      "T048": 0.382,
+      "T049": 0.947,
+      "T052": 0.397,
+      "T053": 0.947
+     },
+     "sources": 21,
+     "task": "T040"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 8762359.619140625,
+       "w_h": 99182.12890625,
+       "w_ni": 58338165.283203125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 8762359.619140625,
+       "w_h": 99182.12890625,
+       "w_ni": 58338165.283203125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 383595000.0,
+     "f_search_hz": 454841613.76953125
+    },
+    "tasks": 56,
+    "variants": {
+     "event_triggered": 1498008728.0273438,
+     "event_triggered_b100": 1497989654.5410156,
+     "event_triggered_runs": 1498008728.0273438,
+     "flow": 454841613.76953125,
+     "links_only": 387638092.0410156,
+     "no_handlers": 446079254.1503906,
+     "no_wh": 454742431.640625,
+     "no_wh_schedule_windows": 454742431.640625,
+     "no_wni": 396503448.4863281,
+     "no_wni_schedule_windows": 396503448.4863281,
+     "schedule_windows": 454841613.76953125
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 3,
+      "with_unplaced_packet": 3
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-BITONIC": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.2586159655160891,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.2586159655160891
+    },
+    "f_cpu_hz": 555516000.0,
+    "flows": 151,
+    "flows_between_pes": 28,
+    "handlers": {
+     "inject": 622,
+     "receive": 11012
+    },
+    "mesh": "4x4",
+    "period_ms": 1.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.36,
+     "per_task": {
+      "T002": 0.772,
+      "T003": 0.705,
+      "T004": 0.668,
+      "T010": 0.557,
+      "T014": 0.508,
+      "T020": 0.371,
+      "T023": 0.463,
+      "T026": 0.645,
+      "T029": 0.645,
+      "T034": 0.511,
+      "T044": 0.433,
+      "T056": 0.36,
+      "T059": 0.759,
+      "T070": 0.759,
+      "T074": 0.598,
+      "T077": 0.621,
+      "T079": 0.533,
+      "T093": 0.389,
+      "T096": 0.853,
+      "T100": 0.711,
+      "T104": 0.598,
+      "T107": 0.621,
+      "T111": 0.734,
+      "T115": 0.598,
+      "T118": 0.621
+     },
+     "sources": 25,
+     "task": "T056"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 15171051.025390625
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 15171051.025390625
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 555516000.0,
+     "f_search_hz": 570812225.3417969
+    },
+    "tasks": 122,
+    "variants": {
+     "event_triggered": 718433380.1269531,
+     "event_triggered_b100": 570812225.3417969,
+     "event_triggered_runs": 718433380.1269531,
+     "flow": 570812225.3417969,
+     "links_only": 555561065.6738281,
+     "no_handlers": 570812225.3417969,
+     "no_wh": 570732116.6992188,
+     "no_wh_schedule_windows": 570732116.6992188,
+     "no_wni": 555641174.3164062,
+     "no_wni_schedule_windows": 555641174.3164062,
+     "schedule_windows": 570812225.3417969
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 1,
+      "with_unplaced_packet": 1
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 6,
+      "with_unplaced_packet": 6
+     },
+     "schedule_windows": {
+      "candidates": 1,
+      "with_unplaced_packet": 1
+     }
+    }
+   },
+   "APP-CFAR": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0043003546396359,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.0030344493777517
+    },
+    "f_cpu_hz": 378972000.0,
+    "flows": 3,
+    "flows_between_pes": 3,
+    "handlers": {
+     "inject": 622,
+     "receive": 2438
+    },
+    "mesh": "2x2",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.275,
+     "per_task": {
+      "T001": 0.954,
+      "T002": 0.302,
+      "T003": 0.275
+     },
+     "sources": 3,
+     "task": "T003"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 378972000.0,
+     "f_search_hz": 409824371.3378906
+    },
+    "tasks": 4,
+    "variants": {
+     "event_triggered": 411586761.4746094,
+     "event_triggered_b100": 409824371.3378906,
+     "event_triggered_runs": 411067962.6464844,
+     "flow": 409824371.3378906,
+     "links_only": 379405975.3417969,
+     "no_handlers": 409824371.3378906,
+     "no_wh": 409744262.6953125,
+     "no_wh_schedule_windows": 409744262.6953125,
+     "no_wni": 379486083.984375,
+     "no_wni_schedule_windows": 379486083.984375,
+     "schedule_windows": 409824371.3378906
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 3,
+      "with_unplaced_packet": 3
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-CFIR": {
+    "event_triggered_over_flow": {
+     "event_triggered": 0.988370069871155,
+     "event_triggered_b100": 0.9853023323962234,
+     "event_triggered_runs": 0.9882968104687686
+    },
+    "f_cpu_hz": 379992000.0,
+    "flows": 2,
+    "flows_between_pes": 2,
+    "handlers": {
+     "inject": 622,
+     "receive": 2438
+    },
+    "mesh": "2x2",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.383,
+     "per_task": {
+      "T001": 0.383,
+      "T002": 0.945
+     },
+     "sources": 2,
+     "task": "T001"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 6122589.111328125,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 6122589.111328125,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 379992000.0,
+     "f_search_hz": 416568756.1035156
+    },
+    "tasks": 3,
+    "variants": {
+     "event_triggered": 411724090.5761719,
+     "event_triggered_b100": 410446166.9921875,
+     "event_triggered_runs": 411693572.9980469,
+     "flow": 416568756.1035156,
+     "links_only": 380031585.6933594,
+     "no_handlers": 410446166.9921875,
+     "no_wh": 416488647.4609375,
+     "no_wh_schedule_windows": 416488647.4609375,
+     "no_wni": 386230468.75,
+     "no_wni_schedule_windows": 386230468.75,
+     "schedule_windows": 416568756.1035156
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 7,
+      "with_unplaced_packet": 7
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-DCALC": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0656179311251068,
+     "event_triggered_b100": 0.9801484874367614,
+     "event_triggered_runs": 0.9816784148825335
+    },
+    "f_cpu_hz": 383012000.0,
+    "flows": 101,
+    "flows_between_pes": 27,
+    "handlers": {
+     "inject": 622,
+     "receive": 7447
+    },
+    "mesh": "4x4",
+    "period_ms": 1.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.165,
+     "per_task": {
+      "T002": 0.271,
+      "T008": 0.187,
+      "T010": 0.188,
+      "T018": 0.209,
+      "T019": 0.2,
+      "T022": 0.165,
+      "T026": 0.205,
+      "T032": 0.323,
+      "T035": 0.392,
+      "T036": 0.855,
+      "T037": 0.267,
+      "T038": 0.948,
+      "T041": 0.312,
+      "T043": 0.216,
+      "T047": 0.282,
+      "T054": 0.483,
+      "T056": 0.372,
+      "T058": 0.355,
+      "T063": 0.453,
+      "T066": 0.273,
+      "T069": 0.381,
+      "T070": 0.393,
+      "T073": 0.301,
+      "T074": 0.952,
+      "T079": 0.369
+     },
+     "sources": 25,
+     "task": "T022"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 8068084.716796875,
+       "w_h": 118255.615234375,
+       "w_ni": 15167236.328125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 8068084.716796875,
+       "w_h": 118255.615234375,
+       "w_ni": 15167236.328125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 383012000.0,
+     "f_search_hz": 406421661.3769531
+    },
+    "tasks": 84,
+    "variants": {
+     "event_triggered": 433090209.9609375,
+     "event_triggered_b100": 398353576.66015625,
+     "event_triggered_runs": 398975372.3144531,
+     "flow": 406421661.3769531,
+     "links_only": 383064270.01953125,
+     "no_handlers": 398353576.66015625,
+     "no_wh": 406303405.76171875,
+     "no_wh_schedule_windows": 406303405.76171875,
+     "no_wni": 391254425.0488281,
+     "no_wni_schedule_windows": 391254425.0488281,
+     "schedule_windows": 406421661.3769531
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 3,
+      "with_unplaced_packet": 3
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-DCT": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.059171432556842,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.0030315711163806
+    },
+    "f_cpu_hz": 379504000.0,
+    "flows": 7,
+    "flows_between_pes": 4,
+    "handlers": {
+     "inject": 622,
+     "receive": 3873
+    },
+    "mesh": "2x2",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.319,
+     "per_task": {
+      "T001": 0.954,
+      "T002": 0.319,
+      "T003": 0.872,
+      "T004": 0.906
+     },
+     "sources": 4,
+     "task": "T002"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 80108.642578125,
+       "w_ni": 30338287.353515625
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 379504000.0,
+     "f_search_hz": 410213470.4589844
+    },
+    "tasks": 7,
+    "variants": {
+     "event_triggered": 434486389.16015625,
+     "event_triggered_b100": 410213470.4589844,
+     "event_triggered_runs": 411457061.7675781,
+     "flow": 410213470.4589844,
+     "links_only": 379795074.4628906,
+     "no_handlers": 410213470.4589844,
+     "no_wh": 410133361.81640625,
+     "no_wh_schedule_windows": 410133361.81640625,
+     "no_wni": 379875183.10546875,
+     "no_wni_schedule_windows": 379875183.10546875,
+     "schedule_windows": 410213470.4589844
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 4,
+      "with_unplaced_packet": 4
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-DES": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.0
+    },
+    "f_cpu_hz": 725760000.0,
+    "flows": 598,
+    "flows_between_pes": 15,
+    "handlers": {
+     "inject": 622,
+     "receive": 19102
+    },
+    "mesh": "4x4",
+    "period_ms": 2.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.264,
+     "per_task": {
+      "T029": 0.302,
+      "T055": 0.264,
+      "T081": 0.264,
+      "T107": 0.264,
+      "T133": 0.264,
+      "T159": 0.264,
+      "T185": 0.264,
+      "T211": 0.264,
+      "T237": 0.264,
+      "T263": 0.264,
+      "T289": 0.264,
+      "T315": 0.264,
+      "T341": 0.264,
+      "T367": 0.264,
+      "T393": 0.264
+     },
+     "sources": 15,
+     "task": "T055"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 725760000.0,
+     "f_search_hz": 725761413.5742188
+    },
+    "tasks": 423,
+    "variants": {
+     "event_triggered": 725761413.5742188,
+     "event_triggered_b100": 725761413.5742188,
+     "event_triggered_runs": 725761413.5742188,
+     "flow": 725761413.5742188,
+     "links_only": 725761413.5742188,
+     "no_handlers": 725761413.5742188,
+     "no_wh": 725761413.5742188,
+     "no_wh_schedule_windows": 725761413.5742188,
+     "no_wni": 725761413.5742188,
+     "no_wni_schedule_windows": 725761413.5742188,
+     "schedule_windows": 725761413.5742188
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 11,
+      "with_unplaced_packet": 3
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 11,
+      "with_unplaced_packet": 2
+     },
+     "schedule_windows": {
+      "candidates": 11,
+      "with_unplaced_packet": 3
+     }
+    }
+   },
+   "APP-FFT": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.018763124026282,
+     "event_triggered_b100": 0.96259229153966,
+     "event_triggered_runs": 0.9653525706157285
+    },
+    "f_cpu_hz": 379970000.0,
+    "flows": 26,
+    "flows_between_pes": 16,
+    "handlers": {
+     "inject": 622,
+     "receive": 3873
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.624,
+     "per_task": {
+      "T002": 0.738,
+      "T003": 0.901,
+      "T004": 0.869,
+      "T008": 0.624,
+      "T010": 0.681,
+      "T011": 0.786,
+      "T012": 0.885,
+      "T013": 0.938,
+      "T014": 0.901,
+      "T015": 0.869,
+      "T019": 0.624,
+      "T021": 0.681,
+      "T022": 0.786,
+      "T023": 0.885,
+      "T024": 0.938
+     },
+     "sources": 15,
+     "task": "T008"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 8987426.7578125,
+       "w_h": 278472.900390625,
+       "w_ni": 60676574.70703125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 8987426.7578125,
+       "w_h": 278472.900390625,
+       "w_ni": 60676574.70703125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 379970000.0,
+     "f_search_hz": 450531005.859375
+    },
+    "tasks": 26,
+    "variants": {
+     "event_triggered": 458984375.0,
+     "event_triggered_b100": 433677673.33984375,
+     "event_triggered_runs": 434921264.6484375,
+     "flow": 450531005.859375,
+     "links_only": 380584716.796875,
+     "no_handlers": 441543579.1015625,
+     "no_wh": 450252532.9589844,
+     "no_wh_schedule_windows": 450252532.9589844,
+     "no_wni": 389854431.15234375,
+     "no_wni_schedule_windows": 389854431.15234375,
+     "schedule_windows": 450531005.859375
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 5,
+      "with_unplaced_packet": 5
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-FILTERBANK": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.6757032700271313,
+     "event_triggered_b100": 1.0188133657004141,
+     "event_triggered_runs": 1.67337569613023
+    },
+    "f_cpu_hz": 477898000.0,
+    "flows": 59,
+    "flows_between_pes": 22,
+    "handlers": {
+     "inject": 622,
+     "receive": 6012
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.498,
+     "per_task": {
+      "T002": 0.606,
+      "T003": 0.561,
+      "T007": 0.688,
+      "T008": 0.879,
+      "T009": 0.524,
+      "T013": 0.688,
+      "T014": 0.879,
+      "T015": 0.498,
+      "T019": 0.688,
+      "T022": 0.627,
+      "T026": 0.688,
+      "T028": 0.783,
+      "T032": 0.688,
+      "T034": 0.783,
+      "T038": 0.688,
+      "T040": 0.783,
+      "T044": 0.688,
+      "T046": 0.783,
+      "T050": 0.688
+     },
+     "sources": 19,
+     "task": "T015"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 56388499.0234375,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "handlers"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 56388499.0234375,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "handlers"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 477898000.0,
+     "f_search_hz": 534286499.0234375
+    },
+    "tasks": 53,
+    "variants": {
+     "event_triggered": 895305633.5449219,
+     "event_triggered_b100": 544338226.3183594,
+     "event_triggered_runs": 894062042.2363281,
+     "flow": 534286499.0234375,
+     "links_only": 477898000.0,
+     "no_handlers": 477898000.0,
+     "no_wh": 534286499.0234375,
+     "no_wh_schedule_windows": 534286499.0234375,
+     "no_wni": 534286499.0234375,
+     "no_wni_schedule_windows": 534286499.0234375,
+     "schedule_windows": 534286499.0234375
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 0
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 0
+     },
+     "schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 0
+     }
+    }
+   },
+   "APP-FIR": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.0
+    },
+    "f_cpu_hz": 424358000.0,
+    "flows": 131,
+    "flows_between_pes": 15,
+    "handlers": {
+     "inject": 622,
+     "receive": 8169
+    },
+    "mesh": "4x4",
+    "period_ms": 1.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.638,
+     "per_task": {
+      "T008": 0.638,
+      "T016": 0.657,
+      "T024": 0.657,
+      "T032": 0.657,
+      "T040": 0.657,
+      "T048": 0.657,
+      "T056": 0.657,
+      "T064": 0.657,
+      "T072": 0.657,
+      "T080": 0.657,
+      "T088": 0.657,
+      "T096": 0.657,
+      "T104": 0.657,
+      "T112": 0.657,
+      "T120": 0.657
+     },
+     "sources": 15,
+     "task": "T008"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 367.919921875,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 367.919921875,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 424358000.0,
+     "f_search_hz": 424358367.9199219
+    },
+    "tasks": 132,
+    "variants": {
+     "event_triggered": 424358367.9199219,
+     "event_triggered_b100": 424358367.9199219,
+     "event_triggered_runs": 424358367.9199219,
+     "flow": 424358367.9199219,
+     "links_only": 424358000.0,
+     "no_handlers": 424358000.0,
+     "no_wh": 424358367.9199219,
+     "no_wh_schedule_windows": 424358367.9199219,
+     "no_wni": 424358367.9199219,
+     "no_wni_schedule_windows": 424358367.9199219,
+     "schedule_windows": 424358367.9199219
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 1
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 1
+     },
+     "schedule_windows": {
+      "candidates": 8,
+      "with_unplaced_packet": 1
+     }
+    }
+   },
+   "APP-FIRBANK": {
+    "event_triggered_over_flow": {
+     "event_triggered": 2.4680756541338646,
+     "event_triggered_b100": 1.2365792310456343,
+     "event_triggered_runs": 2.4648090680429884
+    },
+    "f_cpu_hz": 583896000.0,
+    "flows": 350,
+    "flows_between_pes": 26,
+    "handlers": {
+     "inject": 622,
+     "receive": 16944
+    },
+    "mesh": "4x4",
+    "period_ms": 2.0,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.4,
+     "per_task": {
+      "T002": 0.721,
+      "T003": 0.67,
+      "T030": 0.444,
+      "T031": 0.634,
+      "T058": 0.444,
+      "T060": 0.612,
+      "T078": 0.422,
+      "T114": 0.444,
+      "T142": 0.444,
+      "T170": 0.444,
+      "T198": 0.444,
+      "T226": 0.444,
+      "T254": 0.444,
+      "T267": 0.474,
+      "T282": 0.4,
+      "T295": 0.474,
+      "T310": 0.4,
+      "T317": 0.518,
+      "T330": 0.461
+     },
+     "sources": 19,
+     "task": "T282"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 636.962890625,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 636.962890625,
+       "w_h": 0.0,
+       "w_ni": 0.0
+      },
+      "sets_clock": "cpu"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 583896000.0,
+     "f_search_hz": 583896636.9628906
+    },
+    "tasks": 340,
+    "variants": {
+     "event_triggered": 1441101074.21875,
+     "event_triggered_b100": 722034454.3457031,
+     "event_triggered_runs": 1439193725.5859375,
+     "flow": 583896636.9628906,
+     "links_only": 583896000.0,
+     "no_handlers": 583896000.0,
+     "no_wh": 583896636.9628906,
+     "no_wh_schedule_windows": 583896636.9628906,
+     "no_wni": 583896636.9628906,
+     "no_wni_schedule_windows": 583896636.9628906,
+     "schedule_windows": 583896636.9628906
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 9,
+      "with_unplaced_packet": 0
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 9,
+      "with_unplaced_packet": 0
+     },
+     "schedule_windows": {
+      "candidates": 9,
+      "with_unplaced_packet": 0
+     }
+    }
+   },
+   "APP-FMRADIO": {
+    "event_triggered_over_flow": {
+     "event_triggered": 2.793038275444963,
+     "event_triggered_b100": 1.9923157508208051,
+     "event_triggered_runs": 2.6328948505270433
+    },
+    "f_cpu_hz": 509308000.0,
+    "flows": 85,
+    "flows_between_pes": 34,
+    "handlers": {
+     "inject": 622,
+     "receive": 7429
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.234,
+     "per_task": {
+      "T002": 0.776,
+      "T004": 0.471,
+      "T005": 0.432,
+      "T010": 0.684,
+      "T011": 0.409,
+      "T016": 0.689,
+      "T017": 0.391,
+      "T022": 0.684,
+      "T023": 0.381,
+      "T028": 0.684,
+      "T029": 0.371,
+      "T034": 0.684,
+      "T035": 0.367,
+      "T040": 0.684,
+      "T041": 0.234,
+      "T042": 0.749,
+      "T046": 0.592,
+      "T047": 0.234,
+      "T048": 0.749,
+      "T052": 0.592,
+      "T053": 0.234,
+      "T054": 0.749,
+      "T058": 0.592,
+      "T059": 0.234,
+      "T060": 0.749
+     },
+     "sources": 25,
+     "task": "T041"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 244140.625,
+       "w_ni": 130283355.71289062
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 244140.625,
+       "w_ni": 130290985.10742188
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 509308000.0,
+     "f_search_hz": 706420898.4375
+    },
+    "tasks": 67,
+    "variants": {
+     "event_triggered": 1973060607.9101562,
+     "event_triggered_b100": 1407413482.6660156,
+     "event_triggered_runs": 1859931945.8007812,
+     "flow": 706420898.4375,
+     "links_only": 509308000.0,
+     "no_handlers": 706420898.4375,
+     "no_wh": 706176757.8125,
+     "no_wh_schedule_windows": 706176757.8125,
+     "no_wni": 576137542.7246094,
+     "no_wni_schedule_windows": 576129913.3300781,
+     "schedule_windows": 706420898.4375
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 1,
+      "with_unplaced_packet": 1
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 12,
+      "with_unplaced_packet": 0
+     },
+     "schedule_windows": {
+      "candidates": 1,
+      "with_unplaced_packet": 1
+     }
+    }
+   },
+   "APP-MATMULT": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0397926874891645,
+     "event_triggered_b100": 0.9819149033241175,
+     "event_triggered_runs": 0.9848895458651556
+    },
+    "f_cpu_hz": 379974000.0,
+    "flows": 23,
+    "flows_between_pes": 16,
+    "handlers": {
+     "inject": 622,
+     "receive": 3160
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.249,
+     "per_task": {
+      "T002": 0.249,
+      "T003": 0.377,
+      "T004": 0.818,
+      "T006": 0.649,
+      "T007": 0.928,
+      "T008": 0.907,
+      "T009": 0.775,
+      "T010": 0.849,
+      "T012": 0.73,
+      "T014": 0.596,
+      "T015": 0.907,
+      "T016": 0.941,
+      "T017": 0.684,
+      "T018": 0.84,
+      "T020": 0.681,
+      "T021": 0.82
+     },
+     "sources": 16,
+     "task": "T002"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 7560729.98046875,
+       "w_h": 118255.615234375,
+       "w_ni": 30334472.65625
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 7560729.98046875,
+       "w_h": 118255.615234375,
+       "w_ni": 30334472.65625
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 379974000.0,
+     "f_search_hz": 418064117.4316406
+    },
+    "tasks": 23,
+    "variants": {
+     "event_triggered": 434700012.20703125,
+     "event_triggered_b100": 410503387.4511719,
+     "event_triggered_runs": 411746978.7597656,
+     "flow": 418064117.4316406,
+     "links_only": 380043029.78515625,
+     "no_handlers": 410503387.4511719,
+     "no_wh": 417945861.81640625,
+     "no_wh_schedule_windows": 417945861.81640625,
+     "no_wni": 387729644.7753906,
+     "no_wni_schedule_windows": 387729644.7753906,
+     "schedule_windows": 418064117.4316406
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 4,
+      "with_unplaced_packet": 4
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-PERFTEST": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0597408339568737,
+     "event_triggered_b100": 0.9385926127474321,
+     "event_triggered_runs": 0.9413645330249643
+    },
+    "f_cpu_hz": 379918000.0,
+    "flows": 18,
+    "flows_between_pes": 18,
+    "handlers": {
+     "inject": 622,
+     "receive": 3142
+    },
+    "mesh": "4x4",
+    "period_ms": 0.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.123,
+     "per_task": {
+      "T001": 0.219,
+      "T002": 0.358,
+      "T003": 0.941,
+      "T004": 0.954,
+      "T005": 0.441,
+      "T006": 0.941,
+      "T007": 0.954,
+      "T008": 0.441,
+      "T009": 0.941,
+      "T010": 0.954,
+      "T011": 0.441,
+      "T012": 0.941,
+      "T013": 0.954,
+      "T014": 0.441,
+      "T015": 0.123
+     },
+     "sources": 15,
+     "task": "T015"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 7526397.705078125,
+       "w_h": 358581.54296875,
+       "w_ni": 60901641.845703125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 7526397.705078125,
+       "w_h": 358581.54296875,
+       "w_ni": 60901641.845703125
+      },
+      "sets_clock": "w_ni + handlers + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 379918000.0,
+     "f_search_hz": 448638916.015625
+    },
+    "tasks": 16,
+    "variants": {
+     "event_triggered": 475440979.00390625,
+     "event_triggered_b100": 421089172.36328125,
+     "event_triggered_runs": 422332763.671875,
+     "flow": 448638916.015625,
+     "links_only": 380008697.5097656,
+     "no_handlers": 441112518.3105469,
+     "no_wh": 448280334.47265625,
+     "no_wh_schedule_windows": 448280334.47265625,
+     "no_wni": 387737274.1699219,
+     "no_wni_schedule_windows": 387737274.1699219,
+     "schedule_windows": 448638916.015625
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 4,
+      "with_unplaced_packet": 4
+     },
+     "schedule_windows": {
+      "candidates": 2,
+      "with_unplaced_packet": 2
+     }
+    }
+   },
+   "APP-SERPENT": {
+    "event_triggered_over_flow": {
+     "event_triggered": 1.0003446007330596,
+     "event_triggered_b100": 1.0,
+     "event_triggered_runs": 1.0003446007330596
+    },
+    "f_cpu_hz": 598523333.3333334,
+    "flows": 266,
+    "flows_between_pes": 15,
+    "handlers": {
+     "inject": 622,
+     "receive": 14740
+    },
+    "mesh": "4x4",
+    "period_ms": 1.5,
+    "reproduces_stored": true,
+    "run_fraction": {
+     "beta": 0.396,
+     "per_task": {
+      "T024": 0.402,
+      "T038": 0.396,
+      "T052": 0.396,
+      "T066": 0.396,
+      "T080": 0.396,
+      "T094": 0.396,
+      "T108": 0.396,
+      "T122": 0.396,
+      "T136": 0.396,
+      "T150": 0.396,
+      "T164": 0.396,
+      "T178": 0.396,
+      "T192": 0.396,
+      "T206": 0.396,
+      "T220": 0.396
+     },
+     "sources": 15,
+     "task": "T038"
+    },
+    "sets": {
+     "flow": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 26702.880859375,
+       "w_ni": 10112762.451171875
+      },
+      "sets_clock": "w_ni + w_h"
+     },
+     "schedule_windows": {
+      "drop_hz": {
+       "handlers": 0.0,
+       "w_h": 26702.880859375,
+       "w_ni": 10112762.451171875
+      },
+      "sets_clock": "w_ni + w_h"
+     }
+    },
+    "stored": {
+     "f_cpu_hz": 598523333.3333334,
+     "f_search_hz": 608844757.0800781
+    },
+    "tasks": 234,
+    "variants": {
+     "event_triggered": 609054565.4296875,
+     "event_triggered_b100": 608844757.0800781,
+     "event_triggered_runs": 609054565.4296875,
+     "flow": 608844757.0800781,
+     "links_only": 598705291.7480469,
+     "no_handlers": 608844757.0800781,
+     "no_wh": 608818054.1992188,
+     "no_wh_schedule_windows": 608818054.1992188,
+     "no_wni": 598731994.6289062,
+     "no_wni_schedule_windows": 598731994.6289062,
+     "schedule_windows": 608844757.0800781
+    },
+    "windows_test": {
+     "no_wh_schedule_windows": {
+      "candidates": 3,
+      "with_unplaced_packet": 3
+     },
+     "no_wni_schedule_windows": {
+      "candidates": 4,
+      "with_unplaced_packet": 4
+     },
+     "schedule_windows": {
+      "candidates": 3,
+      "with_unplaced_packet": 3
+     }
+    }
+   }
+  },
+  "model": {
+   "costs": "max(CSV, static t(v) of the image)",
+   "f0_hz": 500000000,
+   "header_wait_cycles": 20,
+   "ni": "tt",
+   "tolerance_hz": 5000,
+   "variants": [
+    "flow",
+    "no_wh",
+    "no_wni",
+    "no_handlers",
+    "links_only",
+    "schedule_windows",
+    "no_wni_schedule_windows",
+    "no_wh_schedule_windows",
+    "event_triggered",
+    "event_triggered_b100",
+    "event_triggered_runs"
+   ]
+  },
+  "summary": {
+   "applications": 17,
+   "event_triggered_over_flow": {
+    "event_triggered": {
+     "applications": 17,
+     "below_flow": 1,
+     "max": 5.380742687792567,
+     "max_app": "APP-AUDIOBEAM",
+     "min": 0.988370069871155,
+     "min_app": "APP-CFIR"
+    },
+    "event_triggered_b100": {
+     "applications": 17,
+     "below_flow": 5,
+     "max": 5.349687405095768,
+     "max_app": "APP-AUDIOBEAM",
+     "min": 0.9385926127474321,
+     "min_app": "APP-PERFTEST"
+    },
+    "event_triggered_runs": {
+     "applications": 17,
+     "below_flow": 5,
+     "max": 5.380742687792567,
+     "max_app": "APP-AUDIOBEAM",
+     "min": 0.9413645330249643,
+     "min_app": "APP-PERFTEST"
+    }
+   },
+   "reproduce_stored": 17,
+   "sets_clock_flow": {
+    "cpu": 3,
+    "handlers": 1,
+    "w_ni + handlers + w_h": 6,
+    "w_ni + w_h": 7
+   },
+   "sets_clock_schedule_windows": {
+    "cpu": 3,
+    "handlers": 1,
+    "w_ni + handlers + w_h": 6,
+    "w_ni + w_h": 7
+   }
+  }
+ },
+ "deadline": {
+  "apps": {
+   "CAR-V": {
+    "csv_deadline": {
+     "equals_stored_flow": true,
+     "minimum_hz": 441082000.7324219,
+     "response_bound_ms": 2.215379449574926
+    },
+    "f_cpu_hz": 380000000.0,
+    "first_frequency_hz": 500000000,
+    "max_doublings": 8,
+    "paper_name": "APP-CAR-V",
+    "period_ms": 0.5,
+    "phase_last": 4,
+    "stored_points": {
+     "2.200": {
+      "equal": true,
+      "minimum_hz": 474994659.4238281,
+      "stored_hz": 474994659.4238281
+     },
+     "2.500": {
+      "equal": true,
+      "minimum_hz": 441082000.7324219,
+      "stored_hz": 441082000.7324219
+     }
+    },
+    "sweep": {
+     "2.000": {
+      "attempts": 9,
+      "deadline_ms": 2.0,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 0,
+      "highest_tried_hz": 128000000000,
+      "minimum_hz": null
+     },
+     "2.050": {
+      "attempts": 21,
+      "deadline_cycles": 3894901,
+      "deadline_ms": 2.0500000000000003,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 10,
+      "highest_tried_hz": 2000000000,
+      "minimum_hz": 1899951934.8144531,
+      "response_bound_cycles": 3894900,
+      "response_bound_ms": 2.0499992282069868
+     },
+     "2.100": {
+      "attempts": 19,
+      "deadline_cycles": 1994953,
+      "deadline_ms": 2.1,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 1000000000,
+      "minimum_hz": 949977874.7558594,
+      "response_bound_cycles": 1994952,
+      "response_bound_ms": 2.099998382080946
+     },
+     "2.150": {
+      "attempts": 19,
+      "deadline_cycles": 1361637,
+      "deadline_ms": 2.15,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 14,
+      "highest_tried_hz": 1000000000,
+      "minimum_hz": 633319854.7363281,
+      "response_bound_cycles": 1361636,
+      "response_bound_ms": 2.149997335180489
+     },
+     "2.200": {
+      "attempts": 18,
+      "deadline_cycles": 1044988,
+      "deadline_ms": 2.2,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 474994659.4238281,
+      "response_bound_cycles": 1044988,
+      "response_bound_ms": 2.1999994721363345
+     },
+     "2.250": {
+      "attempts": 18,
+      "deadline_cycles": 992434,
+      "deadline_ms": 2.25,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     },
+     "2.300": {
+      "attempts": 18,
+      "deadline_cycles": 1014488,
+      "deadline_ms": 2.3,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     },
+     "2.350": {
+      "attempts": 18,
+      "deadline_cycles": 1036542,
+      "deadline_ms": 2.35,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     },
+     "2.400": {
+      "attempts": 18,
+      "deadline_cycles": 1058596,
+      "deadline_ms": 2.4,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     },
+     "2.450": {
+      "attempts": 18,
+      "deadline_cycles": 1080650,
+      "deadline_ms": 2.4499999999999997,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     },
+     "2.500": {
+      "attempts": 18,
+      "deadline_cycles": 1102705,
+      "deadline_ms": 2.5,
+      "f_cpu_hz": 380000000.0,
+      "feasible_attempts": 9,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 441082000.7324219,
+      "response_bound_cycles": 977164,
+      "response_bound_ms": 2.215379449574926
+     }
+    },
+    "sweep_from_n_T": true,
+    "sweep_to_n_plus_1_T": true,
+    "v_last": "OBMG"
+   },
+   "E": {
+    "csv_deadline": {
+     "equals_stored_flow": true,
+     "minimum_hz": 449150085.44921875,
+     "response_bound_ms": 1.7481194492364662
+    },
+    "f_cpu_hz": 434900000.0,
+    "first_frequency_hz": 500000000,
+    "max_doublings": 8,
+    "paper_name": "APP-SYN",
+    "period_ms": 0.5,
+    "phase_last": 3,
+    "stored_points": {
+     "1.700": {
+      "equal": true,
+      "minimum_hz": 557209014.8925781,
+      "stored_hz": 557209014.8925781
+     },
+     "1.730": {
+      "equal": true,
+      "minimum_hz": 484523773.1933594,
+      "stored_hz": 484523773.1933594
+     },
+     "1.750": {
+      "equal": true,
+      "minimum_hz": 449150085.44921875,
+      "stored_hz": 449150085.44921875
+     },
+     "2.000": {
+      "equal": true,
+      "minimum_hz": 449150085.44921875,
+      "stored_hz": 449150085.44921875
+     }
+    },
+    "sweep": {
+     "1.500": {
+      "attempts": 9,
+      "deadline_ms": 1.5,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 0,
+      "highest_tried_hz": 128000000000,
+      "minimum_hz": null
+     },
+     "1.550": {
+      "attempts": 23,
+      "deadline_cycles": 3454701,
+      "deadline_ms": 1.55,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 12,
+      "highest_tried_hz": 4000000000,
+      "minimum_hz": 2228839874.267578,
+      "response_bound_cycles": 3454700,
+      "response_bound_ms": 1.5499991901101702
+     },
+     "1.600": {
+      "attempts": 21,
+      "deadline_cycles": 1783074,
+      "deadline_ms": 1.6,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 11,
+      "highest_tried_hz": 2000000000,
+      "minimum_hz": 1114421844.4824219,
+      "response_bound_cycles": 1783073,
+      "response_bound_ms": 1.599998249162214
+     },
+     "1.650": {
+      "attempts": 19,
+      "deadline_cycles": 1225868,
+      "deadline_ms": 1.65,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 8,
+      "highest_tried_hz": 1000000000,
+      "minimum_hz": 742950439.453125,
+      "response_bound_cycles": 1225868,
+      "response_bound_ms": 1.649999697021976
+     },
+     "1.700": {
+      "attempts": 19,
+      "deadline_cycles": 947255,
+      "deadline_ms": 1.7,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 11,
+      "highest_tried_hz": 1000000000,
+      "minimum_hz": 557209014.8925781,
+      "response_bound_cycles": 947255,
+      "response_bound_ms": 1.6999994161663323
+     },
+     "1.730": {
+      "attempts": 18,
+      "deadline_cycles": 838226,
+      "deadline_ms": 1.73,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 10,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 484523773.1933594,
+      "response_bound_cycles": 838226,
+      "response_bound_ms": 1.7299997365980395
+     },
+     "1.750": {
+      "attempts": 18,
+      "deadline_cycles": 786012,
+      "deadline_ms": 1.75,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     },
+     "1.800": {
+      "attempts": 18,
+      "deadline_cycles": 808470,
+      "deadline_ms": 1.8,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     },
+     "1.850": {
+      "attempts": 18,
+      "deadline_cycles": 830927,
+      "deadline_ms": 1.85,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     },
+     "1.900": {
+      "attempts": 18,
+      "deadline_cycles": 853385,
+      "deadline_ms": 1.9,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     },
+     "1.950": {
+      "attempts": 18,
+      "deadline_cycles": 875842,
+      "deadline_ms": 1.95,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     },
+     "2.000": {
+      "attempts": 18,
+      "deadline_cycles": 898300,
+      "deadline_ms": 2.0,
+      "f_cpu_hz": 434900000.0,
+      "feasible_attempts": 6,
+      "highest_tried_hz": 500000000,
+      "minimum_hz": 449150085.44921875,
+      "response_bound_cycles": 785168,
+      "response_bound_ms": 1.7481194492364662
+     }
+    },
+    "sweep_from_n_T": true,
+    "sweep_to_n_plus_1_T": true,
+    "v_last": "J"
+   }
+  }
+ }
+}
