@@ -240,10 +240,17 @@ def draw(app):
         style = "el" if tasks[a]["pe"] == tasks[b]["pe"] else "en"
         L.append(f"  \\draw[{style}] ({pad + pa[0]:.3f},{pad + pa[1]:.3f}) -- ({pad + pb[0]:.3f},{pad + pb[1]:.3f});")
     size = "3.4pt" if len(names) <= 30 else ("2.6pt" if len(names) <= 60 else ("1.9pt" if len(names) <= 150 else "1.4pt"))
+    if named:
+        # each name sits on a white patch over the edges; a name that would cross the right border of the
+        # panel ends at this border, above its dot; the names come before the dots, so that no patch hides a dot
+        patch = "tl, fill=white, fill opacity=0.8, text opacity=1"
+        for n, (x, y) in zip(names, pts):
+            if pad + x + 0.04 + 0.14 * len(lab[n]) > LEFT_W - 0.03:
+                L.append(f"  \\node[{patch}, anchor=south east] at ({LEFT_W - 0.05:.3f},{pad + y + 0.07:.3f}) {{{lab[n]}}};")
+            else:
+                L.append(f"  \\node[{patch}, anchor=south west] at ({pad + x + 0.04:.3f},{pad + y + 0.03:.3f}) {{{lab[n]}}};")
     for n, (x, y) in zip(names, pts):
         L.append(f"  \\node[sn={size}, fill={color(tasks[n]['pe'])}] at ({pad + x:.3f},{pad + y:.3f}) {{}};")
-        if named:
-            L.append(f"  \\node[tl, anchor=south west] at ({pad + x + 0.04:.3f},{pad + y + 0.03:.3f}) {{{lab[n]}}};")
     L.append(f"  \\node[pcap] at ({LEFT_W / 2:.2f},-0.12) {{(ii) Task graph ({len(names)} tasks, {len(app['edges'])} edges)}};")
 
     # ---- (iii) phase diagram, on the right, over the whole height, with its time axis in ms
@@ -279,6 +286,7 @@ def draw(app):
             if xb > xa:
                 L.append(f"  \\fill[black!10] ({xa:.3f},{row[pe] - 0.36 * rh:.3f}) rectangle ({xb:.3f},{row[pe] + 0.36 * rh:.3f});")
     outside = []
+    inside = []  # names inside the bars, drawn after the packet arrows so that no arrow crosses a name
     for pe in pes:
         run = []  # short bars in a row of this PE whose names wait for the end of the run
         prev_end = None
@@ -297,7 +305,7 @@ def draw(app):
                     outside.append((prev_end, row[pe], " ".join(run)))
                 run = []
             if fits:
-                L.append(f"  \\node[tx, text=white, font=\\fontsize{{7}}{{8}}\\bfseries\\selectfont] at ({(xa + xb) / 2:.3f},{row[pe]:.3f}) {{{lab[t]}}};")
+                inside.append(f"  \\node[tx, text=white, font=\\fontsize{{7}}{{8}}\\bfseries\\selectfont] at ({(xa + xb) / 2:.3f},{row[pe]:.3f}) {{{lab[t]}}};")
             else:
                 run.append(lab[t])
             prev_end = xb
@@ -311,6 +319,7 @@ def draw(app):
         ya = row[u["pe"]] - (0.36 * rh if down else -0.36 * rh)
         yb = row[v["pe"]] + (0.36 * rh if down else -0.36 * rh)
         L.append(f"  \\draw[pk] ({xa:.3f},{ya:.3f}) -- ({xb:.3f},{yb:.3f});")
+    L += inside
     for x, y, text in outside:  # the name of a task whose bar is too short goes to the right of the bar
         L.append(f"  \\node[tl, anchor=west, fill=white, fill opacity=0.75, text opacity=1] at ({x + 0.03:.3f},{y:.3f}) {{{text}}};")
     L.append(f"  \\draw[black!60, line width=0.3pt] ({px:.3f},{bottom:.3f}) -- ({px + pw:.3f},{bottom:.3f});")
