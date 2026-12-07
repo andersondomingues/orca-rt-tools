@@ -1,0 +1,3223 @@
+{
+ "_doc": "Reference of experiments/stress (make summary: rttools.paper.stress summary --config config.json): the analysis flow with each skew bound of config.json (flow) and the analysis and checks of the stored runs logs/<run>.{events.txt,RUN_INFO,time.txt} (runs). The runs are simulations (../exp23/simulate.sh with the parameters of config.json, make sim-<run>) of the work tree that added the parameters of this directory to commit 6c95cc3 (repo_state=dirty in RUN_INFO: manycore_pe.sv, weird_a.c, simulate.sh and build_sw.sh with the parameters, each without effect at its default), Questa 2025.3, riscv64-elf-gcc 12.2.0, 2026-12-07, three simulations at a time. Every check of every run passes except response_from_request of run S2b: with a lead of half a phase the end of J comes 877,101 cycles after the release request, above R_bound = 785,171 cycles (which counts from the tick that applies the release: 764,813 cycles there) and below D = 898,304 cycles.",
+ "flow": {
+  "0": {
+   "clock_hz": 449152000,
+   "clock_over_baseline_percent": 0.0,
+   "f_cpu_hz": 434900000.0,
+   "f_noc_hz": 449150085.44921875,
+   "finish": {
+    "A": 28530,
+    "B": 87130,
+    "C": 100825,
+    "D": 107571,
+    "E": 52700,
+    "F": 188371,
+    "G": 224574,
+    "H": 98000,
+    "I": 173370,
+    "J": 111443
+   },
+   "minimum_hz": 449150085.44921875,
+   "period_cycles": 224576,
+   "response_bound": {
+    "cycles": 785171,
+    "ms": 1.7481186769734967,
+    "phase": 3,
+    "task": "J"
+   },
+   "schedule": [
+    {
+     "deadline": 224576,
+     "flow": "f1",
+     "occupancy": 15533,
+     "release": 28530,
+     "s": 28530,
+     "s16": 28544,
+     "source": "A",
+     "target": "C"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f10",
+     "occupancy": 17450,
+     "release": 98000,
+     "s": 98000,
+     "s16": 98000,
+     "source": "H",
+     "target": "J"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f4",
+     "occupancy": 15551,
+     "release": 100825,
+     "s": 116825,
+     "s16": 116832,
+     "source": "C",
+     "target": "E"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f6",
+     "occupancy": 16946,
+     "release": 188371,
+     "s": 188371,
+     "s16": 188384,
+     "source": "F",
+     "target": "G"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f9",
+     "occupancy": 16643,
+     "release": 173370,
+     "s": 205370,
+     "s16": 205376,
+     "source": "I",
+     "target": "J"
+    }
+   ],
+   "schedule_tolerance": {
+    "deadline_slack_min": 2563,
+    "gap_min": 53,
+    "sigma_cycles": 53
+   },
+   "skew_bound_cycles": 0,
+   "w_ni_cycles": 15169
+  },
+  "10000": {
+   "clock_hz": 453952000,
+   "clock_over_baseline_percent": 1.0686805357651752,
+   "f_cpu_hz": 434900000.0,
+   "f_noc_hz": 453922271.7285156,
+   "finish": {
+    "A": 28530,
+    "B": 87130,
+    "C": 100825,
+    "D": 107571,
+    "E": 52700,
+    "F": 188371,
+    "G": 224574,
+    "H": 98000,
+    "I": 173370,
+    "J": 111443
+   },
+   "minimum_hz": 453922271.7285156,
+   "period_cycles": 226976,
+   "response_bound": {
+    "cycles": 792371,
+    "ms": 1.7454951184266179,
+    "phase": 3,
+    "task": "J"
+   },
+   "schedule": [
+    {
+     "deadline": 226976,
+     "flow": "f1",
+     "occupancy": 25533,
+     "release": 28530,
+     "s": 28530,
+     "s16": 28544,
+     "source": "A",
+     "target": "C"
+    },
+    {
+     "deadline": 226976,
+     "flow": "f10",
+     "occupancy": 27450,
+     "release": 98000,
+     "s": 98000,
+     "s16": 98000,
+     "source": "H",
+     "target": "J"
+    },
+    {
+     "deadline": 226976,
+     "flow": "f4",
+     "occupancy": 25551,
+     "release": 100825,
+     "s": 126825,
+     "s16": 126832,
+     "source": "C",
+     "target": "E"
+    },
+    {
+     "deadline": 226976,
+     "flow": "f6",
+     "occupancy": 26946,
+     "release": 188371,
+     "s": 200030,
+     "s16": 200032,
+     "source": "F",
+     "target": "G"
+    },
+    {
+     "deadline": 226976,
+     "flow": "f9",
+     "occupancy": 26643,
+     "release": 173370,
+     "s": 173370,
+     "s16": 173376,
+     "source": "I",
+     "target": "J"
+    }
+   ],
+   "schedule_tolerance": {
+    "deadline_slack_min": 0,
+    "gap_min": 17,
+    "sigma_cycles": 0
+   },
+   "skew_bound_cycles": 10000,
+   "w_ni_cycles": 25169
+  },
+  "3147": {
+   "clock_hz": 449152000,
+   "clock_over_baseline_percent": 0.0,
+   "f_cpu_hz": 434900000.0,
+   "f_noc_hz": 449150085.44921875,
+   "finish": {
+    "A": 28530,
+    "B": 87130,
+    "C": 100825,
+    "D": 107571,
+    "E": 52700,
+    "F": 188371,
+    "G": 224574,
+    "H": 98000,
+    "I": 173370,
+    "J": 111443
+   },
+   "minimum_hz": 449150085.44921875,
+   "period_cycles": 224576,
+   "response_bound": {
+    "cycles": 785171,
+    "ms": 1.7481186769734967,
+    "phase": 3,
+    "task": "J"
+   },
+   "schedule": [
+    {
+     "deadline": 224576,
+     "flow": "f1",
+     "occupancy": 18680,
+     "release": 28530,
+     "s": 28530,
+     "s16": 28544,
+     "source": "A",
+     "target": "C"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f10",
+     "occupancy": 20597,
+     "release": 98000,
+     "s": 98000,
+     "s16": 98000,
+     "source": "H",
+     "target": "J"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f4",
+     "occupancy": 18698,
+     "release": 100825,
+     "s": 118825,
+     "s16": 118832,
+     "source": "C",
+     "target": "E"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f6",
+     "occupancy": 20093,
+     "release": 188371,
+     "s": 194371,
+     "s16": 194384,
+     "source": "F",
+     "target": "G"
+    },
+    {
+     "deadline": 224576,
+     "flow": "f9",
+     "occupancy": 19790,
+     "release": 173370,
+     "s": 173370,
+     "s16": 173376,
+     "source": "I",
+     "target": "J"
+    }
+   ],
+   "schedule_tolerance": {
+    "deadline_slack_min": 10112,
+    "gap_min": 228,
+    "sigma_cycles": 228
+   },
+   "skew_bound_cycles": 3147,
+   "w_ni_cycles": 18316
+  }
+ },
+ "runs": {
+  "S1a": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 39.77959931547486,
+      "mean": 25.51638047248317,
+      "min": 16.65201636133198
+     },
+     "over_t_rtl_percent": {
+      "max": 38.80485067021489,
+      "mean": 23.543760881395844,
+      "min": 13.494016566348588
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -11.765821455384698
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766691,
+     "pass": true,
+     "slack_cycles": 131613
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 12935
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 341,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 329,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11730,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 165,
+     "packets_sent": 165,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 16815,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 319,
+     "pass": true,
+     "phases": 33,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13997
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1914,
+      "1": 1896,
+      "2": 1861,
+      "3": 1878
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 1914,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 136
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764777,
+     "pass": true,
+     "slack_cycles": 20394
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766691,
+     "pass": true,
+     "release_line_max_cycles": 766549,
+     "slack_cycles": 18480
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 148964.04653449447,
+     "measured_mean": 148093.04653449447,
+     "name": "ABDF",
+     "over_mean_percent": 26.45400308481843,
+     "over_measured_percent": 27.197734402826143,
+     "phase_max": 149214.01801280645,
+     "window_max": 149026.47025174124
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 83458.83405745258,
+     "measured_mean": 82578.94120030971,
+     "name": "C",
+     "over_mean_percent": 15.422173204201469,
+     "over_measured_percent": 16.65201636133198,
+     "phase_max": 83698.16480298384,
+     "window_max": 83511.98540075171
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 124901.97508436367,
+     "measured_mean": 124030.97508436367,
+     "name": "EHI",
+     "over_mean_percent": 38.80485067021489,
+     "over_measured_percent": 39.77959931547486,
+     "phase_max": 125151.19782466542,
+     "window_max": 124964.29036262767
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 191596.00354163055,
+     "measured_mean": 183601.00354163055,
+     "name": "GJ",
+     "over_mean_percent": 13.494016566348588,
+     "over_measured_percent": 18.436171810299705,
+     "phase_max": 191865.22124526597,
+     "window_max": 191648.2892559162
+    }
+   },
+   "failed": [],
+   "iterations_complete": 31,
+   "log": "S1a.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": null,
+    "pe_start_cycles": {
+     "0": 53,
+     "1": 35,
+     "3": 17
+    },
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1914,
+     "margin_min_cycles": 1772,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1914
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1896,
+     "margin_min_cycles": 1754,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1896
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1878,
+     "margin_min_cycles": 1736,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1878
+    }
+   },
+   "releases": 34,
+   "run": "S1a",
+   "sim_ns": 20000000,
+   "tick_skew_cycles": 53
+  },
+  "S1b": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 39.779619702782604,
+      "mean": 25.40578501527693,
+      "min": 16.652007227748886
+     },
+     "over_t_rtl_percent": {
+      "max": 38.81475420441088,
+      "mean": 24.035218062233227,
+      "min": 15.417798591266589
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.111390826645563
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 768772,
+     "pass": true,
+     "slack_cycles": 129532
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 12935
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 341,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 329,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11730,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 165,
+     "packets_sent": 165,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 29447,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 319,
+     "pass": true,
+     "phases": 33,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 17143
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1861,
+      "1": 2910,
+      "2": 5008,
+      "3": 3959
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 5008,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 136
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 766911,
+     "pass": true,
+     "slack_cycles": 18260
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 768772,
+     "pass": true,
+     "release_line_max_cycles": 768632,
+     "slack_cycles": 16399
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 148955.15365579227,
+     "measured_mean": 148093.0465129351,
+     "name": "ABDF",
+     "over_mean_percent": 26.46155260615584,
+     "over_measured_percent": 27.19773442134357,
+     "phase_max": 149213.01712887408,
+     "window_max": 149026.06144044982
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 83441.05480890747,
+     "measured_mean": 82578.94766605033,
+     "name": "C",
+     "over_mean_percent": 15.446766847099603,
+     "over_measured_percent": 16.652007227748886,
+     "phase_max": 83699.79721669233,
+     "window_max": 83512.20381635803
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 124893.06413690362,
+     "measured_mean": 124030.95699404647,
+     "name": "EHI",
+     "over_mean_percent": 38.81475420441088,
+     "over_measured_percent": 39.779619702782604,
+     "phase_max": 125152.16707389803,
+     "window_max": 124964.48767166601
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 188402.48441235992,
+     "measured_mean": 184289.37726950276,
+     "name": "GJ",
+     "over_mean_percent": 15.417798591266589,
+     "over_measured_percent": 17.99377870923266,
+     "phase_max": 188660.20715266187,
+     "window_max": 188473.29969062406
+    }
+   },
+   "failed": [],
+   "iterations_complete": 31,
+   "log": "S1b.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 3147,
+    "w_ni_cycles": 18316
+   },
+   "parameters": {
+    "exec_seed": null,
+    "pe_start_cycles": {
+     "1": 1049,
+     "2": 3147,
+     "3": 2098
+    },
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 3147,
+    "table": "weird_a_tt_skew3147.h"
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 2910,
+     "margin_min_cycles": 2768,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 2910
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 5008,
+     "margin_min_cycles": 4866,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 5008
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 3959,
+     "margin_min_cycles": 3817,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 3959
+    }
+   },
+   "releases": 34,
+   "run": "S1b",
+   "sim_ns": 20000000,
+   "tick_skew_cycles": 3147
+  },
+  "S1c": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 39.77969960293282,
+      "mean": 25.40576786141082,
+      "min": 16.651821213800474
+     },
+     "over_t_rtl_percent": {
+      "max": 38.81483300530439,
+      "mean": 24.03331367379443,
+      "min": 15.417850873722657
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.110968613815647
+    },
+    "deadline": {
+     "deadline_cycles": 907904,
+     "max_cycles": 780541,
+     "pass": true,
+     "slack_cycles": 127363
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 12935
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 341,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 329,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11730,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 165,
+     "packets_sent": 165,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 30767,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 319,
+     "pass": true,
+     "phases": 33,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 23998
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1861,
+      "1": 5194,
+      "2": 11861,
+      "3": 8528
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 11861,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 136
+    },
+    "response_bound": {
+     "bound_cycles": 792371,
+     "max_cycles": 778680,
+     "pass": true,
+     "slack_cycles": 13691
+    },
+    "response_from_request": {
+     "bound_cycles": 792371,
+     "max_cycles": 780541,
+     "pass": true,
+     "release_line_max_cycles": 780401,
+     "slack_cycles": 11830
+    }
+   },
+   "clock_hz": 453952000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 148964.0664731664,
+     "measured_mean": 148093.0664731664,
+     "name": "ABDF",
+     "over_mean_percent": 26.45398615909304,
+     "over_measured_percent": 27.19771727742009,
+     "phase_max": 149214.13508794853,
+     "window_max": 149026.62349582996
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 83441.18648997298,
+     "measured_mean": 82579.07934711584,
+     "name": "C",
+     "over_mean_percent": 15.446584657057635,
+     "over_measured_percent": 16.651821213800474,
+     "phase_max": 83700.20393431139,
+     "window_max": 83512.64597371798
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 124892.99323896834,
+     "measured_mean": 124030.8860961112,
+     "name": "EHI",
+     "over_mean_percent": 38.81483300530439,
+     "over_measured_percent": 39.77969960293282,
+     "phase_max": 125151.01068330668,
+     "window_max": 124964.20272271338
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 188402.3990690223,
+     "measured_mean": 184289.29192616514,
+     "name": "GJ",
+     "over_mean_percent": 15.417850873722657,
+     "over_measured_percent": 17.993833351489886,
+     "phase_max": 188660.21804313973,
+     "window_max": 188473.252659251
+    }
+   },
+   "failed": [],
+   "iterations_complete": 31,
+   "log": "S1c.events.txt",
+   "model": {
+    "deadline_cycles": 907904,
+    "response_bound_cycles": 792371,
+    "response_bound_ms": 1.745495118,
+    "skew_bound_cycles": 10000,
+    "w_ni_cycles": 25169
+   },
+   "parameters": {
+    "exec_seed": null,
+    "pe_start_cycles": {
+     "1": 3333,
+     "2": 10000,
+     "3": 6667
+    },
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 10000,
+    "table": "weird_a_tt_skew10000.h"
+   },
+   "passed": true,
+   "period_cycles": 226976,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 4157,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 5194,
+     "margin_min_cycles": 5052,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 4157,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 5194
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 11861,
+     "margin_min_cycles": 11719,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 4157,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 11861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 8528,
+     "margin_min_cycles": 8386,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 4157,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 8528
+    }
+   },
+   "releases": 34,
+   "run": "S1c",
+   "sim_ns": 20000000,
+   "tick_skew_cycles": 10000
+  },
+  "S2a": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 39.77959931547486,
+      "mean": 25.516373100119843,
+      "min": 16.651968496325
+     },
+     "over_t_rtl_percent": {
+      "max": 38.794968650114576,
+      "mean": 23.544357873296516,
+      "min": 13.494033423328604
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -11.651487752323002
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766318,
+     "pass": true,
+     "slack_cycles": 131986
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 12935
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 341,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 329,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11730,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 165,
+     "packets_sent": 165,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 16800,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 319,
+     "pass": true,
+     "phases": 33,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13997
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1505,
+      "1": 1505,
+      "2": 1505,
+      "3": 1505
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 1505,
+     "lead_min_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 136
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764813,
+     "pass": true,
+     "slack_cycles": 20358
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766318,
+     "pass": true,
+     "release_line_max_cycles": 766177,
+     "slack_cycles": 18853
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 148964.0465129351,
+     "measured_mean": 148093.0465129351,
+     "name": "ABDF",
+     "over_mean_percent": 26.45400310311995,
+     "over_measured_percent": 27.19773442134357,
+     "phase_max": 149213.8398825736,
+     "window_max": 149026.51928480572
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 83449.97508436369,
+     "measured_mean": 82578.97508436369,
+     "name": "C",
+     "over_mean_percent": 15.434426316622936,
+     "over_measured_percent": 16.651968496325,
+     "phase_max": 83699.19696229303,
+     "window_max": 83512.31144044947
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 124910.86794150653,
+     "measured_mean": 124030.97508436367,
+     "name": "EHI",
+     "over_mean_percent": 38.794968650114576,
+     "over_measured_percent": 39.77959931547486,
+     "phase_max": 125150.19868703776,
+     "window_max": 124964.01928480573
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 191595.97508436363,
+     "measured_mean": 183600.97508436363,
+     "name": "GJ",
+     "over_mean_percent": 13.494033423328604,
+     "over_measured_percent": 18.436190167335948,
+     "phase_max": 192113.83988257364,
+     "window_max": 191718.0192848057
+    }
+   },
+   "failed": [],
+   "iterations_complete": 31,
+   "log": "S2a.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": null,
+    "pe_start_cycles": {},
+    "release_shift_cycles": 356,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 34,
+   "run": "S2a",
+   "sim_ns": 20000000,
+   "tick_skew_cycles": 0
+  },
+  "S2b": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 39.56343450155483,
+      "mean": 25.80575953973171,
+      "min": 16.651968496325
+     },
+     "over_t_rtl_percent": {
+      "max": 38.868105100417715,
+      "mean": 23.968635031812244,
+      "min": 15.058056305770862
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -11.791166152442004
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 877101,
+     "pass": true,
+     "slack_cycles": 21203
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 12935
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 341,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 504
+    },
+    "job_finish": {
+     "jobs": 329,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11730,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 165,
+     "packets_sent": 165,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 165,
+     "pass": true,
+     "slack_min_cycles": 16799,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 329,
+     "pass": true,
+     "phases": 34,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13999
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 112288,
+      "1": 112288,
+      "2": 112288,
+      "3": 112288
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 112288,
+     "lead_min_cycles": 112288,
+     "margin_min_cycles": 112146,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 136
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764813,
+     "pass": true,
+     "slack_cycles": 20358
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "first_failure": {
+      "from_request": 877101,
+      "iteration": 1
+     },
+     "max_cycles": 877101,
+     "pass": false,
+     "release_line_max_cycles": 876961,
+     "slack_cycles": -91930
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 148907.93937007792,
+     "measured_mean": 148285.93937007792,
+     "name": "ABDF",
+     "over_mean_percent": 26.501649809178627,
+     "over_measured_percent": 27.03227345775624,
+     "phase_max": 148910.1969622929,
+     "window_max": 148908.56144044944
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 83441.08222722083,
+     "measured_mean": 82578.97508436369,
+     "name": "C",
+     "over_mean_percent": 15.44672891188178,
+     "over_measured_percent": 16.651968496325,
+     "phase_max": 83699.19696229303,
+     "window_max": 83512.31144044947
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 124845.08222722088,
+     "measured_mean": 124223.08222722088,
+     "name": "EHI",
+     "over_mean_percent": 38.868105100417715,
+     "over_measured_percent": 39.56343450155483,
+     "phase_max": 124848.19782466524,
+     "window_max": 124846.54036262778
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 188991.5465129351,
+     "measured_mean": 181245.5465129351,
+     "name": "GJ",
+     "over_mean_percent": 15.058056305770862,
+     "over_measured_percent": 19.97536170329077,
+     "phase_max": 191810.10920151486,
+     "window_max": 191530.31144044944
+    }
+   },
+   "failed": [
+    "response_from_request"
+   ],
+   "iterations_complete": 31,
+   "log": "S2b.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": null,
+    "pe_start_cycles": {},
+    "release_shift_cycles": -110427,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": false,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 112288,
+     "margin_min_cycles": 112146,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 113283,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 112288,
+     "margin_min_cycles": 112146,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 113283,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 112288,
+     "margin_min_cycles": 112146,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 113283,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 34,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 112288,
+     "margin_min_cycles": 112146,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 113283,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 34,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 34,
+   "run": "S2b",
+   "sim_ns": 20000000,
+   "tick_skew_cycles": 0
+  },
+  "S3-1": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 84.79104211822664,
+      "mean": 65.35441117935693,
+      "min": 53.46896971240625
+     },
+     "over_t_rtl_percent": {
+      "max": 74.5201175696256,
+      "mean": 59.80646070437817,
+      "min": 48.28894295695452
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.152398619675811
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766395,
+     "pass": true,
+     "slack_cycles": 131909
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 12943
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 340,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 257,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 349,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11738,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 175,
+     "packets_sent": 175,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 16798,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 339,
+     "pass": true,
+     "phases": 35,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13997
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1861,
+      "1": 1861,
+      "2": 1861,
+      "3": 1861
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 1861,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 144
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764534,
+     "pass": true,
+     "slack_cycles": 20637
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766395,
+     "pass": true,
+     "release_line_max_cycles": 766253,
+     "slack_cycles": 18776
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 114130.8578129605,
+     "measured_mean": 113259.8578129605,
+     "name": "ABDF",
+     "over_mean_percent": 65.04826443055869,
+     "over_measured_percent": 66.31753176935776,
+     "phase_max": 142786.92764335172,
+     "window_max": 133675.49475749393
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 63639.38906296039,
+     "measured_mean": 62768.38906296039,
+     "name": "C",
+     "over_mean_percent": 51.36851786037385,
+     "over_measured_percent": 53.46896971240625,
+     "phase_max": 83444.0171288744,
+     "window_max": 71283.28691313748
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 99340.98281296037,
+     "measured_mean": 93819.48281296037,
+     "name": "EHI",
+     "over_mean_percent": 74.5201175696256,
+     "over_measured_percent": 84.79104211822664,
+     "phase_max": 116091.10747676979,
+     "window_max": 103969.01583531586
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 146639.38906296043,
+     "measured_mean": 138644.38906296043,
+     "name": "GJ",
+     "over_mean_percent": 48.28894295695452,
+     "over_measured_percent": 56.84010111743707,
+     "phase_max": 188850.10920151495,
+     "window_max": 159958.01928480578
+    }
+   },
+   "execution": {
+    "every_task_at_top_level": true,
+    "every_task_every_level": true,
+    "pay_iterations": 2,
+    "seed": 1,
+    "share_max_percent": 99.97780244173141,
+    "share_min_percent": 49.833333333333336,
+    "tasks": {
+     "A": {
+      "baseline_time_max_cycles": 14147,
+      "baseline_time_min_cycles": 14147,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83739837398375,
+      "share_min_percent": 49.83739837398374,
+      "time_max_cycles": 14140,
+      "time_min_cycles": 7990,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 14140,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1230
+     },
+     "B": {
+      "baseline_time_max_cycles": 46649,
+      "baseline_time_min_cycles": 46624,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.95614035087719,
+      "share_min_percent": 49.95614035087719,
+      "time_max_cycles": 46640,
+      "time_min_cycles": 23840,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 46640,
+      "uninterrupted_share_percent": 97.22222222222223,
+      "workload": 4560
+     },
+     "C": {
+      "baseline_time_max_cycles": 81093,
+      "baseline_time_min_cycles": 81093,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97465145754119,
+      "share_min_percent": 49.97465145754119,
+      "time_max_cycles": 81084,
+      "time_min_cycles": 41634,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 81084,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 7890
+     },
+     "D": {
+      "baseline_time_max_cycles": 12545,
+      "baseline_time_min_cycles": 12545,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83333333333333,
+      "share_min_percent": 49.833333333333336,
+      "time_max_cycles": 12537,
+      "time_min_cycles": 6537,
+      "top_level_jobs": 2,
+      "top_level_time_max_cycles": 12537,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1200
+     },
+     "E": {
+      "baseline_time_max_cycles": 35498,
+      "baseline_time_min_cycles": 35498,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.94202898550725,
+      "share_min_percent": 49.94202898550725,
+      "time_max_cycles": 35490,
+      "time_min_cycles": 18240,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 35490,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 3450
+     },
+     "F": {
+      "baseline_time_max_cycles": 69160,
+      "baseline_time_min_cycles": 69160,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97050147492625,
+      "share_min_percent": 49.97050147492625,
+      "time_max_cycles": 69152,
+      "time_min_cycles": 35252,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 69152,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 6780
+     },
+     "G": {
+      "baseline_time_max_cycles": 91465,
+      "baseline_time_min_cycles": 90586,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97780244173141,
+      "share_min_percent": 49.97780244173141,
+      "time_max_cycles": 91456,
+      "time_min_cycles": 46406,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 91456,
+      "uninterrupted_share_percent": 94.28571428571429,
+      "workload": 9010
+     },
+     "H": {
+      "baseline_time_max_cycles": 24761,
+      "baseline_time_min_cycles": 24761,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.91452991452991,
+      "share_min_percent": 49.914529914529915,
+      "time_max_cycles": 24752,
+      "time_min_cycles": 13052,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 24752,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 2340
+     },
+     "I": {
+      "baseline_time_max_cycles": 59526,
+      "baseline_time_min_cycles": 59501,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.9647266313933,
+      "share_min_percent": 49.9647266313933,
+      "time_max_cycles": 58555,
+      "time_min_cycles": 29628,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 58555,
+      "uninterrupted_share_percent": 61.76470588235294,
+      "workload": 5670
+     },
+     "J": {
+      "baseline_time_max_cycles": 89058,
+      "baseline_time_min_cycles": 89058,
+      "jobs": 33,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97752808988764,
+      "share_min_percent": 49.97752808988764,
+      "time_max_cycles": 89055,
+      "time_min_cycles": 44555,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 89055,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 8900
+     }
+    },
+    "top_level_within_baseline": true
+   },
+   "failed": [],
+   "iterations_complete": 33,
+   "log": "S3-1.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": 1,
+    "pe_start_cycles": {},
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 36,
+   "run": "S3-1",
+   "sim_ns": 21000000,
+   "tick_skew_cycles": 0
+  },
+  "S3-2": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 83.45604349174384,
+      "mean": 64.74518416466283,
+      "min": 53.46919893188465
+     },
+     "over_t_rtl_percent": {
+      "max": 73.47726044721944,
+      "mean": 59.25972655239694,
+      "min": 47.81570819921252
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.375971368235032
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766397,
+     "pass": true,
+     "slack_cycles": 131907
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 12944
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 340,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 355,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 724
+    },
+    "job_finish": {
+     "jobs": 349,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11739,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 175,
+     "packets_sent": 175,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 16798,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 339,
+     "pass": true,
+     "phases": 35,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13779
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1861,
+      "1": 1861,
+      "2": 1861,
+      "3": 1861
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 1861,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 144
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764536,
+     "pass": true,
+     "slack_cycles": 20635
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766397,
+     "pass": true,
+     "release_line_max_cycles": 766255,
+     "slack_cycles": 18774
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 114609.70156296031,
+     "measured_mean": 113738.70156296031,
+     "name": "ABDF",
+     "over_mean_percent": 64.35868642107863,
+     "over_measured_percent": 65.61732937994444,
+     "phase_max": 140557.19609992034,
+     "window_max": 123433.04036262773
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 63631.514062960385,
+     "measured_mean": 62768.295312960385,
+     "name": "C",
+     "over_mean_percent": 51.38725114207718,
+     "over_measured_percent": 53.46919893188465,
+     "phase_max": 83444.92678097919,
+     "window_max": 70889.76583531548
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 99938.17031296037,
+     "measured_mean": 94502.20156296037,
+     "name": "EHI",
+     "over_mean_percent": 73.47726044721944,
+     "over_measured_percent": 83.45604349174384,
+     "phase_max": 122040.10488965143,
+     "window_max": 108043.31144044957
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 147108.8578129604,
+     "measured_mean": 139000.6078129604,
+     "name": "GJ",
+     "over_mean_percent": 47.81570819921252,
+     "over_measured_percent": 56.43816485507842,
+     "phase_max": 183872.10833914255,
+     "window_max": 169914.99475749352
+    }
+   },
+   "execution": {
+    "every_task_at_top_level": true,
+    "every_task_every_level": true,
+    "pay_iterations": 2,
+    "seed": 2,
+    "share_max_percent": 99.97780244173141,
+    "share_min_percent": 49.833333333333336,
+    "tasks": {
+     "A": {
+      "baseline_time_max_cycles": 14147,
+      "baseline_time_min_cycles": 14147,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83739837398375,
+      "share_min_percent": 49.83739837398374,
+      "time_max_cycles": 14140,
+      "time_min_cycles": 7990,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 14140,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1230
+     },
+     "B": {
+      "baseline_time_max_cycles": 46649,
+      "baseline_time_min_cycles": 46624,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.95614035087719,
+      "share_min_percent": 49.95614035087719,
+      "time_max_cycles": 46640,
+      "time_min_cycles": 23840,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 46640,
+      "uninterrupted_share_percent": 97.22222222222223,
+      "workload": 4560
+     },
+     "C": {
+      "baseline_time_max_cycles": 81093,
+      "baseline_time_min_cycles": 81093,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97465145754119,
+      "share_min_percent": 49.97465145754119,
+      "time_max_cycles": 81084,
+      "time_min_cycles": 41634,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 81084,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 7890
+     },
+     "D": {
+      "baseline_time_max_cycles": 12545,
+      "baseline_time_min_cycles": 12545,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83333333333333,
+      "share_min_percent": 49.833333333333336,
+      "time_max_cycles": 12537,
+      "time_min_cycles": 6537,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 12537,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1200
+     },
+     "E": {
+      "baseline_time_max_cycles": 35498,
+      "baseline_time_min_cycles": 35498,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.94202898550725,
+      "share_min_percent": 49.94202898550725,
+      "time_max_cycles": 35490,
+      "time_min_cycles": 18240,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 35490,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 3450
+     },
+     "F": {
+      "baseline_time_max_cycles": 69160,
+      "baseline_time_min_cycles": 69160,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97050147492625,
+      "share_min_percent": 49.97050147492625,
+      "time_max_cycles": 69152,
+      "time_min_cycles": 35252,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 69152,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 6780
+     },
+     "G": {
+      "baseline_time_max_cycles": 91465,
+      "baseline_time_min_cycles": 90586,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97780244173141,
+      "share_min_percent": 49.97780244173141,
+      "time_max_cycles": 91456,
+      "time_min_cycles": 46406,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 91456,
+      "uninterrupted_share_percent": 91.42857142857143,
+      "workload": 9010
+     },
+     "H": {
+      "baseline_time_max_cycles": 24761,
+      "baseline_time_min_cycles": 24761,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.91452991452991,
+      "share_min_percent": 49.914529914529915,
+      "time_max_cycles": 24752,
+      "time_min_cycles": 13052,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 24752,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 2340
+     },
+     "I": {
+      "baseline_time_max_cycles": 59526,
+      "baseline_time_min_cycles": 59501,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.9647266313933,
+      "share_min_percent": 49.9647266313933,
+      "time_max_cycles": 58555,
+      "time_min_cycles": 29628,
+      "top_level_jobs": 2,
+      "top_level_time_max_cycles": 58555,
+      "uninterrupted_share_percent": 61.76470588235294,
+      "workload": 5670
+     },
+     "J": {
+      "baseline_time_max_cycles": 89058,
+      "baseline_time_min_cycles": 89058,
+      "jobs": 33,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97752808988764,
+      "share_min_percent": 49.97752808988764,
+      "time_max_cycles": 89055,
+      "time_min_cycles": 44555,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 89055,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 8900
+     }
+    },
+    "top_level_within_baseline": true
+   },
+   "failed": [],
+   "iterations_complete": 33,
+   "log": "S3-2.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": 2,
+    "pe_start_cycles": {},
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 36,
+   "run": "S3-2",
+   "sim_ns": 21000000,
+   "tick_skew_cycles": 0
+  },
+  "S3-3": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 84.89247291042213,
+      "mean": 65.46042691057558,
+      "min": 54.276533588489094
+     },
+     "over_t_rtl_percent": {
+      "max": 74.61058364135447,
+      "mean": 59.906902772124965,
+      "min": 47.96145428006059
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.267410316623804
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766395,
+     "pass": true,
+     "slack_cycles": 131909
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 12942
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 340,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 488,
+     "inject_delay_min_cycles": 354,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 349,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11737,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 175,
+     "packets_sent": 175,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 16798,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 339,
+     "pass": true,
+     "phases": 35,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 13964
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 1861,
+      "1": 1861,
+      "2": 1861,
+      "3": 1861
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 1861,
+     "lead_min_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 144
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 764534,
+     "pass": true,
+     "slack_cycles": 20637
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766395,
+     "pass": true,
+     "release_line_max_cycles": 766253,
+     "slack_cycles": 18776
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 114219.48281296043,
+     "measured_mean": 113340.70156296043,
+     "name": "ABDF",
+     "over_mean_percent": 64.92020044291921,
+     "over_measured_percent": 66.1989006617896,
+     "phase_max": 143717.19868703795,
+     "window_max": 122635.04036262786
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 63318.60781296044,
+     "measured_mean": 62439.82656296044,
+     "name": "C",
+     "over_mean_percent": 52.135372724165585,
+     "over_measured_percent": 54.276533588489094,
+     "phase_max": 83444.92936809642,
+     "window_max": 68651.97367967185
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 99289.51406296047,
+     "measured_mean": 93768.01406296047,
+     "name": "EHI",
+     "over_mean_percent": 74.61058364135447,
+     "over_measured_percent": 84.89247291042213,
+     "phase_max": 116730.01626650215,
+     "window_max": 104327.26583531561
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 146963.95156296037,
+     "measured_mean": 138968.95156296037,
+     "name": "GJ",
+     "over_mean_percent": 47.96145428006059,
+     "over_measured_percent": 56.47380048160147,
+     "phase_max": 188600.01626650154,
+     "window_max": 170228.03691313753
+    }
+   },
+   "execution": {
+    "every_task_at_top_level": true,
+    "every_task_every_level": true,
+    "pay_iterations": 2,
+    "seed": 3,
+    "share_max_percent": 99.97780244173141,
+    "share_min_percent": 49.833333333333336,
+    "tasks": {
+     "A": {
+      "baseline_time_max_cycles": 14147,
+      "baseline_time_min_cycles": 14147,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83739837398375,
+      "share_min_percent": 49.83739837398374,
+      "time_max_cycles": 14140,
+      "time_min_cycles": 7990,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 14140,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1230
+     },
+     "B": {
+      "baseline_time_max_cycles": 46649,
+      "baseline_time_min_cycles": 46624,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.95614035087719,
+      "share_min_percent": 49.95614035087719,
+      "time_max_cycles": 46640,
+      "time_min_cycles": 23815,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 46640,
+      "uninterrupted_share_percent": 97.22222222222223,
+      "workload": 4560
+     },
+     "C": {
+      "baseline_time_max_cycles": 81093,
+      "baseline_time_min_cycles": 81093,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97465145754119,
+      "share_min_percent": 49.97465145754119,
+      "time_max_cycles": 81084,
+      "time_min_cycles": 41634,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 81084,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 7890
+     },
+     "D": {
+      "baseline_time_max_cycles": 12545,
+      "baseline_time_min_cycles": 12545,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83333333333333,
+      "share_min_percent": 49.833333333333336,
+      "time_max_cycles": 12537,
+      "time_min_cycles": 6537,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 12537,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1200
+     },
+     "E": {
+      "baseline_time_max_cycles": 35498,
+      "baseline_time_min_cycles": 35498,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.94202898550725,
+      "share_min_percent": 49.94202898550725,
+      "time_max_cycles": 35490,
+      "time_min_cycles": 18240,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 35490,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 3450
+     },
+     "F": {
+      "baseline_time_max_cycles": 69160,
+      "baseline_time_min_cycles": 69160,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97050147492625,
+      "share_min_percent": 49.97050147492625,
+      "time_max_cycles": 69152,
+      "time_min_cycles": 35252,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 69152,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 6780
+     },
+     "G": {
+      "baseline_time_max_cycles": 91465,
+      "baseline_time_min_cycles": 90586,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97780244173141,
+      "share_min_percent": 49.97780244173141,
+      "time_max_cycles": 91456,
+      "time_min_cycles": 46406,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 91456,
+      "uninterrupted_share_percent": 94.28571428571429,
+      "workload": 9010
+     },
+     "H": {
+      "baseline_time_max_cycles": 24761,
+      "baseline_time_min_cycles": 24761,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.91452991452991,
+      "share_min_percent": 49.914529914529915,
+      "time_max_cycles": 24752,
+      "time_min_cycles": 13052,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 24752,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 2340
+     },
+     "I": {
+      "baseline_time_max_cycles": 59526,
+      "baseline_time_min_cycles": 59501,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.9647266313933,
+      "share_min_percent": 49.9647266313933,
+      "time_max_cycles": 58555,
+      "time_min_cycles": 29628,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 58555,
+      "uninterrupted_share_percent": 61.76470588235294,
+      "workload": 5670
+     },
+     "J": {
+      "baseline_time_max_cycles": 89058,
+      "baseline_time_min_cycles": 89058,
+      "jobs": 33,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97752808988764,
+      "share_min_percent": 49.97752808988764,
+      "time_max_cycles": 89055,
+      "time_min_cycles": 44555,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 89055,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 8900
+     }
+    },
+    "top_level_within_baseline": true
+   },
+   "failed": [],
+   "iterations_complete": 33,
+   "log": "S3-3.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 0,
+    "w_ni_cycles": 15169
+   },
+   "parameters": {
+    "exec_seed": 3,
+    "pe_start_cycles": {},
+    "release_shift_cycles": 0,
+    "skew_bound_cycles": 0,
+    "table": null
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1861,
+     "margin_min_cycles": 1719,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 6720,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 36,
+   "run": "S3-3",
+   "sim_ns": 21000000,
+   "tick_skew_cycles": 0
+  },
+  "S4": {
+   "checks": {
+    "cpu_estimate": {
+     "over_measured_percent": {
+      "max": 85.31867955568255,
+      "mean": 65.30013591982677,
+      "min": 53.26833716949687
+     },
+     "over_t_rtl_percent": {
+      "max": 74.92202020620931,
+      "mean": 59.72262325975642,
+      "min": 48.61680531936645
+     },
+     "pass": true,
+     "phase_max_over_estimate_percent": -13.63454192766573
+    },
+    "deadline": {
+     "deadline_cycles": 898304,
+     "max_cycles": 766041,
+     "pass": true,
+     "slack_cycles": 132263
+    },
+    "enqueue": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 12943
+    },
+    "injection": {
+     "early": 0,
+     "end_wait_above_bound": 0,
+     "end_wait_max_cycles": 340,
+     "header_above_bound": 0,
+     "header_wait_max_cycles": 0,
+     "inject_above_bound": 0,
+     "inject_delay_max_cycles": 394,
+     "inject_delay_min_cycles": 353,
+     "pass": true,
+     "rx_wait_above_bound": 0,
+     "rx_wait_max_cycles": 505
+    },
+    "job_finish": {
+     "jobs": 349,
+     "late": 0,
+     "pass": true,
+     "slack_min_cycles": 11738,
+     "unchecked": 0
+    },
+    "monitor": {
+     "packets_received": 175,
+     "packets_sent": 175,
+     "pass": true
+    },
+    "packet_deadlines": {
+     "late": 0,
+     "packets": 175,
+     "pass": true,
+     "slack_min_cycles": 26300,
+     "unchecked": 0
+    },
+    "phase_conformance": {
+     "early_jobs": 0,
+     "jobs": 339,
+     "pass": true,
+     "phases": 35,
+     "phases_cpu_above": 0,
+     "phases_with_a_task_twice": 0
+    },
+    "reception_end": {
+     "latency_above_occupancy": 0,
+     "ni_overlaps": 0,
+     "occupancy_above": 0,
+     "pass": true,
+     "slack_min_cycles": 17144
+    },
+    "release_handler": {
+     "acknowledge_latency_max_cycles": 142,
+     "late": 0,
+     "lead_cycles": {
+      "0": 2554,
+      "1": 3603,
+      "2": 4652,
+      "3": 1505
+     },
+     "lead_floor_cycles": 1504,
+     "lead_max_cycles": 4652,
+     "lead_min_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "pass": true,
+     "premise_holds": true,
+     "requests": 144
+    },
+    "response_bound": {
+     "bound_cycles": 785171,
+     "max_cycles": 763487,
+     "pass": true,
+     "slack_cycles": 21684
+    },
+    "response_from_request": {
+     "bound_cycles": 785171,
+     "max_cycles": 766041,
+     "pass": true,
+     "release_line_max_cycles": 765901,
+     "slack_cycles": 19130
+    }
+   },
+   "clock_hz": 449152000,
+   "cpu": {
+    "0-0": {
+     "estimated": 188371,
+     "mean": 114748.50786892485,
+     "measured_mean": 113877.50786892485,
+     "name": "ABDF",
+     "over_mean_percent": 64.15986882824899,
+     "over_measured_percent": 65.41545694591294,
+     "phase_max": 138456.1577459018,
+     "window_max": 123002.18273853585
+    },
+    "0-1": {
+     "estimated": 96330,
+     "mean": 63713.773390956456,
+     "measured_mean": 62850.554640956456,
+     "name": "C",
+     "over_mean_percent": 51.19179868520092,
+     "over_measured_percent": 53.26833716949687,
+     "phase_max": 83195.8457610796,
+     "window_max": 76152.27516331185
+    },
+    "1-0": {
+     "estimated": 173370,
+     "mean": 99112.73594692098,
+     "measured_mean": 93552.36094692098,
+     "name": "EHI",
+     "over_mean_percent": 74.92202020620931,
+     "over_measured_percent": 85.31867955568255,
+     "phase_max": 117451.07672600234,
+     "window_max": 104776.73767166605
+    },
+    "1-1": {
+     "estimated": 217450,
+     "mean": 146315.88906296037,
+     "measured_mean": 138328.67031296037,
+     "name": "GJ",
+     "over_mean_percent": 48.61680531936645,
+     "over_measured_percent": 57.198070008214735,
+     "phase_max": 185186.8364330836,
+     "window_max": 164281.76583531554
+    }
+   },
+   "execution": {
+    "every_task_at_top_level": true,
+    "every_task_every_level": true,
+    "pay_iterations": 2,
+    "seed": 4,
+    "share_max_percent": 99.97780244173141,
+    "share_min_percent": 49.833333333333336,
+    "tasks": {
+     "A": {
+      "baseline_time_max_cycles": 14147,
+      "baseline_time_min_cycles": 14147,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83739837398375,
+      "share_min_percent": 49.83739837398374,
+      "time_max_cycles": 14140,
+      "time_min_cycles": 7990,
+      "top_level_jobs": 2,
+      "top_level_time_max_cycles": 14140,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1230
+     },
+     "B": {
+      "baseline_time_max_cycles": 46649,
+      "baseline_time_min_cycles": 46624,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.95614035087719,
+      "share_min_percent": 49.95614035087719,
+      "time_max_cycles": 46640,
+      "time_min_cycles": 23840,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 46640,
+      "uninterrupted_share_percent": 97.22222222222223,
+      "workload": 4560
+     },
+     "C": {
+      "baseline_time_max_cycles": 81093,
+      "baseline_time_min_cycles": 81093,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97465145754119,
+      "share_min_percent": 49.97465145754119,
+      "time_max_cycles": 81084,
+      "time_min_cycles": 41634,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 81084,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 7890
+     },
+     "D": {
+      "baseline_time_max_cycles": 12545,
+      "baseline_time_min_cycles": 12545,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.83333333333333,
+      "share_min_percent": 49.833333333333336,
+      "time_max_cycles": 12537,
+      "time_min_cycles": 6537,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 12537,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 1200
+     },
+     "E": {
+      "baseline_time_max_cycles": 35498,
+      "baseline_time_min_cycles": 35498,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.94202898550725,
+      "share_min_percent": 49.94202898550725,
+      "time_max_cycles": 35490,
+      "time_min_cycles": 18240,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 35490,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 3450
+     },
+     "F": {
+      "baseline_time_max_cycles": 69160,
+      "baseline_time_min_cycles": 69160,
+      "jobs": 36,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97050147492625,
+      "share_min_percent": 49.97050147492625,
+      "time_max_cycles": 69152,
+      "time_min_cycles": 35252,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 69152,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 6780
+     },
+     "G": {
+      "baseline_time_max_cycles": 91465,
+      "baseline_time_min_cycles": 90586,
+      "jobs": 35,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97780244173141,
+      "share_min_percent": 49.97780244173141,
+      "time_max_cycles": 91456,
+      "time_min_cycles": 45532,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 91456,
+      "uninterrupted_share_percent": 85.71428571428571,
+      "workload": 9010
+     },
+     "H": {
+      "baseline_time_max_cycles": 24761,
+      "baseline_time_min_cycles": 24761,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.91452991452991,
+      "share_min_percent": 49.914529914529915,
+      "time_max_cycles": 24752,
+      "time_min_cycles": 13052,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 24752,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 2340
+     },
+     "I": {
+      "baseline_time_max_cycles": 59526,
+      "baseline_time_min_cycles": 59501,
+      "jobs": 34,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.9647266313933,
+      "share_min_percent": 49.9647266313933,
+      "time_max_cycles": 58555,
+      "time_min_cycles": 29628,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 58555,
+      "uninterrupted_share_percent": 67.6470588235294,
+      "workload": 5670
+     },
+     "J": {
+      "baseline_time_max_cycles": 89058,
+      "baseline_time_min_cycles": 89058,
+      "jobs": 33,
+      "levels": 31,
+      "repeated_level": false,
+      "share_max_percent": 99.97752808988764,
+      "share_min_percent": 49.97752808988764,
+      "time_max_cycles": 89055,
+      "time_min_cycles": 44555,
+      "top_level_jobs": 1,
+      "top_level_time_max_cycles": 89055,
+      "uninterrupted_share_percent": 100.0,
+      "workload": 8900
+     }
+    },
+    "top_level_within_baseline": true
+   },
+   "failed": [],
+   "iterations_complete": 33,
+   "log": "S4.events.txt",
+   "model": {
+    "deadline_cycles": 898304,
+    "response_bound_cycles": 785171,
+    "response_bound_ms": 1.748118677,
+    "skew_bound_cycles": 3147,
+    "w_ni_cycles": 18316
+   },
+   "parameters": {
+    "exec_seed": 4,
+    "pe_start_cycles": {
+     "0": 1049,
+     "1": 2098,
+     "2": 3147
+    },
+    "release_shift_cycles": 356,
+    "skew_bound_cycles": 3147,
+    "table": "weird_a_tt_skew3147.h"
+   },
+   "passed": true,
+   "period_cycles": 224576,
+   "release": {
+    "0-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 2554,
+     "margin_min_cycles": 2412,
+     "node": 0,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 2910
+    },
+    "0-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 3603,
+     "margin_min_cycles": 3461,
+     "node": 1,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 3959
+    },
+    "1-0": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 4652,
+     "margin_min_cycles": 4510,
+     "node": 2,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 5008
+    },
+    "1-1": {
+     "acknowledge_latency_max_cycles": 142,
+     "acknowledged": 36,
+     "first_late": null,
+     "late": 0,
+     "lead_above_floor": true,
+     "lead_cycles": 1505,
+     "margin_min_cycles": 1363,
+     "node": 3,
+     "premise": {
+      "activity_in_lead_cycles": 1464,
+      "after_request": 0,
+      "holds": true,
+      "margin_min_cycles": 14269,
+      "required_margin_cycles": 1016,
+      "violations": 0
+     },
+     "requests": 36,
+     "tick_residue": 1861
+    }
+   },
+   "releases": 36,
+   "run": "S4",
+   "sim_ns": 21000000,
+   "tick_skew_cycles": 3147
+  }
+ }
+}

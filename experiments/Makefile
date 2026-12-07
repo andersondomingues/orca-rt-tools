@@ -27,6 +27,9 @@ DIRS   += car-v-rtl
 DIRS   += ablation
 # automotive: engine-control workload (Kramer et al., WATERS 2015), general phase model, about 10 s
 DIRS   += automotive
+# stress: analysis of the stored RTL stress runs of application E (tick skew, release lead, execution
+# times), about 45 s
+DIRS   += stress
 
 .PHONY: all clean $(DIRS)
 

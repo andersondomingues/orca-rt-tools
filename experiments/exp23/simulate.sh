@@ -51,6 +51,30 @@
 #               has tick_cycles=
 #   WARMUP_NS   instant of the first release in ns of platform time
 #               (default 3000000, config.json warmup_s)
+#   RELEASE_SHIFT
+#               cycles added to WARMUP_CYCLES (integer, default 0): the release
+#               generator raises every request that many cycles later
+#               (negative: earlier), which moves the lead of the request to
+#               the tick of its phase by the same amount (experiments/stress).
+#               RUN_INFO has release_shift_cycles= when it is not 0
+#   EXEC_SEED   builds the application with -DUCX_EXEC_SEED=<seed>
+#               (nonnegative integer; unset: the build without it): every job
+#               of app/weird_a.c executes for a share of its workload that the
+#               seed, the task and the job select (experiments/stress); only
+#               for an application whose source has the macro. RUN_INFO has
+#               exec_seed=
+#   TT_TABLE    file that replaces app/<app>_tt.h in the copy of the build
+#               (build_sw.sh): the injection table of another link schedule
+#               (experiments/stress: the schedule of the flow with a skew
+#               bound). The lines "Queue:", "Costs:" and "Deadline:" of
+#               RUN_INFO and of the build come from this file, and RUN_INFO has
+#               tt_table= and tt_table_sha256=; a line "Skew bound: <n>
+#               cycles" of the table gives skew_bound_cycles=<n> in RUN_INFO
+#               (rttools.paper.stress takes the model of that bound)
+#   VSIM_OPTS   see below; +PE_START_<k>=<cycles> starts the CPU and the
+#               peripherals of the PE with node index k that many cycles
+#               after the reset of the platform (manycore_pe.sv: a skew
+#               between the ticks of the PEs)
 #   RELEASE_MASK
 #               overrides the value of app/<app>.sim (release generator of
 #               manycore_pe.sv: bit k of the mask, decimal, = PE with node
@@ -180,6 +204,12 @@ RELEASE_CYCLES=$(( F_CLK * RELEASE_NS / 1000000000 ))
 if [ -n "$TICK_CYCLES" ]; then TICK_CYCLES=$RELEASE_CYCLES; fi
 (( F_CLK * WARMUP_NS % 1000000000 == 0 )) || fail_clock "WARMUP_NS F_CLK is not a whole number of cycles"
 WARMUP_CYCLES=$(( F_CLK * WARMUP_NS / 1000000000 ))
+RELEASE_SHIFT=${RELEASE_SHIFT:-0}
+[[ "$RELEASE_SHIFT" =~ ^-?[0-9]+$ ]] || { echo "RELEASE_SHIFT must be an integer: $RELEASE_SHIFT" >&2; exit 2; }
+if [ "$RELEASE_SHIFT" != 0 ]; then
+	WARMUP_CYCLES=$(( WARMUP_CYCLES + RELEASE_SHIFT ))
+	(( WARMUP_CYCLES > 0 )) || fail_clock "RELEASE_SHIFT=$RELEASE_SHIFT moves the first release before cycle 1"
+fi
 HALF_FS=$(( 500000000000000 / F_CLK ))
 F_EXACT=$(awk -v h="$HALF_FS" 'BEGIN { printf "%.3f", 1e15 / (2 * h) }')
 # -g options only for values that differ from the defaults of
@@ -201,6 +231,20 @@ setup() { # setup <key>: value of <key> in app/<app>.sim, or empty
 		sed -n "s/^$1=\([0-9x]*\)\$/\1/p" "$UCX_APP/$APP.sim" | tail -1
 	fi
 }
+EXEC_DEFS=
+if [ -n "${EXEC_SEED:-}" ]; then
+	[[ "$EXEC_SEED" =~ ^(0|[1-9][0-9]*)$ ]] || { echo "EXEC_SEED must be a nonnegative integer: $EXEC_SEED" >&2; exit 2; }
+	grep -q "UCX_EXEC_SEED" "$UCX_APP/$APP.c" \
+		|| { echo "EXEC_SEED: app/$APP.c has no UCX_EXEC_SEED variant" >&2; exit 2; }
+	EXEC_DEFS="-DUCX_EXEC_SEED=$EXEC_SEED"
+fi
+TT_H="$UCX_APP/${APP}_tt.h"
+if [ -n "${TT_TABLE:-}" ]; then
+	[ -f "$TT_TABLE" ] || { echo "TT_TABLE: no file $TT_TABLE" >&2; exit 2; }
+	TT_TABLE=$(cd "$(dirname "$TT_TABLE")" && pwd)/$(basename "$TT_TABLE")
+	export TT_TABLE
+	TT_H=$TT_TABLE
+fi
 MESH=${MESH_ARG:-$(setup MESH)}
 MESH=${MESH:-2x2}
 if ! [[ "$MESH" =~ ^([1-9][0-9]*)x([1-9][0-9]*)$ ]]; then
@@ -221,8 +265,8 @@ APP_GENERICS=""
 K_TASKS=${MAX_TASKS:-$(setup MAX_TASKS)}
 K_SLOTS=${MAX_PKT_QUEUE_SLOTS:-$(setup MAX_PKT_QUEUE_SLOTS)}
 K_TT=${NOC_TT_SLOTS:-}
-if [ -z "$K_TT" ] && [ -f "$UCX_APP/${APP}_tt.h" ]; then
-	K_TT=$(sed -n 's/^ \* Queue: NOC_TT_SLOTS \([0-9]*\) .*$/\1/p' "$UCX_APP/${APP}_tt.h" | head -1)
+if [ -z "$K_TT" ] && [ -f "$TT_H" ]; then
+	K_TT=$(sed -n 's/^ \* Queue: NOC_TT_SLOTS \([0-9]*\) .*$/\1/p' "$TT_H" | head -1)
 fi
 RAM_BYTES=${RAM_BYTES:-}
 if [ -n "$RAM_BYTES" ] && [ "$RAM_BYTES" != 65536 ]; then
@@ -266,8 +310,8 @@ if [ "${REQUIRE_CLEAN:-0}" = 1 ]; then
 fi
 # copy of pkt-sim and build of the software (build_sw.sh: application
 # $APP) at the clock of the run (F_CLK, F_TICK), always with the
-# instrumentation writes (UCX_CFLAGS empty)
-APP="$APP" F_CLK="$F_CLK" F_TICK="$F_TICK" UCX_CFLAGS= MAX_TASKS="$K_TASKS" MAX_PKT_QUEUE_SLOTS="$K_SLOTS" \
+# instrumentation writes (UCX_CFLAGS empty, or the definition of EXEC_SEED alone)
+APP="$APP" F_CLK="$F_CLK" F_TICK="$F_TICK" UCX_CFLAGS="$EXEC_DEFS" MAX_TASKS="$K_TASKS" MAX_PKT_QUEUE_SLOTS="$K_SLOTS" \
 	NOC_TT_SLOTS="$K_TT" TICK_CYCLES="$TICK_CYCLES" RAM_BYTES="$RAM_BYTES" "$HERE/build_sw.sh" "$OUT"
 
 SIM="$OUT/pkt-sim/manycore_modelsim"
@@ -309,6 +353,12 @@ fi
 	echo "clock_hz_exact=$F_EXACT"
 	echo "release_cycles=$RELEASE_CYCLES"
 	echo "warmup_cycles=$WARMUP_CYCLES"
+	if [ "$RELEASE_SHIFT" != 0 ]; then echo "release_shift_cycles=$RELEASE_SHIFT"; fi
+	if [ -n "${EXEC_SEED:-}" ]; then echo "exec_seed=$EXEC_SEED"; fi
+	if [ -n "${TT_TABLE:-}" ]; then
+		echo "tt_table=$(basename "$TT_TABLE") tt_table_sha256=$(sha256sum "$TT_TABLE" | cut -d' ' -f1)"
+		sed -n 's/^ \* Skew bound: \([0-9]*\) cycles.*$/skew_bound_cycles=\1/p' "$TT_TABLE" | head -1
+	fi
 	if [ -n "$TICK_CYCLES" ]; then echo "tick_cycles=$TICK_CYCLES"; fi
 	if [ -n "$K_TASKS" ]; then echo "max_tasks=$K_TASKS"; fi
 	if [ -n "$K_SLOTS" ]; then echo "max_pkt_queue_slots=$K_SLOTS"; fi
@@ -324,7 +374,6 @@ fi
 	fi
 	# costs of the link schedule of the table of the image (line "Costs:" of app/<app>_tt.h,
 	# rttools.ucxgen tt --costs); the images without a table take the costs of the CSV
-	TT_H="$UCX_APP/${APP}_tt.h"
 	if [ -f "$TT_H" ] && grep -q "^ \* Costs: max(CSV, static) " "$TT_H"; then
 		sed -n 's/^ \* Costs: max(CSV, static) \([^ ]*\) sha256 \([0-9a-f]*\)$/costs=max_csv_static costs_file=\1 costs_sha256=\2/p' "$TT_H" | head -1
 	else

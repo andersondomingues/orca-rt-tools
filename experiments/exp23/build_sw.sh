@@ -35,6 +35,10 @@
 #               to tag r11-rc5)
 #   APP         application of pkt-sim/software/ucx-os (Makefile target and
 #               app/<APP>.c; default weird_a, application E of run F)
+#   TT_TABLE    file that replaces app/<APP>_tt.h in the copy of pkt-sim
+#               before the build (unset: the table of the tree): the
+#               injection table of another link schedule (simulate.sh,
+#               experiments/stress)
 #   MAX_TASKS, MAX_PKT_QUEUE_SLOTS, NOC_TT_SLOTS
 #               limits of the kernel (make MAX_TASKS= MAX_PKT_QUEUE_SLOTS=
 #               NOC_TT_SLOTS=; unset: the defaults of include/lib/noc.h, 16
@@ -79,6 +83,10 @@ OUT=$(cd "$OUT" && pwd)
 rm -rf "$OUT/pkt-sim"
 cp -a "$REPO/pkt-sim" "$OUT/pkt-sim"
 mkdir -p "$OUT/pkt-sim/logs"
+if [ -n "${TT_TABLE:-}" ]; then
+	[ -f "$TT_TABLE" ] || { echo "TT_TABLE: no file $TT_TABLE" >&2; exit 2; }
+	cp "$TT_TABLE" "$OUT/pkt-sim/software/ucx-os/app/${APP}_tt.h"
+fi
 
 case ${ISR_NESTING:-0} in
 	0) ;;

@@ -1,0 +1,39 @@
+{
+ "_doc": "experiments/stress: RTL stress runs of application E (pkt-sim/software/ucx-os/app/weird_a.c) on the 2x2 manycore at the clock of the flow. app: the inputs of the model of the stored run XH (../tt/config.json, application E: costs max(CSV, static t(v) of the image), kernel terms of the image for premise (ii), handlers and release handler of ../cputime/config.json). bounds: skew bounds sigma (cycles) of `make flow` (0: the model of the stored runs; 3147: the bound of ../ablation/config.json; 10000: the largest multiple of 1,000 cycles that keeps the clock of the flow within 2 % of the clock without a bound). tables: injection tables of the link schedule of the flow with a skew bound, at the clock that the flow returns for it (make tables). premise.lead_floor_cycles: the activity that can precede the release handler in the lead, 1,191 + 60 + 253 cycles over the images of the runs (rttools/modules/routing/router.py; 1,464 for the image of E). runs: clock_hz, sim_ns (default: sim_ns), pe_start_cycles (start offset of the PEs with node index 0, 1, 2, 3: PE x-y has node index 2 y + x; tasks ABDF, C, EHI, GJ), table (default: the table of the tree, no skew bound), release_shift_cycles (the release requests that many cycles later; the lead of a PE is 1861 + its start offset - the shift), exec_seed (execution times of the jobs between half and all of the workload, app/weird_a.c). rttools/paper/stress.py; paths relative to this file.",
+ "app": {
+  "image": "weird_a",
+  "source": "../../pkt-sim/software/ucx-os/app/weird_a.c",
+  "csv": "../../apps/synthetic-app-e/synthetic-app-e.csv",
+  "map": "../../apps/synthetic-app-e/synthetic-app-e-ONTO-hermes2x2.map",
+  "arch": "../../arch/hermes-2x2.gml",
+  "costs": "../wcet/costs/tt/weird_a.json",
+  "handlers": "../wcet/costs/tt/weird_a.handlers.json",
+  "exp23_config": "../exp23/config.json",
+  "terms": "../wcet/reference_tt.json",
+  "terms_image": "weird_a_gcc12",
+  "f0_hz": 500000000,
+  "period_s": 0.0005,
+  "release_isr": 249,
+  "rx_isr": [3174, 699]
+ },
+ "baseline": {"run": "XH", "log": "../exp23/logs/XH.events.txt", "lead_cycles": 1861},
+ "premise": {"lead_floor_cycles": 1504},
+ "bounds": [0, 3147, 10000],
+ "tables": {
+  "skew3147": {"skew_bound_cycles": 3147, "clocks_hz": [449152000], "file": "tables/weird_a_tt_skew3147.h"},
+  "skew10000": {"skew_bound_cycles": 10000, "clocks_hz": [453952000], "file": "tables/weird_a_tt_skew10000.h"}
+ },
+ "sim_ns": 20000000,
+ "runs": {
+  "S1a": {"clock_hz": 449152000, "pe_start_cycles": [53, 35, 0, 17]},
+  "S1b": {"clock_hz": 449152000, "table": "skew3147", "pe_start_cycles": [0, 1049, 3147, 2098]},
+  "S1c": {"clock_hz": 453952000, "table": "skew10000", "pe_start_cycles": [0, 3333, 10000, 6667]},
+  "S2a": {"clock_hz": 449152000, "release_shift_cycles": 356},
+  "S2b": {"clock_hz": 449152000, "release_shift_cycles": -110427},
+  "S3-1": {"clock_hz": 449152000, "sim_ns": 21000000, "exec_seed": 1},
+  "S3-2": {"clock_hz": 449152000, "sim_ns": 21000000, "exec_seed": 2},
+  "S3-3": {"clock_hz": 449152000, "sim_ns": 21000000, "exec_seed": 3},
+  "S4": {"clock_hz": 449152000, "sim_ns": 21000000, "table": "skew3147", "pe_start_cycles": [1049, 2098, 3147, 0],
+         "release_shift_cycles": 356, "exec_seed": 4}
+ }
+}

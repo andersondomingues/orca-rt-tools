@@ -1,0 +1,3241 @@
+# Time scale of (manycore_top) is  1ns /  1fs
+# Time scale of (manycore_top.pe_x[0].pe_y[0].pe_mod) is  1ns /  1fs
+# TIMER t=504142 pe=0-0 cyc=226437
+# TIMER t=504142 pe=0-1 cyc=226437
+# TIMER t=504142 pe=1-0 cyc=226437
+# TIMER t=504142 pe=1-1 cyc=226437
+# 505251 1-0 scheduled 1
+# 505271 1-1 scheduled 1
+# 505293 0-1 scheduled 1
+# 505315 0-0 scheduled 1
+# 515519 1-1 scheduled 2
+# 538337 1-0 scheduled 0
+# 556483 1-1 scheduled 0
+# 636845 0-0 scheduled 2
+# 674558 0-1 scheduled 2
+# 732125 0-0 scheduled 3
+# 786313 0-1 scheduled 3
+# 936162 0-0 scheduled 4
+# TIMER t=1004141 pe=0-0 cyc=451013
+# TIMER t=1004141 pe=0-1 cyc=451013
+# TIMER t=1004141 pe=1-0 cyc=451013
+# TIMER t=1004141 pe=1-1 cyc=451013
+# 1005333 1-0 scheduled 0
+# 1005413 1-1 scheduled 0
+# 1005475 0-1 scheduled 3
+# 1005546 0-0 scheduled 4
+# 1054418 0-0 scheduled 0
+# 1077377 0-1 scheduled 0
+# TIMER t=1504141 pe=0-0 cyc=675589
+# TIMER t=1504141 pe=0-1 cyc=675589
+# TIMER t=1504141 pe=1-0 cyc=675589
+# TIMER t=1504141 pe=1-1 cyc=675589
+# 1505337 1-0 scheduled 0
+# 1505412 1-1 scheduled 0
+# 1505484 0-1 scheduled 0
+# 1505564 0-0 scheduled 0
+# TIMER t=2004141 pe=0-0 cyc=900165
+# TIMER t=2004141 pe=0-1 cyc=900165
+# TIMER t=2004141 pe=1-0 cyc=900165
+# TIMER t=2004141 pe=1-1 cyc=900165
+# 2005334 1-0 scheduled 0
+# 2005412 1-1 scheduled 0
+# 2005485 0-1 scheduled 0
+# 2005561 0-0 scheduled 0
+# TIMER t=2504140 pe=0-0 cyc=1124741
+# TIMER t=2504140 pe=0-1 cyc=1124741
+# TIMER t=2504140 pe=1-0 cyc=1124741
+# TIMER t=2504140 pe=1-1 cyc=1124741
+# 2505331 1-0 scheduled 0
+# 2505412 1-1 scheduled 0
+# 2505487 0-1 scheduled 0
+# 2505558 0-0 scheduled 0
+# TRIGGER: workflow iteration at 3000308 ns.
+# TRIGGER: next release will be at 3499997 ns
+# TRIGGER-PE 1-0: release acknowledged at 3000308 ns
+# TRIGGER-PE 1-1: release acknowledged at 3000308 ns
+# TRIGGER-PE 0-1: release acknowledged at 3000310 ns
+# TIMER t=3004140 pe=0-0 cyc=1349317
+# TIMER t=3004140 pe=0-1 cyc=1349317
+# TIMER t=3004140 pe=1-0 cyc=1349317
+# TIMER t=3004140 pe=1-1 cyc=1349317
+# 3005534 1-0 scheduled 0
+# 3005656 1-1 scheduled 0
+# 3005718 0-0 scheduled 1
+# 3005781 0-1 scheduled 0
+# 3006990 0-0 scheduled 2
+# 3008277 0-0 scheduled 3
+# 3009579 0-0 scheduled 4
+# 3010042 0-0 ITER begin A 1
+# 3030781 0-0 -> TAG 4560
+# 3031576 0-0 <- TAG 4560
+# 3032006 0-0 -> TAG 1230
+# 3034688 0-0 ITER end A 1
+# 3035773 0-0 scheduled 3
+# 3036487 0-0 ITER begin B 1
+# TIMER t=3067691 pe=0-0 cyc=1377861
+# FLIT TX t=3068479 src=0-0 dst=1-0 tag=1230 size=311 head=1378215 last=1378806 block=278 gap=1
+# FLIT RX t=3069826 src=0-0 dst=1-0 tag=1230 size=311 head=1378227 last=1378820 stall=281 gap=0
+# 3070438 1-0 <- TAG 1230
+# FLIT END t=3070523 src=0-0 dst=1-0 tag=1230 cyc=1379133
+# 3108808 0-0 -> TAG 7890
+# 3109603 0-0 <- TAG 7890
+# 3109814 0-0 ITER end B 1
+# 3110899 0-0 scheduled 2
+# 3111613 0-0 ITER begin D 1
+# 3134512 0-0 -> TAG 3450
+# 3135307 0-0 <- TAG 3450
+# 3135518 0-0 ITER end D 1
+# 3136603 0-0 scheduled 1
+# 3137317 0-0 ITER begin F 1
+# 3220670 0-0 -> TAG 6780
+# 3223351 0-0 ITER end F 1
+# 3224513 0-0 scheduled 0
+# TIMER t=3423561 pe=0-0 cyc=1537701
+# FLIT TX t=3424403 src=0-0 dst=1-1 tag=6780 size=1698 head=1538079 last=1540057 block=278 gap=1
+# FLIT RX t=3428853 src=0-0 dst=1-1 tag=6780 size=1698 head=1538097 last=1540078 stall=282 gap=0
+# 3429494 1-1 <- TAG 6780
+# FLIT END t=3429579 src=0-0 dst=1-1 tag=6780 cyc=1540404
+# TRIGGER: workflow iteration at 3500308 ns.
+# TRIGGER: next release will be at 3999996 ns
+# TRIGGER-PE 1-0: release acknowledged at 3500308 ns
+# TRIGGER-PE 1-1: release acknowledged at 3500308 ns
+# TRIGGER-PE 0-1: release acknowledged at 3500310 ns
+# TIMER t=3504139 pe=0-0 cyc=1573893
+# TIMER t=3504139 pe=0-1 cyc=1573893
+# TIMER t=3504139 pe=1-0 cyc=1573893
+# TIMER t=3504139 pe=1-1 cyc=1573893
+# 3505471 1-0 scheduled 1
+# 3505593 1-1 scheduled 2
+# 3505718 0-0 scheduled 1
+# 3505780 0-1 scheduled 0
+# 3506519 1-0 ITER begin C 1
+# 3506642 1-1 ITER begin G 1
+# 3506989 0-0 scheduled 2
+# 3508276 0-0 scheduled 3
+# 3509579 0-0 scheduled 4
+# 3510042 0-0 ITER begin A 2
+# 3527129 0-0 -> TAG 4560
+# 3527924 0-0 <- TAG 4560
+# 3528354 0-0 -> TAG 1230
+# 3531037 0-0 ITER end A 2
+# 3532121 0-0 scheduled 3
+# 3532836 0-0 ITER begin B 2
+# TIMER t=3567690 pe=0-0 cyc=1602437
+# FLIT TX t=3568534 src=0-0 dst=1-0 tag=1230 size=311 head=1602816 last=1603497 block=368 gap=1
+# FLIT RX t=3570081 src=0-0 dst=1-0 tag=1230 size=311 head=1602828 last=1603511 stall=371 gap=0
+# 3570689 1-0 <- TAG 1230
+# FLIT END t=3570836 src=0-0 dst=1-0 tag=1230 cyc=1603850
+# 3602389 1-0 -> TAG 1200
+# 3605070 1-0 ITER end C 1
+# 3606002 1-0 scheduled 0
+# 3632285 0-0 -> TAG 7890
+# 3633080 0-0 <- TAG 7890
+# 3633292 0-0 ITER end B 2
+# 3634376 0-0 scheduled 2
+# 3635091 0-0 ITER begin D 2
+# 3653091 0-0 -> TAG 3450
+# 3653886 0-0 <- TAG 3450
+# 3654097 0-0 ITER end D 2
+# 3655182 0-0 scheduled 1
+# 3655896 0-0 ITER begin F 2
+# 3704089 1-1 -> TAG 1230
+# 3704866 1-1 <- TAG 1230
+# 3704976 1-1 ITER end G 1
+# 3705984 1-1 scheduled 0
+# 3734217 0-0 -> TAG 6780
+# 3736898 0-0 ITER end F 2
+# 3738060 0-0 scheduled 0
+# TIMER t=3764256 pe=1-0 cyc=1690725
+# FLIT TX t=3765046 src=1-0 dst=0-1 tag=1200 size=303 head=1691080 last=1691663 block=278 gap=1
+# FLIT RX t=3766391 src=1-0 dst=0-1 tag=1200 size=303 head=1691098 last=1691684 stall=282 gap=0
+# 3767064 0-1 <- TAG 1200
+# FLIT END t=3767148 src=1-0 dst=0-1 tag=1200 cyc=1692024
+# TIMER t=3923561 pe=0-0 cyc=1762277
+# FLIT TX t=3924404 src=0-0 dst=1-1 tag=6780 size=1698 head=1762656 last=1764775 block=419 gap=1
+# FLIT RX t=3929169 src=0-0 dst=1-1 tag=6780 size=1698 head=1762674 last=1764796 stall=423 gap=0
+# 3929808 1-1 <- TAG 6780
+# FLIT END t=3929893 src=0-0 dst=1-1 tag=6780 cyc=1765121
+# TRIGGER-PE 1-1: release acknowledged at 4000307 ns
+# TRIGGER: workflow iteration at 4000310 ns.
+# TRIGGER: next release will be at 4499996 ns
+# TRIGGER-PE 0-1: release acknowledged at 4000310 ns
+# TRIGGER-PE 1-0: release acknowledged at 4000312 ns
+# TIMER t=4004139 pe=0-0 cyc=1798469
+# TIMER t=4004139 pe=0-1 cyc=1798469
+# TIMER t=4004139 pe=1-0 cyc=1798469
+# TIMER t=4004139 pe=1-1 cyc=1798469
+# 4005475 1-0 scheduled 1
+# 4005593 1-1 scheduled 2
+# 4005637 0-1 scheduled 1
+# 4005720 0-0 scheduled 1
+# 4006524 1-0 ITER begin C 2
+# 4006642 1-1 ITER begin G 2
+# 4006886 0-1 scheduled 2
+# 4006991 0-0 scheduled 2
+# 4008151 0-1 scheduled 3
+# 4008278 0-0 scheduled 3
+# 4009200 0-1 ITER begin E 1
+# 4009580 0-0 scheduled 4
+# 4010043 0-0 ITER begin A 3
+# 4025306 0-0 -> TAG 4560
+# 4026100 0-0 <- TAG 4560
+# 4026530 0-0 -> TAG 1230
+# 4029213 0-0 ITER end A 3
+# 4030297 0-0 scheduled 3
+# 4031012 0-0 ITER begin B 3
+# 4064448 0-1 -> TAG 9010
+# 4065234 0-1 <- TAG 9010
+# 4065506 0-1 -> TAG 2340
+# 4066292 0-1 <- TAG 2340
+# 4066463 0-1 ITER end E 1
+# 4067416 0-1 scheduled 1
+# TIMER t=4067690 pe=0-0 cyc=1827013
+# 4068133 0-1 ITER begin H 1
+# FLIT TX t=4068536 src=0-0 dst=1-0 tag=1230 size=311 head=1827393 last=1828077 block=371 gap=1
+# FLIT RX t=4070090 src=0-0 dst=1-0 tag=1230 size=311 head=1827405 last=1828091 stall=374 gap=0
+# 4070700 1-0 <- TAG 1230
+# FLIT END t=4070847 src=0-0 dst=1-0 tag=1230 cyc=1828431
+# 4106668 0-1 -> TAG 8900
+# 4109348 0-1 ITER end H 1
+# 4110277 0-1 scheduled 2
+# 4110994 0-1 ITER begin I 1
+# 4116925 0-0 -> TAG 7890
+# 4117720 0-0 <- TAG 7890
+# 4117931 0-0 ITER end B 3
+# 4119015 0-0 scheduled 2
+# 4119730 0-0 ITER begin D 3
+# 4144855 0-0 -> TAG 3450
+# 4145650 0-0 <- TAG 3450
+# 4145862 0-0 ITER end D 3
+# 4146946 0-0 scheduled 1
+# 4147660 0-0 ITER begin F 3
+# 4153950 1-1 -> TAG 1230
+# 4154716 1-1 <- TAG 1230
+# 4154825 1-1 ITER end G 2
+# 4155834 1-1 scheduled 0
+# 4175598 1-0 -> TAG 1200
+# 4178278 1-0 ITER end C 2
+# 4179211 1-0 scheduled 0
+# 4182858 0-1 -> TAG 5670
+# 4185374 0-1 ITER end I 1
+# 4186458 0-1 scheduled 0
+# TIMER t=4222328 pe=0-1 cyc=1896469
+# TIMER t=4223238 pe=0-1 cyc=1896878
+# 4223466 0-0 -> TAG 6780
+# 4226146 0-0 ITER end F 3
+# 4227308 0-0 scheduled 0
+# FLIT TX t=4223118 src=0-1 dst=1-1 tag=8900 size=2228 head=1896824 last=1899473 block=419 gap=1
+# FLIT RX t=4229047 src=0-1 dst=1-1 tag=8900 size=2228 head=1896836 last=1899487 stall=422 gap=0
+# 4229646 1-1 <- TAG 8900
+# FLIT END t=4229731 src=0-1 dst=1-1 tag=8900 cyc=1899794
+# TIMER t=4264256 pe=1-0 cyc=1915301
+# FLIT TX t=4265099 src=1-0 dst=0-1 tag=1200 size=303 head=1915680 last=1916485 block=500 gap=1
+# FLIT RX t=4266939 src=1-0 dst=0-1 tag=1200 size=303 head=1915698 last=1916506 stall=504 gap=0
+# 4267611 0-1 <- TAG 1200
+# FLIT END t=4267695 src=1-0 dst=0-1 tag=1200 cyc=1916846
+# TIMER t=4423560 pe=0-0 cyc=1986853
+# FLIT TX t=4424406 src=0-0 dst=1-1 tag=6780 size=1698 head=1987233 last=1989209 block=276 gap=1
+# FLIT RX t=4428852 src=0-0 dst=1-1 tag=6780 size=1698 head=1987251 last=1989230 stall=280 gap=0
+# 4429491 1-1 <- TAG 6780
+# FLIT END t=4429576 src=0-0 dst=1-1 tag=6780 cyc=1989555
+# TIMER t=4461391 pe=0-1 cyc=2003845
+# FLIT TX t=4462233 src=0-1 dst=1-1 tag=5670 size=1421 head=2004223 last=2005923 block=277 gap=1
+# FLIT RX t=4466049 src=0-1 dst=1-1 tag=5670 size=1421 head=2004235 last=2005937 stall=280 gap=0
+# 4466648 1-1 <- TAG 5670
+# FLIT END t=4466733 src=0-1 dst=1-1 tag=5670 cyc=2006244
+# TRIGGER-PE 0-1: release acknowledged at 4500307 ns
+# TRIGGER: workflow iteration at 4500311 ns.
+# TRIGGER: next release will be at 4999995 ns
+# TRIGGER-PE 1-0: release acknowledged at 4500311 ns
+# TRIGGER-PE 1-1: release acknowledged at 4500311 ns
+# TIMER t=4504139 pe=0-0 cyc=2023045
+# TIMER t=4504139 pe=0-1 cyc=2023045
+# TIMER t=4504139 pe=1-0 cyc=2023045
+# TIMER t=4504139 pe=1-1 cyc=2023045
+# 4505474 1-0 scheduled 1
+# 4505557 1-1 scheduled 1
+# 4505635 0-1 scheduled 1
+# 4505722 0-0 scheduled 1
+# 4506523 1-0 ITER begin C 3
+# 4506884 0-1 scheduled 2
+# 4506993 0-0 scheduled 2
+# 4508148 0-1 scheduled 3
+# 4508280 0-0 scheduled 3
+# 4508660 1-1 ITER begin J 1
+# 4509197 0-1 ITER begin E 2
+# 4509582 0-0 scheduled 4
+# 4510045 0-0 ITER begin A 4
+# 4524395 0-0 -> TAG 4560
+# 4525189 0-0 <- TAG 4560
+# 4525619 0-0 -> TAG 1230
+# 4528302 0-0 ITER end A 4
+# 4529386 0-0 scheduled 3
+# 4530101 0-0 ITER begin B 4
+# 4555473 0-1 -> TAG 9010
+# 4556259 0-1 <- TAG 9010
+# 4556531 0-1 -> TAG 2340
+# 4557317 0-1 <- TAG 2340
+# 4557488 0-1 ITER end E 2
+# 4558441 0-1 scheduled 1
+# 4559158 0-1 ITER begin H 2
+# TIMER t=4567689 pe=0-0 cyc=2051589
+# FLIT TX t=4568531 src=0-0 dst=1-0 tag=1230 size=311 head=2051967 last=2052650 block=370 gap=1
+# FLIT RX t=4570083 src=0-0 dst=1-0 tag=1230 size=311 head=2051979 last=2052664 stall=373 gap=0
+# 4570693 1-0 <- TAG 1230
+# FLIT END t=4570840 src=0-0 dst=1-0 tag=1230 cyc=2053004
+# 4608981 0-1 -> TAG 8900
+# 4609246 0-0 -> TAG 7890
+# 4610040 0-0 <- TAG 7890
+# 4610252 0-0 ITER end B 4
+# 4611336 0-0 scheduled 2
+# 4611661 0-1 ITER end H 2
+# 4612051 0-0 ITER begin D 4
+# 4612590 0-1 scheduled 2
+# 4613306 0-1 ITER begin I 2
+# 4633614 0-0 -> TAG 3450
+# 4634408 0-0 <- TAG 3450
+# 4634609 1-0 -> TAG 1200
+# 4634620 0-0 ITER end D 4
+# 4635704 0-0 scheduled 1
+# 4636419 0-0 ITER begin F 4
+# 4637289 1-0 ITER end C 3
+# 4638222 1-0 scheduled 0
+# 4670621 1-1 ITER end J 1
+# 4671509 1-1 scheduled 2
+# 4672558 1-1 ITER begin G 3
+# TIMER t=4722327 pe=0-1 cyc=2121045
+# FLIT TX t=4723173 src=0-1 dst=1-1 tag=8900 size=2228 head=2121425 last=2124097 block=442 gap=1
+# FLIT RX t=4729154 src=0-1 dst=1-1 tag=8900 size=2228 head=2121437 last=2124111 stall=445 gap=0
+# 4729761 1-1 <- TAG 8900
+# FLIT END t=4729846 src=0-1 dst=1-1 tag=8900 cyc=2124422
+# 4740994 0-1 -> TAG 5670
+# 4743674 0-1 ITER end I 2
+# 4744759 0-1 scheduled 0
+# 4760025 0-0 -> TAG 6780
+# 4762706 0-0 ITER end F 4
+# 4763868 0-0 scheduled 0
+# TIMER t=4764255 pe=1-0 cyc=2139877
+# FLIT TX t=4765101 src=1-0 dst=0-1 tag=1200 size=303 head=2140257 last=2141062 block=500 gap=1
+# FLIT RX t=4766940 src=1-0 dst=0-1 tag=1200 size=303 head=2140275 last=2141083 stall=504 gap=0
+# 4767613 0-1 <- TAG 1200
+# FLIT END t=4767697 src=1-0 dst=0-1 tag=1200 cyc=2141423
+# 4825163 1-1 -> TAG 1230
+# 4825929 1-1 <- TAG 1230
+# 4826038 1-1 ITER end G 3
+# 4827047 1-1 scheduled 0
+# TIMER t=4923560 pe=0-0 cyc=2211429
+# FLIT TX t=4924404 src=0-0 dst=1-1 tag=6780 size=1698 head=2211808 last=2213783 block=275 gap=1
+# FLIT RX t=4928848 src=0-0 dst=1-1 tag=6780 size=1698 head=2211826 last=2213804 stall=279 gap=0
+# 4929487 1-1 <- TAG 6780
+# FLIT END t=4929571 src=0-0 dst=1-1 tag=6780 cyc=2214129
+# TIMER t=4961391 pe=0-1 cyc=2228421
+# FLIT TX t=4962235 src=0-1 dst=1-1 tag=5670 size=1421 head=2228800 last=2230500 block=277 gap=1
+# FLIT RX t=4966051 src=0-1 dst=1-1 tag=5670 size=1421 head=2228812 last=2230514 stall=280 gap=0
+# 4966650 1-1 <- TAG 5670
+# FLIT END t=4966734 src=0-1 dst=1-1 tag=5670 cyc=2230821
+# TRIGGER-PE 1-0: release acknowledged at 5000307 ns
+# TRIGGER-PE 1-1: release acknowledged at 5000307 ns
+# TRIGGER: workflow iteration at 5000309 ns.
+# TRIGGER: next release will be at 5499995 ns
+# TRIGGER-PE 0-1: release acknowledged at 5000309 ns
+# TIMER t=5004138 pe=0-0 cyc=2247621
+# TIMER t=5004138 pe=0-1 cyc=2247621
+# TIMER t=5004138 pe=1-0 cyc=2247621
+# TIMER t=5004138 pe=1-1 cyc=2247621
+# 5005470 1-0 scheduled 1
+# 5005552 1-1 scheduled 1
+# 5005637 0-1 scheduled 1
+# 5005719 0-0 scheduled 1
+# 5006518 1-0 ITER begin C 4
+# 5006886 0-1 scheduled 2
+# 5006990 0-0 scheduled 2
+# 5008037 1-1 ITER begin J 2
+# 5008150 0-1 scheduled 3
+# 5008277 0-0 scheduled 3
+# 5009199 0-1 ITER begin E 3
+# 5009580 0-0 scheduled 4
+# 5010043 0-0 ITER begin A 5
+# 5023924 0-0 -> TAG 4560
+# 5024719 0-0 <- TAG 4560
+# 5025149 0-0 -> TAG 1230
+# 5027832 0-0 ITER end A 5
+# 5028916 0-0 scheduled 3
+# 5029631 0-0 ITER begin B 5
+# TIMER t=5067689 pe=0-0 cyc=2276165
+# 5068277 0-1 -> TAG 9010
+# 5069063 0-1 <- TAG 9010
+# 5069334 0-1 -> TAG 2340
+# FLIT TX t=5068535 src=0-0 dst=1-0 tag=1230 size=311 head=2276545 last=2277228 block=370 gap=1
+# FLIT RX t=5070087 src=0-0 dst=1-0 tag=1230 size=311 head=2276557 last=2277242 stall=373 gap=0
+# 5070120 0-1 <- TAG 2340
+# 5070292 0-1 ITER end E 3
+# 5070695 1-0 <- TAG 1230
+# FLIT END t=5070842 src=0-0 dst=1-0 tag=1230 cyc=2277581
+# 5071245 0-1 scheduled 1
+# 5071962 0-1 ITER begin H 3
+# 5109628 0-1 -> TAG 8900
+# 5112159 0-0 -> TAG 7890
+# 5112309 0-1 ITER end H 3
+# 5112954 0-0 <- TAG 7890
+# 5113166 0-0 ITER end B 5
+# 5113237 0-1 scheduled 2
+# 5113954 0-1 ITER begin I 3
+# 5114099 1-0 -> TAG 1200
+# 5114250 0-0 scheduled 2
+# 5114965 0-0 ITER begin D 5
+# 5116779 1-0 ITER end C 4
+# 5117712 1-0 scheduled 0
+# 5136957 1-1 ITER end J 2
+# 5137846 1-1 scheduled 2
+# 5138309 0-0 -> TAG 3450
+# 5138894 1-1 ITER begin G 4
+# 5139104 0-0 <- TAG 3450
+# 5139315 0-0 ITER end D 5
+# 5140399 0-0 scheduled 1
+# 5141114 0-0 ITER begin F 5
+# 5213181 0-1 -> TAG 5670
+# 5215697 0-1 ITER end I 3
+# 5216781 0-1 scheduled 0
+# TIMER t=5222327 pe=0-1 cyc=2345621
+# TIMER t=5223293 pe=0-1 cyc=2346055
+# FLIT TX t=5223173 src=0-1 dst=1-1 tag=8900 size=2228 head=2346001 last=2348673 block=442 gap=1
+# FLIT RX t=5229153 src=0-1 dst=1-1 tag=8900 size=2228 head=2346013 last=2348687 stall=445 gap=0
+# 5229761 1-1 <- TAG 8900
+# FLIT END t=5229846 src=0-1 dst=1-1 tag=8900 cyc=2348998
+# 5239562 0-0 -> TAG 6780
+# 5242242 0-0 ITER end F 5
+# 5243404 0-0 scheduled 0
+# TIMER t=5264255 pe=1-0 cyc=2364453
+# 5264760 1-1 -> TAG 1230
+# 5265526 1-1 <- TAG 1230
+# 5265635 1-1 ITER end G 4
+# 5266644 1-1 scheduled 0
+# FLIT TX t=5265096 src=1-0 dst=0-1 tag=1200 size=303 head=2364831 last=2365635 block=499 gap=1
+# FLIT RX t=5266933 src=1-0 dst=0-1 tag=1200 size=303 head=2364849 last=2365656 stall=503 gap=0
+# 5267606 0-1 <- TAG 1200
+# FLIT END t=5267690 src=1-0 dst=0-1 tag=1200 cyc=2365996
+# TIMER t=5423559 pe=0-0 cyc=2436005
+# FLIT TX t=5424405 src=0-0 dst=1-1 tag=6780 size=1698 head=2436385 last=2438361 block=276 gap=1
+# FLIT RX t=5428852 src=0-0 dst=1-1 tag=6780 size=1698 head=2436403 last=2438382 stall=280 gap=0
+# 5429491 1-1 <- TAG 6780
+# FLIT END t=5429575 src=0-0 dst=1-1 tag=6780 cyc=2438707
+# TIMER t=5461391 pe=0-1 cyc=2452997
+# FLIT TX t=5462234 src=0-1 dst=1-1 tag=5670 size=1421 head=2453376 last=2455075 block=276 gap=1
+# FLIT RX t=5466048 src=0-1 dst=1-1 tag=5670 size=1421 head=2453388 last=2455089 stall=279 gap=0
+# 5466647 1-1 <- TAG 5670
+# FLIT END t=5466732 src=0-1 dst=1-1 tag=5670 cyc=2455396
+# TRIGGER-PE 0-1: release acknowledged at 5500308 ns
+# TRIGGER-PE 1-0: release acknowledged at 5500308 ns
+# TRIGGER: workflow iteration at 5500311 ns.
+# TRIGGER: next release will be at 5999995 ns
+# TRIGGER-PE 1-1: release acknowledged at 5500311 ns
+# TIMER t=5504138 pe=0-0 cyc=2472197
+# TIMER t=5504138 pe=0-1 cyc=2472197
+# TIMER t=5504138 pe=1-0 cyc=2472197
+# TIMER t=5504138 pe=1-1 cyc=2472197
+# 5505471 1-0 scheduled 1
+# 5505556 1-1 scheduled 1
+# 5505636 0-1 scheduled 1
+# 5505721 0-0 scheduled 1
+# 5506520 1-0 ITER begin C 5
+# 5506885 0-1 scheduled 2
+# 5506992 0-0 scheduled 2
+# 5508041 1-1 ITER begin J 3
+# 5508150 0-1 scheduled 3
+# 5508279 0-0 scheduled 3
+# 5509198 0-1 ITER begin E 4
+# 5509581 0-0 scheduled 4
+# 5510045 0-0 ITER begin A 6
+# 5533967 0-0 -> TAG 4560
+# 5534762 0-0 <- TAG 4560
+# 5535192 0-0 -> TAG 1230
+# 5537875 0-0 ITER end A 6
+# 5538959 0-0 scheduled 3
+# 5539674 0-0 ITER begin B 6
+# TIMER t=5567689 pe=0-0 cyc=2500741
+# FLIT TX t=5568530 src=0-0 dst=1-0 tag=1230 size=311 head=2501119 last=2501804 block=372 gap=1
+# FLIT RX t=5570087 src=0-0 dst=1-0 tag=1230 size=311 head=2501131 last=2501818 stall=375 gap=0
+# 5570697 1-0 <- TAG 1230
+# FLIT END t=5570843 src=0-0 dst=1-0 tag=1230 cyc=2502158
+# 5579809 0-1 -> TAG 9010
+# 5580595 0-1 <- TAG 9010
+# 5580867 0-1 -> TAG 2340
+# 5581653 0-1 <- TAG 2340
+# 5581824 0-1 ITER end E 4
+# 5582777 0-1 scheduled 1
+# 5583494 0-1 ITER begin H 4
+# 5615082 0-1 -> TAG 8900
+# 5617763 0-1 ITER end H 4
+# 5618691 0-1 scheduled 2
+# 5619408 0-1 ITER begin I 4
+# 5620464 1-1 ITER end J 3
+# 5620510 0-0 -> TAG 7890
+# 5621305 0-0 <- TAG 7890
+# 5621352 1-1 scheduled 2
+# 5621517 0-0 ITER end B 6
+# 5622401 1-1 ITER begin G 5
+# 5622601 0-0 scheduled 2
+# 5623316 0-0 ITER begin D 6
+# 5645769 0-0 -> TAG 3450
+# 5646564 0-0 <- TAG 3450
+# 5646775 0-0 ITER end D 6
+# 5647860 0-0 scheduled 1
+# 5648574 0-0 ITER begin F 6
+# 5681450 1-0 -> TAG 1200
+# 5684130 1-0 ITER end C 5
+# 5685063 1-0 scheduled 0
+# 5699688 0-1 -> TAG 5670
+# 5702204 0-1 ITER end I 4
+# 5703289 0-1 scheduled 0
+# TIMER t=5722327 pe=0-1 cyc=2570197
+# TIMER t=5723293 pe=0-1 cyc=2570631
+# FLIT TX t=5723173 src=0-1 dst=1-1 tag=8900 size=2228 head=2570577 last=2573251 block=444 gap=1
+# FLIT RX t=5729157 src=0-1 dst=1-1 tag=8900 size=2228 head=2570589 last=2573265 stall=447 gap=0
+# 5729765 1-1 <- TAG 8900
+# FLIT END t=5729850 src=0-1 dst=1-1 tag=8900 cyc=2573576
+# 5734443 0-0 -> TAG 6780
+# 5734886 1-1 -> TAG 1230
+# 5735652 1-1 <- TAG 1230
+# 5735761 1-1 ITER end G 5
+# 5736769 1-1 scheduled 0
+# 5737123 0-0 ITER end F 6
+# 5738286 0-0 scheduled 0
+# TIMER t=5764254 pe=1-0 cyc=2589029
+# FLIT TX t=5765101 src=1-0 dst=0-1 tag=1200 size=303 head=2589409 last=2590214 block=500 gap=1
+# FLIT RX t=5766940 src=1-0 dst=0-1 tag=1200 size=303 head=2589427 last=2590235 stall=504 gap=0
+# 5767612 0-1 <- TAG 1200
+# FLIT END t=5767697 src=1-0 dst=0-1 tag=1200 cyc=2590575
+# TIMER t=5923559 pe=0-0 cyc=2660581
+# FLIT TX t=5924403 src=0-0 dst=1-1 tag=6780 size=1698 head=2660960 last=2662935 block=275 gap=1
+# FLIT RX t=5928847 src=0-0 dst=1-1 tag=6780 size=1698 head=2660978 last=2662956 stall=279 gap=0
+# 5929486 1-1 <- TAG 6780
+# FLIT END t=5929570 src=0-0 dst=1-1 tag=6780 cyc=2663281
+# TIMER t=5961390 pe=0-1 cyc=2677573
+# FLIT TX t=5962234 src=0-1 dst=1-1 tag=5670 size=1421 head=2677952 last=2679652 block=277 gap=1
+# FLIT RX t=5966050 src=0-1 dst=1-1 tag=5670 size=1421 head=2677964 last=2679666 stall=280 gap=0
+# 5966649 1-1 <- TAG 5670
+# FLIT END t=5966734 src=0-1 dst=1-1 tag=5670 cyc=2679973
+# TRIGGER-PE 1-0: release acknowledged at 6000306 ns
+# TRIGGER-PE 1-1: release acknowledged at 6000306 ns
+# TRIGGER: workflow iteration at 6000308 ns.
+# TRIGGER: next release will be at 6499994 ns
+# TRIGGER-PE 0-1: release acknowledged at 6000308 ns
+# TIMER t=6004137 pe=0-0 cyc=2696773
+# TIMER t=6004137 pe=0-1 cyc=2696773
+# TIMER t=6004137 pe=1-0 cyc=2696773
+# TIMER t=6004137 pe=1-1 cyc=2696773
+# 6005469 1-0 scheduled 1
+# 6005551 1-1 scheduled 1
+# 6005636 0-1 scheduled 1
+# 6005718 0-0 scheduled 1
+# 6006517 1-0 ITER begin C 6
+# 6006885 0-1 scheduled 2
+# 6006989 0-0 scheduled 2
+# 6008036 1-1 ITER begin J 4
+# 6008149 0-1 scheduled 3
+# 6008276 0-0 scheduled 3
+# 6009198 0-1 ITER begin E 5
+# 6009579 0-0 scheduled 4
+# 6010042 0-0 ITER begin A 7
+# 6036258 0-0 -> TAG 4560
+# 6037053 0-0 <- TAG 4560
+# 6037482 0-0 -> TAG 1230
+# 6040165 0-0 ITER end A 7
+# 6041250 0-0 scheduled 3
+# 6041964 0-0 ITER begin B 7
+# 6063155 0-1 -> TAG 9010
+# 6063941 0-1 <- TAG 9010
+# 6064213 0-1 -> TAG 2340
+# 6064999 0-1 <- TAG 2340
+# 6065170 0-1 ITER end E 5
+# 6066123 0-1 scheduled 1
+# 6066840 0-1 ITER begin H 5
+# TIMER t=6067688 pe=0-0 cyc=2725317
+# FLIT TX t=6068534 src=0-0 dst=1-0 tag=1230 size=311 head=2725697 last=2726380 block=370 gap=1
+# FLIT RX t=6070086 src=0-0 dst=1-0 tag=1230 size=311 head=2725709 last=2726394 stall=373 gap=0
+# 6070694 1-0 <- TAG 1230
+# FLIT END t=6070841 src=0-0 dst=1-0 tag=1230 cyc=2726733
+# 6107572 0-0 -> TAG 7890
+# 6108367 0-0 <- TAG 7890
+# 6108579 0-0 ITER end B 7
+# 6109663 0-0 scheduled 2
+# 6110378 0-0 ITER begin D 7
+# 6113190 0-1 -> TAG 8900
+# 6115870 0-1 ITER end H 5
+# 6116799 0-1 scheduled 2
+# 6117515 0-1 ITER begin I 5
+# 6132386 0-0 -> TAG 3450
+# 6133181 0-0 <- TAG 3450
+# 6133392 0-0 ITER end D 7
+# 6134476 0-0 scheduled 1
+# 6135191 0-0 ITER begin F 7
+# 6137520 1-0 -> TAG 1200
+# 6140200 1-0 ITER end C 6
+# 6141133 1-0 scheduled 0
+# 6196402 1-1 ITER end J 4
+# 6197290 1-1 scheduled 2
+# 6198339 1-1 ITER begin G 6
+# TIMER t=6222326 pe=0-1 cyc=2794773
+# FLIT TX t=6223168 src=0-1 dst=1-1 tag=8900 size=2228 head=2795151 last=2797825 block=444 gap=1
+# FLIT RX t=6229152 src=0-1 dst=1-1 tag=8900 size=2228 head=2795163 last=2797839 stall=447 gap=0
+# 6229760 1-1 <- TAG 8900
+# FLIT END t=6229845 src=0-1 dst=1-1 tag=8900 cyc=2798150
+# 6232579 0-1 -> TAG 5670
+# 6235259 0-1 ITER end I 5
+# 6236344 0-1 scheduled 0
+# 6263829 0-0 -> TAG 6780
+# TIMER t=6264254 pe=1-0 cyc=2813605
+# 6266509 0-0 ITER end F 7
+# FLIT TX t=6265100 src=1-0 dst=0-1 tag=1200 size=303 head=2813985 last=2814791 block=501 gap=1
+# FLIT RX t=6266941 src=1-0 dst=0-1 tag=1200 size=303 head=2814003 last=2814812 stall=505 gap=0
+# 6267614 0-1 <- TAG 1200
+# 6267672 0-0 scheduled 0
+# FLIT END t=6267698 src=1-0 dst=0-1 tag=1200 cyc=2815152
+# 6304145 1-1 -> TAG 1230
+# 6304911 1-1 <- TAG 1230
+# 6305020 1-1 ITER end G 6
+# 6306028 1-1 scheduled 0
+# TIMER t=6423559 pe=0-0 cyc=2885157
+# FLIT TX t=6424400 src=0-0 dst=1-1 tag=6780 size=1698 head=2885535 last=2887512 block=277 gap=1
+# FLIT RX t=6428849 src=0-0 dst=1-1 tag=6780 size=1698 head=2885553 last=2887533 stall=281 gap=0
+# 6429488 1-1 <- TAG 6780
+# FLIT END t=6429572 src=0-0 dst=1-1 tag=6780 cyc=2887858
+# TIMER t=6461390 pe=0-1 cyc=2902149
+# FLIT TX t=6462236 src=0-1 dst=1-1 tag=5670 size=1421 head=2902529 last=2904229 block=277 gap=1
+# FLIT RX t=6466052 src=0-1 dst=1-1 tag=5670 size=1421 head=2902541 last=2904243 stall=280 gap=0
+# 6466651 1-1 <- TAG 5670
+# FLIT END t=6466735 src=0-1 dst=1-1 tag=5670 cyc=2904550
+# TRIGGER: workflow iteration at 6500305 ns.
+# TRIGGER: next release will be at 6999994 ns
+# TRIGGER-PE 1-0: release acknowledged at 6500305 ns
+# TRIGGER-PE 1-1: release acknowledged at 6500308 ns
+# TRIGGER-PE 0-1: release acknowledged at 6500310 ns
+# TIMER t=6504137 pe=0-0 cyc=2921349
+# TIMER t=6504137 pe=0-1 cyc=2921349
+# TIMER t=6504137 pe=1-0 cyc=2921349
+# TIMER t=6504137 pe=1-1 cyc=2921349
+# 6505468 1-0 scheduled 1
+# 6505553 1-1 scheduled 1
+# 6505638 0-1 scheduled 1
+# 6505716 0-0 scheduled 1
+# 6506517 1-0 ITER begin C 7
+# 6506887 0-1 scheduled 2
+# 6506987 0-0 scheduled 2
+# 6508038 1-1 ITER begin J 5
+# 6508151 0-1 scheduled 3
+# 6508274 0-0 scheduled 3
+# 6509200 0-1 ITER begin E 6
+# 6509576 0-0 scheduled 4
+# 6510039 0-0 ITER begin A 8
+# 6529866 0-0 -> TAG 4560
+# 6530660 0-0 <- TAG 4560
+# 6531090 0-0 -> TAG 1230
+# 6533773 0-0 ITER end A 8
+# 6534857 0-0 scheduled 3
+# 6535572 0-0 ITER begin B 8
+# TIMER t=6567688 pe=0-0 cyc=2949893
+# FLIT TX t=6568532 src=0-0 dst=1-0 tag=1230 size=311 head=2950272 last=2950955 block=370 gap=1
+# FLIT RX t=6570083 src=0-0 dst=1-0 tag=1230 size=311 head=2950284 last=2950969 stall=373 gap=0
+# 6570694 1-0 <- TAG 1230
+# FLIT END t=6570840 src=0-0 dst=1-0 tag=1230 cyc=2951309
+# 6572130 0-1 -> TAG 9010
+# 6572915 0-1 <- TAG 9010
+# 6573187 0-1 -> TAG 2340
+# 6573973 0-1 <- TAG 2340
+# 6574144 0-1 ITER end E 6
+# 6575097 0-1 scheduled 1
+# 6575814 0-1 ITER begin H 6
+# 6611744 0-1 -> TAG 8900
+# 6614425 0-1 ITER end H 6
+# 6615353 0-1 scheduled 2
+# 6616070 0-1 ITER begin I 6
+# 6638406 0-0 -> TAG 7890
+# 6639200 0-0 <- TAG 7890
+# 6639412 0-0 ITER end B 8
+# 6640496 0-0 scheduled 2
+# 6641211 0-0 ITER begin D 8
+# 6650183 1-1 ITER end J 5
+# 6651072 1-1 scheduled 2
+# 6652120 1-1 ITER begin G 7
+# 6658766 0-0 -> TAG 3450
+# 6659561 0-0 <- TAG 3450
+# 6659772 0-0 ITER end D 8
+# 6660857 0-0 scheduled 1
+# 6661571 0-0 ITER begin F 8
+# 6669736 1-0 -> TAG 1200
+# 6672416 1-0 ITER end C 7
+# 6673349 1-0 scheduled 0
+# 6713182 0-1 -> TAG 5670
+# 6715698 0-1 ITER end I 6
+# 6716782 0-1 scheduled 0
+# TIMER t=6722326 pe=0-1 cyc=3019349
+# TIMER t=6723288 pe=0-1 cyc=3019781
+# FLIT TX t=6723167 src=0-1 dst=1-1 tag=8900 size=2228 head=3019727 last=3022399 block=442 gap=1
+# FLIT RX t=6729148 src=0-1 dst=1-1 tag=8900 size=2228 head=3019739 last=3022413 stall=445 gap=0
+# 6729755 1-1 <- TAG 8900
+# FLIT END t=6729840 src=0-1 dst=1-1 tag=8900 cyc=3022724
+# 6754564 1-1 -> TAG 1230
+# 6755330 1-1 <- TAG 1230
+# 6755439 1-1 ITER end G 7
+# 6756448 1-1 scheduled 0
+# 6762535 0-0 -> TAG 6780
+# TIMER t=6764254 pe=1-0 cyc=3038181
+# 6765215 0-0 ITER end F 8
+# 6766378 0-0 scheduled 0
+# FLIT TX t=6765095 src=1-0 dst=0-1 tag=1200 size=303 head=3038559 last=3039364 block=500 gap=1
+# FLIT RX t=6766934 src=1-0 dst=0-1 tag=1200 size=303 head=3038577 last=3039385 stall=504 gap=0
+# 6767607 0-1 <- TAG 1200
+# FLIT END t=6767691 src=1-0 dst=0-1 tag=1200 cyc=3039725
+# TIMER t=6923558 pe=0-0 cyc=3109733
+# FLIT TX t=6924402 src=0-0 dst=1-1 tag=6780 size=1698 head=3110112 last=3112088 block=276 gap=1
+# FLIT RX t=6928848 src=0-0 dst=1-1 tag=6780 size=1698 head=3110130 last=3112109 stall=280 gap=0
+# 6929487 1-1 <- TAG 6780
+# FLIT END t=6929572 src=0-0 dst=1-1 tag=6780 cyc=3112434
+# TIMER t=6961389 pe=0-1 cyc=3126725
+# FLIT TX t=6962235 src=0-1 dst=1-1 tag=5670 size=1421 head=3127105 last=3128805 block=277 gap=1
+# FLIT RX t=6966052 src=0-1 dst=1-1 tag=5670 size=1421 head=3127117 last=3128819 stall=280 gap=0
+# 6966650 1-1 <- TAG 5670
+# FLIT END t=6966735 src=0-1 dst=1-1 tag=5670 cyc=3129126
+# TRIGGER: workflow iteration at 7000307 ns.
+# TRIGGER: next release will be at 7499993 ns
+# TRIGGER-PE 1-0: release acknowledged at 7000307 ns
+# TRIGGER-PE 1-1: release acknowledged at 7000307 ns
+# TRIGGER-PE 0-1: release acknowledged at 7000309 ns
+# TIMER t=7004137 pe=0-0 cyc=3145925
+# TIMER t=7004137 pe=0-1 cyc=3145925
+# TIMER t=7004137 pe=1-0 cyc=3145925
+# TIMER t=7004137 pe=1-1 cyc=3145925
+# 7005470 1-0 scheduled 1
+# 7005553 1-1 scheduled 1
+# 7005637 0-1 scheduled 1
+# 7005717 0-0 scheduled 1
+# 7006519 1-0 ITER begin C 8
+# 7006886 0-1 scheduled 2
+# 7006989 0-0 scheduled 2
+# 7008037 1-1 ITER begin J 6
+# 7008151 0-1 scheduled 3
+# 7008276 0-0 scheduled 3
+# 7009200 0-1 ITER begin E 7
+# 7009578 0-0 scheduled 4
+# 7010041 0-0 ITER begin A 9
+# 7026661 0-0 -> TAG 4560
+# 7027456 0-0 <- TAG 4560
+# 7027886 0-0 -> TAG 1230
+# 7030569 0-0 ITER end A 9
+# 7031653 0-0 scheduled 3
+# 7032368 0-0 ITER begin B 9
+# 7059327 0-1 -> TAG 9010
+# 7060113 0-1 <- TAG 9010
+# 7060385 0-1 -> TAG 2340
+# 7061171 0-1 <- TAG 2340
+# 7061342 0-1 ITER end E 7
+# 7062295 0-1 scheduled 1
+# 7063012 0-1 ITER begin H 7
+# TIMER t=7067687 pe=0-0 cyc=3174469
+# FLIT TX t=7068533 src=0-0 dst=1-0 tag=1230 size=311 head=3174849 last=3175532 block=370 gap=1
+# FLIT RX t=7070085 src=0-0 dst=1-0 tag=1230 size=311 head=3174861 last=3175546 stall=373 gap=0
+# 7070695 1-0 <- TAG 1230
+# FLIT END t=7070842 src=0-0 dst=1-0 tag=1230 cyc=3175886
+# 7093732 0-1 -> TAG 8900
+# 7096413 0-1 ITER end H 7
+# 7097341 0-1 scheduled 2
+# 7098058 0-1 ITER begin I 7
+# 7116588 0-0 -> TAG 7890
+# 7117383 0-0 <- TAG 7890
+# 7117595 0-0 ITER end B 9
+# 7118679 0-0 scheduled 2
+# 7119394 0-0 ITER begin D 9
+# 7127050 1-1 ITER end J 6
+# 7127939 1-1 scheduled 2
+# 7128987 1-1 ITER begin G 8
+# 7131666 1-0 -> TAG 1200
+# 7134346 1-0 ITER end C 8
+# 7134723 0-0 -> TAG 3450
+# 7135279 1-0 scheduled 0
+# 7135517 0-0 <- TAG 3450
+# 7135729 0-0 ITER end D 9
+# 7136813 0-0 scheduled 1
+# 7137528 0-0 ITER begin F 9
+# 7203586 0-1 -> TAG 5670
+# 7206102 0-1 ITER end I 7
+# 7207186 0-1 scheduled 0
+# TIMER t=7222325 pe=0-1 cyc=3243925
+# TIMER t=7223289 pe=0-1 cyc=3244358
+# FLIT TX t=7223169 src=0-1 dst=1-1 tag=8900 size=2228 head=3244304 last=3246978 block=444 gap=1
+# FLIT RX t=7229154 src=0-1 dst=1-1 tag=8900 size=2228 head=3244316 last=3246992 stall=447 gap=0
+# 7229762 1-1 <- TAG 8900
+# FLIT END t=7229846 src=0-1 dst=1-1 tag=8900 cyc=3247303
+# 7253587 0-0 -> TAG 6780
+# 7256267 0-0 ITER end F 9
+# 7257429 0-0 scheduled 0
+# TIMER t=7264253 pe=1-0 cyc=3262757
+# FLIT TX t=7265097 src=1-0 dst=0-1 tag=1200 size=303 head=3263136 last=3263941 block=500 gap=1
+# FLIT RX t=7266936 src=1-0 dst=0-1 tag=1200 size=303 head=3263154 last=3263962 stall=504 gap=0
+# 7267608 0-1 <- TAG 1200
+# FLIT END t=7267693 src=1-0 dst=0-1 tag=1200 cyc=3264302
+# 7304992 1-1 -> TAG 1230
+# 7305758 1-1 <- TAG 1230
+# 7305867 1-1 ITER end G 8
+# 7306876 1-1 scheduled 0
+# TIMER t=7423558 pe=0-0 cyc=3334309
+# FLIT TX t=7424404 src=0-0 dst=1-1 tag=6780 size=1698 head=3334689 last=3336664 block=275 gap=1
+# FLIT RX t=7428848 src=0-0 dst=1-1 tag=6780 size=1698 head=3334707 last=3336685 stall=279 gap=0
+# 7429487 1-1 <- TAG 6780
+# FLIT END t=7429571 src=0-0 dst=1-1 tag=6780 cyc=3337010
+# TIMER t=7461389 pe=0-1 cyc=3351301
+# FLIT TX t=7462231 src=0-1 dst=1-1 tag=5670 size=1421 head=3351679 last=3353378 block=276 gap=1
+# FLIT RX t=7466044 src=0-1 dst=1-1 tag=5670 size=1421 head=3351691 last=3353392 stall=279 gap=0
+# 7466643 1-1 <- TAG 5670
+# FLIT END t=7466728 src=0-1 dst=1-1 tag=5670 cyc=3353699
+# TRIGGER-PE 0-1: release acknowledged at 7500305 ns
+# TRIGGER-PE 1-1: release acknowledged at 7500307 ns
+# TRIGGER: workflow iteration at 7500309 ns.
+# TRIGGER: next release will be at 7999993 ns
+# TRIGGER-PE 1-0: release acknowledged at 7500309 ns
+# TIMER t=7504136 pe=0-0 cyc=3370501
+# TIMER t=7504136 pe=0-1 cyc=3370501
+# TIMER t=7504136 pe=1-0 cyc=3370501
+# TIMER t=7504136 pe=1-1 cyc=3370501
+# 7505472 1-0 scheduled 1
+# 7505552 1-1 scheduled 1
+# 7505632 0-1 scheduled 1
+# 7505719 0-0 scheduled 1
+# 7506521 1-0 ITER begin C 9
+# 7506881 0-1 scheduled 2
+# 7506991 0-0 scheduled 2
+# 7508037 1-1 ITER begin J 7
+# 7508146 0-1 scheduled 3
+# 7508277 0-0 scheduled 3
+# 7509195 0-1 ITER begin E 8
+# 7509580 0-0 scheduled 4
+# 7510043 0-0 ITER begin A 10
+# 7532608 0-0 -> TAG 4560
+# 7533402 0-0 <- TAG 4560
+# 7533832 0-0 -> TAG 1230
+# 7536515 0-0 ITER end A 10
+# 7537599 0-0 scheduled 3
+# 7538314 0-0 ITER begin B 10
+# 7552910 0-1 -> TAG 9010
+# 7553696 0-1 <- TAG 9010
+# 7553968 0-1 -> TAG 2340
+# 7554754 0-1 <- TAG 2340
+# 7554925 0-1 ITER end E 8
+# 7555878 0-1 scheduled 1
+# 7556595 0-1 ITER begin H 8
+# TIMER t=7567687 pe=0-0 cyc=3399045
+# FLIT TX t=7568529 src=0-0 dst=1-0 tag=1230 size=311 head=3399423 last=3400106 block=370 gap=1
+# FLIT RX t=7570080 src=0-0 dst=1-0 tag=1230 size=311 head=3399435 last=3400120 stall=373 gap=0
+# 7570690 1-0 <- TAG 1230
+# FLIT END t=7570837 src=0-0 dst=1-0 tag=1230 cyc=3400460
+# 7584710 0-1 -> TAG 8900
+# 7587391 0-1 ITER end H 8
+# 7588319 0-1 scheduled 2
+# 7589036 0-1 ITER begin I 8
+# 7605614 0-0 -> TAG 7890
+# 7606409 0-0 <- TAG 7890
+# 7606620 0-0 ITER end B 10
+# 7607705 0-0 scheduled 2
+# 7608419 0-0 ITER begin D 10
+# 7633990 0-0 -> TAG 3450
+# 7634785 0-0 <- TAG 3450
+# 7634996 0-0 ITER end D 10
+# 7636080 0-0 scheduled 1
+# 7636795 0-0 ITER begin F 10
+# 7672656 1-0 -> TAG 1200
+# 7675336 1-0 ITER end C 9
+# 7676269 1-0 scheduled 0
+# 7698772 0-1 -> TAG 5670
+# 7699720 1-1 ITER end J 7
+# 7700609 1-1 scheduled 2
+# 7701288 0-1 ITER end I 8
+# 7701657 1-1 ITER begin G 9
+# 7702372 0-1 scheduled 0
+# TIMER t=7722325 pe=0-1 cyc=3468501
+# TIMER t=7723291 pe=0-1 cyc=3468935
+# FLIT TX t=7723171 src=0-1 dst=1-1 tag=8900 size=2228 head=3468881 last=3471554 block=443 gap=1
+# FLIT RX t=7729153 src=0-1 dst=1-1 tag=8900 size=2228 head=3468893 last=3471568 stall=446 gap=0
+# 7729761 1-1 <- TAG 8900
+# FLIT END t=7729846 src=0-1 dst=1-1 tag=8900 cyc=3471879
+# TIMER t=7764253 pe=1-0 cyc=3487333
+# FLIT TX t=7765097 src=1-0 dst=0-1 tag=1200 size=303 head=3487712 last=3488518 block=501 gap=1
+# FLIT RX t=7766938 src=1-0 dst=0-1 tag=1200 size=303 head=3487730 last=3488539 stall=505 gap=0
+# 7767610 0-1 <- TAG 1200
+# FLIT END t=7767695 src=1-0 dst=0-1 tag=1200 cyc=3488879
+# 7780528 0-0 -> TAG 6780
+# 7783209 0-0 ITER end F 10
+# 7784371 0-0 scheduled 0
+# 7894382 1-1 -> TAG 1230
+# 7895148 1-1 <- TAG 1230
+# 7895257 1-1 ITER end G 9
+# 7896266 1-1 scheduled 0
+# TIMER t=7923557 pe=0-0 cyc=3558885
+# FLIT TX t=7924401 src=0-0 dst=1-1 tag=6780 size=1698 head=3559264 last=3561241 block=277 gap=1
+# FLIT RX t=7928850 src=0-0 dst=1-1 tag=6780 size=1698 head=3559282 last=3561262 stall=281 gap=0
+# 7929489 1-1 <- TAG 6780
+# FLIT END t=7929573 src=0-0 dst=1-1 tag=6780 cyc=3561587
+# TIMER t=7961389 pe=0-1 cyc=3575877
+# FLIT TX t=7962232 src=0-1 dst=1-1 tag=5670 size=1421 head=3576256 last=3577955 block=276 gap=1
+# FLIT RX t=7966046 src=0-1 dst=1-1 tag=5670 size=1421 head=3576268 last=3577969 stall=279 gap=0
+# 7966645 1-1 <- TAG 5670
+# FLIT END t=7966730 src=0-1 dst=1-1 tag=5670 cyc=3578276
+# TRIGGER: workflow iteration at 8000306 ns.
+# TRIGGER: next release will be at 8499993 ns
+# TRIGGER-PE 0-1: release acknowledged at 8000306 ns
+# TRIGGER-PE 1-0: release acknowledged at 8000309 ns
+# TRIGGER-PE 1-1: release acknowledged at 8000309 ns
+# TIMER t=8004136 pe=0-0 cyc=3595077
+# TIMER t=8004136 pe=0-1 cyc=3595077
+# TIMER t=8004136 pe=1-0 cyc=3595077
+# TIMER t=8004136 pe=1-1 cyc=3595077
+# 8005472 1-0 scheduled 1
+# 8005554 1-1 scheduled 1
+# 8005634 0-1 scheduled 1
+# 8005717 0-0 scheduled 1
+# 8006520 1-0 ITER begin C 10
+# 8006883 0-1 scheduled 2
+# 8006988 0-0 scheduled 2
+# 8008039 1-1 ITER begin J 8
+# 8008148 0-1 scheduled 3
+# 8008275 0-0 scheduled 3
+# 8009196 0-1 ITER begin E 9
+# 8009577 0-0 scheduled 4
+# 8010040 0-0 ITER begin A 11
+# 8028041 0-0 -> TAG 4560
+# 8028836 0-0 <- TAG 4560
+# 8029265 0-0 -> TAG 1230
+# 8031948 0-0 ITER end A 11
+# 8033032 0-0 scheduled 3
+# 8033747 0-0 ITER begin B 11
+# 8067005 0-1 -> TAG 9010
+# TIMER t=8067687 pe=0-0 cyc=3623621
+# 8067791 0-1 <- TAG 9010
+# 8068063 0-1 -> TAG 2340
+# 8068849 0-1 <- TAG 2340
+# 8069020 0-1 ITER end E 9
+# 8069973 0-1 scheduled 1
+# FLIT TX t=8068533 src=0-0 dst=1-0 tag=1230 size=311 head=3624001 last=3624685 block=371 gap=1
+# FLIT RX t=8070087 src=0-0 dst=1-0 tag=1230 size=311 head=3624013 last=3624699 stall=374 gap=0
+# 8070690 0-1 ITER begin H 9
+# 8070697 1-0 <- TAG 1230
+# FLIT END t=8070844 src=0-0 dst=1-0 tag=1230 cyc=3625039
+# 8092587 0-0 -> TAG 7890
+# 8093382 0-0 <- TAG 7890
+# 8093593 0-0 ITER end B 11
+# 8094678 0-0 scheduled 2
+# 8095392 0-0 ITER begin D 11
+# 8114729 0-0 -> TAG 3450
+# 8115523 0-0 <- TAG 3450
+# 8115735 0-0 ITER end D 11
+# 8116819 0-0 scheduled 1
+# 8117534 0-0 ITER begin F 11
+# 8118776 0-1 -> TAG 8900
+# 8121457 0-1 ITER end H 9
+# 8122385 0-1 scheduled 2
+# 8123102 0-1 ITER begin I 9
+# 8140462 1-0 -> TAG 1200
+# 8143142 1-0 ITER end C 10
+# 8144075 1-0 scheduled 0
+# 8156774 1-1 ITER end J 8
+# 8157663 1-1 scheduled 2
+# 8158711 1-1 ITER begin G 10
+# TIMER t=8222325 pe=0-1 cyc=3693077
+# 8226045 0-0 -> TAG 6780
+# 8228726 0-0 ITER end F 11
+# FLIT TX t=8223166 src=0-1 dst=1-1 tag=8900 size=2228 head=3693455 last=3696128 block=443 gap=1
+# FLIT RX t=8229149 src=0-1 dst=1-1 tag=8900 size=2228 head=3693467 last=3696142 stall=446 gap=0
+# 8229756 1-1 <- TAG 8900
+# FLIT END t=8229841 src=0-1 dst=1-1 tag=8900 cyc=3696453
+# 8229888 0-0 scheduled 0
+# 8231865 0-1 -> TAG 5670
+# 8234545 0-1 ITER end I 9
+# 8235630 0-1 scheduled 0
+# TIMER t=8264252 pe=1-0 cyc=3711909
+# FLIT TX t=8265096 src=1-0 dst=0-1 tag=1200 size=303 head=3712288 last=3713093 block=500 gap=1
+# FLIT RX t=8266935 src=1-0 dst=0-1 tag=1200 size=303 head=3712306 last=3713114 stall=504 gap=0
+# 8267608 0-1 <- TAG 1200
+# FLIT END t=8267692 src=1-0 dst=0-1 tag=1200 cyc=3713454
+# 8304637 1-1 -> TAG 1230
+# 8305403 1-1 <- TAG 1230
+# 8305512 1-1 ITER end G 10
+# 8306521 1-1 scheduled 0
+# TIMER t=8423557 pe=0-0 cyc=3783461
+# FLIT TX t=8424401 src=0-0 dst=1-1 tag=6780 size=1698 head=3783840 last=3785816 block=276 gap=1
+# FLIT RX t=8428847 src=0-0 dst=1-1 tag=6780 size=1698 head=3783858 last=3785837 stall=280 gap=0
+# 8429486 1-1 <- TAG 6780
+# FLIT END t=8429571 src=0-0 dst=1-1 tag=6780 cyc=3786162
+# TIMER t=8461388 pe=0-1 cyc=3800453
+# FLIT TX t=8462230 src=0-1 dst=1-1 tag=5670 size=1421 head=3800831 last=3802530 block=276 gap=1
+# FLIT RX t=8466044 src=0-1 dst=1-1 tag=5670 size=1421 head=3800843 last=3802544 stall=279 gap=0
+# 8466643 1-1 <- TAG 5670
+# FLIT END t=8466727 src=0-1 dst=1-1 tag=5670 cyc=3802851
+# TRIGGER-PE 0-1: release acknowledged at 8500304 ns
+# TRIGGER: workflow iteration at 8500306 ns.
+# TRIGGER: next release will be at 8999992 ns
+# TRIGGER-PE 1-1: release acknowledged at 8500306 ns
+# TRIGGER-PE 1-0: release acknowledged at 8500308 ns
+# TIMER t=8504135 pe=0-0 cyc=3819653
+# TIMER t=8504135 pe=0-1 cyc=3819653
+# TIMER t=8504135 pe=1-0 cyc=3819653
+# TIMER t=8504135 pe=1-1 cyc=3819653
+# 8505471 1-0 scheduled 1
+# 8505551 1-1 scheduled 1
+# 8505632 0-1 scheduled 1
+# 8505716 0-0 scheduled 1
+# 8506520 1-0 ITER begin C 11
+# 8506881 0-1 scheduled 2
+# 8506987 0-0 scheduled 2
+# 8508036 1-1 ITER begin J 9
+# 8508145 0-1 scheduled 3
+# 8508274 0-0 scheduled 3
+# 8509194 0-1 ITER begin E 10
+# 8509577 0-0 scheduled 4
+# 8510040 0-0 ITER begin A 12
+# 8525747 0-0 -> TAG 4560
+# 8526542 0-0 <- TAG 4560
+# 8526972 0-0 -> TAG 1230
+# 8529655 0-0 ITER end A 12
+# 8530739 0-0 scheduled 3
+# 8531454 0-0 ITER begin B 12
+# 8556761 0-1 -> TAG 9010
+# 8557547 0-1 <- TAG 9010
+# 8557819 0-1 -> TAG 2340
+# 8558605 0-1 <- TAG 2340
+# 8558776 0-1 ITER end E 10
+# 8559729 0-1 scheduled 1
+# 8560446 0-1 ITER begin H 10
+# TIMER t=8567686 pe=0-0 cyc=3848197
+# FLIT TX t=8568532 src=0-0 dst=1-0 tag=1230 size=311 head=3848577 last=3849261 block=371 gap=1
+# FLIT RX t=8570086 src=0-0 dst=1-0 tag=1230 size=311 head=3848589 last=3849275 stall=374 gap=0
+# 8570696 1-0 <- TAG 1230
+# FLIT END t=8570843 src=0-0 dst=1-0 tag=1230 cyc=3849615
+# 8597244 0-1 -> TAG 8900
+# 8599925 0-1 ITER end H 10
+# 8600853 0-1 scheduled 2
+# 8601570 0-1 ITER begin I 10
+# 8617039 1-0 -> TAG 1200
+# 8619720 1-0 ITER end C 11
+# 8620653 1-0 scheduled 0
+# 8624135 0-0 -> TAG 7890
+# 8624930 0-0 <- TAG 7890
+# 8625141 0-0 ITER end B 12
+# 8626225 0-0 scheduled 2
+# 8626940 0-0 ITER begin D 12
+# 8630367 1-1 ITER end J 9
+# 8631255 1-1 scheduled 2
+# 8632304 1-1 ITER begin G 11
+# 8643160 0-0 -> TAG 3450
+# 8643954 0-0 <- TAG 3450
+# 8644166 0-0 ITER end D 12
+# 8645250 0-0 scheduled 1
+# 8645965 0-0 ITER begin F 12
+# 8686058 0-1 -> TAG 5670
+# 8688574 0-1 ITER end I 10
+# 8689658 0-1 scheduled 0
+# TIMER t=8722324 pe=0-1 cyc=3917653
+# TIMER t=8723288 pe=0-1 cyc=3918086
+# FLIT TX t=8723168 src=0-1 dst=1-1 tag=8900 size=2228 head=3918032 last=3920706 block=444 gap=1
+# FLIT RX t=8729153 src=0-1 dst=1-1 tag=8900 size=2228 head=3918044 last=3920720 stall=447 gap=0
+# 8729760 1-1 <- TAG 8900
+# FLIT END t=8729845 src=0-1 dst=1-1 tag=8900 cyc=3921031
+# 8736865 0-0 -> TAG 6780
+# 8739546 0-0 ITER end F 12
+# 8740708 0-0 scheduled 0
+# 8754808 1-1 -> TAG 1230
+# 8755574 1-1 <- TAG 1230
+# 8755683 1-1 ITER end G 11
+# 8756691 1-1 scheduled 0
+# TIMER t=8764252 pe=1-0 cyc=3936485
+# FLIT TX t=8765098 src=1-0 dst=0-1 tag=1200 size=303 head=3936865 last=3937669 block=499 gap=1
+# FLIT RX t=8766935 src=1-0 dst=0-1 tag=1200 size=303 head=3936883 last=3937690 stall=503 gap=0
+# 8767607 0-1 <- TAG 1200
+# FLIT END t=8767692 src=1-0 dst=0-1 tag=1200 cyc=3938030
+# TIMER t=8923557 pe=0-0 cyc=4008037
+# FLIT TX t=8924400 src=0-0 dst=1-1 tag=6780 size=1698 head=4008416 last=4010391 block=275 gap=1
+# FLIT RX t=8928844 src=0-0 dst=1-1 tag=6780 size=1698 head=4008434 last=4010412 stall=279 gap=0
+# 8929483 1-1 <- TAG 6780
+# FLIT END t=8929568 src=0-0 dst=1-1 tag=6780 cyc=4010737
+# TIMER t=8961388 pe=0-1 cyc=4025029
+# FLIT TX t=8962229 src=0-1 dst=1-1 tag=5670 size=1421 head=4025407 last=4027108 block=278 gap=1
+# FLIT RX t=8966048 src=0-1 dst=1-1 tag=5670 size=1421 head=4025419 last=4027122 stall=281 gap=0
+# 8966647 1-1 <- TAG 5670
+# FLIT END t=8966731 src=0-1 dst=1-1 tag=5670 cyc=4027429
+# TRIGGER-PE 0-1: release acknowledged at 9000303 ns
+# TRIGGER-PE 1-0: release acknowledged at 9000303 ns
+# TRIGGER-PE 1-1: release acknowledged at 9000303 ns
+# TRIGGER: workflow iteration at 9000306 ns.
+# TRIGGER: next release will be at 9499992 ns
+# TIMER t=9004135 pe=0-0 cyc=4044229
+# TIMER t=9004135 pe=0-1 cyc=4044229
+# TIMER t=9004135 pe=1-0 cyc=4044229
+# TIMER t=9004135 pe=1-1 cyc=4044229
+# 9005466 1-0 scheduled 1
+# 9005549 1-1 scheduled 1
+# 9005631 0-1 scheduled 1
+# 9005716 0-0 scheduled 1
+# 9006515 1-0 ITER begin C 12
+# 9006880 0-1 scheduled 2
+# 9006987 0-0 scheduled 2
+# 9008033 1-1 ITER begin J 10
+# 9008145 0-1 scheduled 3
+# 9008274 0-0 scheduled 3
+# 9009193 0-1 ITER begin E 11
+# 9009576 0-0 scheduled 4
+# 9010039 0-0 ITER begin A 13
+# 9033050 0-0 -> TAG 4560
+# 9033844 0-0 <- TAG 4560
+# 9034274 0-0 -> TAG 1230
+# 9036957 0-0 ITER end A 13
+# 9038041 0-0 scheduled 3
+# 9038756 0-0 ITER begin B 13
+# 9051640 0-1 -> TAG 9010
+# 9052426 0-1 <- TAG 9010
+# 9052698 0-1 -> TAG 2340
+# 9053484 0-1 <- TAG 2340
+# 9053655 0-1 ITER end E 11
+# 9054608 0-1 scheduled 1
+# 9055325 0-1 ITER begin H 11
+# TIMER t=9067686 pe=0-0 cyc=4072773
+# FLIT TX t=9068532 src=0-0 dst=1-0 tag=1230 size=311 head=4073153 last=4073836 block=370 gap=1
+# FLIT RX t=9070084 src=0-0 dst=1-0 tag=1230 size=311 head=4073165 last=4073850 stall=373 gap=0
+# 9070692 1-0 <- TAG 1230
+# FLIT END t=9070838 src=0-0 dst=1-0 tag=1230 cyc=4074189
+# 9105323 1-0 -> TAG 1200
+# 9106016 0-1 -> TAG 8900
+# 9108004 1-0 ITER end C 12
+# 9108696 0-1 ITER end H 11
+# 9108937 1-0 scheduled 0
+# 9109625 0-1 scheduled 2
+# 9110342 0-1 ITER begin I 11
+# 9117139 1-1 ITER end J 10
+# 9118027 1-1 scheduled 2
+# 9119076 1-1 ITER begin G 12
+# 9128053 0-0 -> TAG 7890
+# 9128848 0-0 <- TAG 7890
+# 9129059 0-0 ITER end B 13
+# 9130144 0-0 scheduled 2
+# 9130858 0-0 ITER begin D 13
+# 9156874 0-0 -> TAG 3450
+# 9157669 0-0 <- TAG 3450
+# 9157880 0-0 ITER end D 13
+# 9158964 0-0 scheduled 1
+# 9159679 0-0 ITER begin F 13
+# 9222192 0-1 -> TAG 5670
+# TIMER t=9222324 pe=0-1 cyc=4142229
+# 9225993 0-1 ITER end I 11
+# 9227077 0-1 scheduled 0
+# FLIT TX t=9223170 src=0-1 dst=1-1 tag=8900 size=2228 head=4142609 last=4145281 block=442 gap=1
+# FLIT RX t=9229150 src=0-1 dst=1-1 tag=8900 size=2228 head=4142621 last=4145295 stall=445 gap=0
+# 9229758 1-1 <- TAG 8900
+# FLIT END t=9229842 src=0-1 dst=1-1 tag=8900 cyc=4145606
+# TIMER t=9264252 pe=1-0 cyc=4161061
+# FLIT TX t=9265098 src=1-0 dst=0-1 tag=1200 size=303 head=4161441 last=4162247 block=501 gap=1
+# FLIT RX t=9266939 src=1-0 dst=0-1 tag=1200 size=303 head=4161459 last=4162268 stall=505 gap=0
+# 9267611 0-1 <- TAG 1200
+# FLIT END t=9267696 src=1-0 dst=0-1 tag=1200 cyc=4162608
+# 9285062 1-1 -> TAG 1230
+# 9285828 1-1 <- TAG 1230
+# 9285937 1-1 ITER end G 12
+# 9286946 1-1 scheduled 0
+# 9290833 0-0 -> TAG 6780
+# 9293513 0-0 ITER end F 13
+# 9294676 0-0 scheduled 0
+# TIMER t=9423556 pe=0-0 cyc=4232613
+# FLIT TX t=9424400 src=0-0 dst=1-1 tag=6780 size=1698 head=4232992 last=4234969 block=277 gap=1
+# FLIT RX t=9428848 src=0-0 dst=1-1 tag=6780 size=1698 head=4233010 last=4234990 stall=281 gap=0
+# 9429487 1-1 <- TAG 6780
+# FLIT END t=9429572 src=0-0 dst=1-1 tag=6780 cyc=4235315
+# TIMER t=9461387 pe=0-1 cyc=4249605
+# FLIT TX t=9462233 src=0-1 dst=1-1 tag=5670 size=1421 head=4249985 last=4251686 block=278 gap=1
+# FLIT RX t=9466052 src=0-1 dst=1-1 tag=5670 size=1421 head=4249997 last=4251700 stall=281 gap=0
+# 9466651 1-1 <- TAG 5670
+# FLIT END t=9466735 src=0-1 dst=1-1 tag=5670 cyc=4252007
+# TRIGGER-PE 1-0: release acknowledged at 9500303 ns
+# TRIGGER: workflow iteration at 9500305 ns.
+# TRIGGER: next release will be at 9999991 ns
+# TRIGGER-PE 0-1: release acknowledged at 9500307 ns
+# TRIGGER-PE 1-1: release acknowledged at 9500307 ns
+# TIMER t=9504135 pe=0-0 cyc=4268805
+# TIMER t=9504135 pe=0-1 cyc=4268805
+# TIMER t=9504135 pe=1-0 cyc=4268805
+# TIMER t=9504135 pe=1-1 cyc=4268805
+# 9505466 1-0 scheduled 1
+# 9505553 1-1 scheduled 1
+# 9505635 0-1 scheduled 1
+# 9505715 0-0 scheduled 1
+# 9506515 1-0 ITER begin C 13
+# 9506884 0-1 scheduled 2
+# 9506987 0-0 scheduled 2
+# 9508038 1-1 ITER begin J 11
+# 9508149 0-1 scheduled 3
+# 9508274 0-0 scheduled 3
+# 9509198 0-1 ITER begin E 12
+# 9509576 0-0 scheduled 4
+# 9510039 0-0 ITER begin A 14
+# 9536700 0-0 -> TAG 4560
+# 9537495 0-0 <- TAG 4560
+# 9537925 0-0 -> TAG 1230
+# 9540608 0-0 ITER end A 14
+# 9541692 0-0 scheduled 3
+# 9542407 0-0 ITER begin B 14
+# 9549084 0-1 -> TAG 9010
+# 9549870 0-1 <- TAG 9010
+# 9550141 0-1 -> TAG 2340
+# 9550927 0-1 <- TAG 2340
+# 9551099 0-1 ITER end E 12
+# 9552052 0-1 scheduled 1
+# 9552768 0-1 ITER begin H 12
+# TIMER t=9567685 pe=0-0 cyc=4297349
+# FLIT TX t=9568531 src=0-0 dst=1-0 tag=1230 size=311 head=4297729 last=4298412 block=370 gap=1
+# FLIT RX t=9570083 src=0-0 dst=1-0 tag=1230 size=311 head=4297741 last=4298426 stall=373 gap=0
+# 9570691 1-0 <- TAG 1230
+# FLIT END t=9570838 src=0-0 dst=1-0 tag=1230 cyc=4298765
+# 9596513 0-1 -> TAG 8900
+# 9599194 0-1 ITER end H 12
+# 9599468 1-0 -> TAG 1200
+# 9600122 0-1 scheduled 2
+# 9600839 0-1 ITER begin I 12
+# 9602148 1-0 ITER end C 13
+# 9603081 1-0 scheduled 0
+# 9610553 1-1 ITER end J 11
+# 9611441 1-1 scheduled 2
+# 9612490 1-1 ITER begin G 13
+# 9619859 0-0 -> TAG 7890
+# 9620654 0-0 <- TAG 7890
+# 9620866 0-0 ITER end B 14
+# 9621950 0-0 scheduled 2
+# 9622665 0-0 ITER begin D 14
+# 9642892 0-0 -> TAG 3450
+# 9643686 0-0 <- TAG 3450
+# 9643898 0-0 ITER end D 14
+# 9644982 0-0 scheduled 1
+# 9645697 0-0 ITER begin F 14
+# 9687442 0-1 -> TAG 5670
+# 9689958 0-1 ITER end I 12
+# 9691042 0-1 scheduled 0
+# TIMER t=9722323 pe=0-1 cyc=4366805
+# TIMER t=9723290 pe=0-1 cyc=4367239
+# FLIT TX t=9723169 src=0-1 dst=1-1 tag=8900 size=2228 head=4367185 last=4369859 block=444 gap=1
+# FLIT RX t=9729154 src=0-1 dst=1-1 tag=8900 size=2228 head=4367197 last=4369873 stall=447 gap=0
+# 9729762 1-1 <- TAG 8900
+# FLIT END t=9729846 src=0-1 dst=1-1 tag=8900 cyc=4370184
+# 9745035 1-1 -> TAG 1230
+# 9745801 1-1 <- TAG 1230
+# 9745910 1-1 ITER end G 13
+# 9746919 1-1 scheduled 0
+# TIMER t=9764251 pe=1-0 cyc=4385637
+# FLIT TX t=9765093 src=1-0 dst=0-1 tag=1200 size=303 head=4386015 last=4386819 block=499 gap=1
+# FLIT RX t=9766930 src=1-0 dst=0-1 tag=1200 size=303 head=4386033 last=4386840 stall=503 gap=0
+# 9767602 0-1 <- TAG 1200
+# FLIT END t=9767687 src=1-0 dst=0-1 tag=1200 cyc=4387180
+# 9796977 0-0 -> TAG 6780
+# 9799658 0-0 ITER end F 14
+# 9800820 0-0 scheduled 0
+# TIMER t=9923556 pe=0-0 cyc=4457189
+# FLIT TX t=9924400 src=0-0 dst=1-1 tag=6780 size=1698 head=4457568 last=4459543 block=275 gap=1
+# FLIT RX t=9928844 src=0-0 dst=1-1 tag=6780 size=1698 head=4457586 last=4459564 stall=279 gap=0
+# 9929483 1-1 <- TAG 6780
+# FLIT END t=9929567 src=0-0 dst=1-1 tag=6780 cyc=4459889
+# TIMER t=9961387 pe=0-1 cyc=4474181
+# FLIT TX t=9962231 src=0-1 dst=1-1 tag=5670 size=1421 head=4474560 last=4476260 block=277 gap=1
+# FLIT RX t=9966047 src=0-1 dst=1-1 tag=5670 size=1421 head=4474572 last=4476274 stall=280 gap=0
+# 9966646 1-1 <- TAG 5670
+# FLIT END t=9966730 src=0-1 dst=1-1 tag=5670 cyc=4476581
+# TRIGGER-PE 1-1: release acknowledged at 10000303 ns
+# TRIGGER: workflow iteration at 10000305 ns.
+# TRIGGER: next release will be at 10499991 ns
+# TRIGGER-PE 0-1: release acknowledged at 10000305 ns
+# TRIGGER-PE 1-0: release acknowledged at 10000305 ns
+# TIMER t=10004134 pe=0-0 cyc=4493381
+# TIMER t=10004134 pe=0-1 cyc=4493381
+# TIMER t=10004134 pe=1-0 cyc=4493381
+# TIMER t=10004134 pe=1-1 cyc=4493381
+# 10005468 1-0 scheduled 1
+# 10005548 1-1 scheduled 1
+# 10005633 0-1 scheduled 1
+# 10005715 0-0 scheduled 1
+# 10006517 1-0 ITER begin C 14
+# 10006882 0-1 scheduled 2
+# 10006986 0-0 scheduled 2
+# 10008033 1-1 ITER begin J 12
+# 10008146 0-1 scheduled 3
+# 10008273 0-0 scheduled 3
+# 10009195 0-1 ITER begin E 13
+# 10009576 0-0 scheduled 4
+# 10010039 0-0 ITER begin A 15
+# 10034874 0-0 -> TAG 4560
+# 10035669 0-0 <- TAG 4560
+# 10036099 0-0 -> TAG 1230
+# 10038782 0-0 ITER end A 15
+# 10039866 0-0 scheduled 3
+# 10040581 0-0 ITER begin B 15
+# 10047790 0-1 -> TAG 9010
+# 10048576 0-1 <- TAG 9010
+# 10048847 0-1 -> TAG 2340
+# 10049633 0-1 <- TAG 2340
+# 10049805 0-1 ITER end E 13
+# 10050758 0-1 scheduled 1
+# 10051475 0-1 ITER begin H 13
+# TIMER t=10067685 pe=0-0 cyc=4521925
+# FLIT TX t=10068531 src=0-0 dst=1-0 tag=1230 size=311 head=4522305 last=4522988 block=370 gap=1
+# FLIT RX t=10070083 src=0-0 dst=1-0 tag=1230 size=311 head=4522317 last=4523002 stall=373 gap=0
+# 10070693 1-0 <- TAG 1230
+# FLIT END t=10070840 src=0-0 dst=1-0 tag=1230 cyc=4523342
+# 10091746 0-1 -> TAG 8900
+# 10094427 0-1 ITER end H 13
+# 10095355 0-1 scheduled 2
+# 10096072 0-1 ITER begin I 13
+# 10096531 1-0 -> TAG 1200
+# 10099211 1-0 ITER end C 14
+# 10100144 1-0 scheduled 0
+# 10104497 0-0 -> TAG 7890
+# 10105291 0-0 <- TAG 7890
+# 10105503 0-0 ITER end B 15
+# 10106587 0-0 scheduled 2
+# 10107231 1-1 ITER end J 12
+# 10107302 0-0 ITER begin D 15
+# 10108119 1-1 scheduled 2
+# 10109168 1-1 ITER begin G 14
+# 10123967 0-0 -> TAG 3450
+# 10124761 0-0 <- TAG 3450
+# 10124973 0-0 ITER end D 15
+# 10126057 0-0 scheduled 1
+# 10126772 0-0 ITER begin F 15
+# 10170051 0-1 -> TAG 5670
+# 10172567 0-1 ITER end I 13
+# 10173651 0-1 scheduled 0
+# TIMER t=10222323 pe=0-1 cyc=4591381
+# 10223035 1-1 -> TAG 1230
+# TIMER t=10223285 pe=0-1 cyc=4591813
+# 10224921 1-1 <- TAG 1230
+# 10225030 1-1 ITER end G 14
+# 10226039 1-1 scheduled 0
+# FLIT TX t=10223165 src=0-1 dst=1-1 tag=8900 size=2228 head=4591759 last=4594431 block=442 gap=1
+# FLIT RX t=10229145 src=0-1 dst=1-1 tag=8900 size=2228 head=4591771 last=4594445 stall=445 gap=0
+# 10229746 1-1 <- TAG 8900
+# FLIT END t=10229830 src=0-1 dst=1-1 tag=8900 cyc=4594753
+# TIMER t=10264251 pe=1-0 cyc=4610213
+# FLIT TX t=10265095 src=1-0 dst=0-1 tag=1200 size=303 head=4610592 last=4611396 block=499 gap=1
+# FLIT RX t=10266931 src=1-0 dst=0-1 tag=1200 size=303 head=4610610 last=4611417 stall=503 gap=0
+# 10267604 0-1 <- TAG 1200
+# FLIT END t=10267688 src=1-0 dst=0-1 tag=1200 cyc=4611757
+# 10267989 0-0 -> TAG 6780
+# 10270670 0-0 ITER end F 15
+# 10271832 0-0 scheduled 0
+# TIMER t=10423555 pe=0-0 cyc=4681765
+# FLIT TX t=10424399 src=0-0 dst=1-1 tag=6780 size=1698 head=4682144 last=4684120 block=276 gap=1
+# FLIT RX t=10428845 src=0-0 dst=1-1 tag=6780 size=1698 head=4682162 last=4684141 stall=280 gap=0
+# 10429484 1-1 <- TAG 6780
+# FLIT END t=10429569 src=0-0 dst=1-1 tag=6780 cyc=4684466
+# TIMER t=10461387 pe=0-1 cyc=4698757
+# FLIT TX t=10462233 src=0-1 dst=1-1 tag=5670 size=1421 head=4699137 last=4700837 block=277 gap=1
+# FLIT RX t=10466049 src=0-1 dst=1-1 tag=5670 size=1421 head=4699149 last=4700851 stall=280 gap=0
+# 10466648 1-1 <- TAG 5670
+# FLIT END t=10466732 src=0-1 dst=1-1 tag=5670 cyc=4701158
+# TRIGGER: workflow iteration at 10500304 ns.
+# TRIGGER: next release will be at 10999991 ns
+# TRIGGER-PE 1-1: release acknowledged at 10500304 ns
+# TRIGGER-PE 0-1: release acknowledged at 10500307 ns
+# TRIGGER-PE 1-0: release acknowledged at 10500307 ns
+# TIMER t=10504134 pe=0-0 cyc=4717957
+# TIMER t=10504134 pe=0-1 cyc=4717957
+# TIMER t=10504134 pe=1-0 cyc=4717957
+# TIMER t=10504134 pe=1-1 cyc=4717957
+# 10505470 1-0 scheduled 1
+# 10505550 1-1 scheduled 1
+# 10505634 0-1 scheduled 1
+# 10505715 0-0 scheduled 1
+# 10506518 1-0 ITER begin C 15
+# 10506883 0-1 scheduled 2
+# 10506986 0-0 scheduled 2
+# 10508030 1-1 ITER begin J 13
+# 10508148 0-1 scheduled 3
+# 10508273 0-0 scheduled 3
+# 10509197 0-1 ITER begin E 14
+# 10509575 0-0 scheduled 4
+# 10510038 0-0 ITER begin A 16
+# 10535787 0-0 -> TAG 4560
+# 10536582 0-0 <- TAG 4560
+# 10537011 0-0 -> TAG 1230
+# 10539694 0-0 ITER end A 16
+# 10540778 0-0 scheduled 3
+# 10541493 0-0 ITER begin B 16
+# TIMER t=10567685 pe=0-0 cyc=4746501
+# 10569566 0-1 -> TAG 9010
+# FLIT TX t=10568531 src=0-0 dst=1-0 tag=1230 size=311 head=4746881 last=4747565 block=371 gap=1
+# FLIT RX t=10570085 src=0-0 dst=1-0 tag=1230 size=311 head=4746893 last=4747579 stall=374 gap=0
+# 10570352 0-1 <- TAG 9010
+# 10570624 0-1 -> TAG 2340
+# 10570695 1-0 <- TAG 1230
+# FLIT END t=10570842 src=0-0 dst=1-0 tag=1230 cyc=4747919
+# 10571409 0-1 <- TAG 2340
+# 10571581 0-1 ITER end E 14
+# 10572534 0-1 scheduled 1
+# 10573251 0-1 ITER begin H 14
+# 10598641 0-0 -> TAG 7890
+# 10599436 0-0 <- TAG 7890
+# 10599647 0-0 ITER end B 16
+# 10600731 0-0 scheduled 2
+# 10601446 0-0 ITER begin D 16
+# 10615259 0-1 -> TAG 8900
+# 10616330 0-0 -> TAG 3450
+# 10617124 0-0 <- TAG 3450
+# 10617336 0-0 ITER end D 16
+# 10617939 0-1 ITER end H 14
+# 10618420 0-0 scheduled 1
+# 10618868 0-1 scheduled 2
+# 10619135 0-0 ITER begin F 16
+# 10619585 0-1 ITER begin I 14
+# 10678509 1-0 -> TAG 1200
+# 10681190 1-0 ITER end C 15
+# 10682122 1-0 scheduled 0
+# 10687241 0-1 -> TAG 5670
+# 10689757 0-1 ITER end I 14
+# 10690841 0-1 scheduled 0
+# 10703008 1-1 ITER end J 13
+# 10703897 1-1 scheduled 2
+# 10704945 1-1 ITER begin G 15
+# TIMER t=10722323 pe=0-1 cyc=4815957
+# TIMER t=10723289 pe=0-1 cyc=4816391
+# FLIT TX t=10723169 src=0-1 dst=1-1 tag=8900 size=2228 head=4816337 last=4819009 block=442 gap=1
+# FLIT RX t=10729149 src=0-1 dst=1-1 tag=8900 size=2228 head=4816349 last=4819023 stall=445 gap=0
+# 10729761 1-1 <- TAG 8900
+# FLIT END t=10729846 src=0-1 dst=1-1 tag=8900 cyc=4819336
+# 10755320 0-0 -> TAG 6780
+# 10758001 0-0 ITER end F 16
+# 10759163 0-0 scheduled 0
+# TIMER t=10764250 pe=1-0 cyc=4834789
+# FLIT TX t=10765092 src=1-0 dst=0-1 tag=1200 size=303 head=4835167 last=4835971 block=499 gap=1
+# FLIT RX t=10766929 src=1-0 dst=0-1 tag=1200 size=303 head=4835185 last=4835992 stall=503 gap=0
+# 10767601 0-1 <- TAG 1200
+# FLIT END t=10767686 src=1-0 dst=0-1 tag=1200 cyc=4836332
+# 10874271 1-1 -> TAG 1230
+# 10875037 1-1 <- TAG 1230
+# 10875146 1-1 ITER end G 15
+# 10876155 1-1 scheduled 0
+# TIMER t=10923555 pe=0-0 cyc=4906341
+# FLIT TX t=10924401 src=0-0 dst=1-1 tag=6780 size=1698 head=4906721 last=4908698 block=277 gap=1
+# FLIT RX t=10928849 src=0-0 dst=1-1 tag=6780 size=1698 head=4906739 last=4908719 stall=281 gap=0
+# 10929488 1-1 <- TAG 6780
+# FLIT END t=10929573 src=0-0 dst=1-1 tag=6780 cyc=4909044
+# TIMER t=10961386 pe=0-1 cyc=4923333
+# FLIT TX t=10962230 src=0-1 dst=1-1 tag=5670 size=1421 head=4923712 last=4925412 block=277 gap=1
+# FLIT RX t=10966046 src=0-1 dst=1-1 tag=5670 size=1421 head=4923724 last=4925426 stall=280 gap=0
+# 10966645 1-1 <- TAG 5670
+# FLIT END t=10966730 src=0-1 dst=1-1 tag=5670 cyc=4925733
+# TRIGGER-PE 1-1: release acknowledged at 11000302 ns
+# TRIGGER-PE 0-1: release acknowledged at 11000304 ns
+# TRIGGER-PE 1-0: release acknowledged at 11000304 ns
+# TRIGGER: workflow iteration at 11000306 ns.
+# TRIGGER: next release will be at 11499990 ns
+# TIMER t=11004133 pe=0-0 cyc=4942533
+# TIMER t=11004133 pe=0-1 cyc=4942533
+# TIMER t=11004133 pe=1-0 cyc=4942533
+# TIMER t=11004133 pe=1-1 cyc=4942533
+# 11005467 1-0 scheduled 1
+# 11005547 1-1 scheduled 1
+# 11005632 0-1 scheduled 1
+# 11005716 0-0 scheduled 1
+# 11006516 1-0 ITER begin C 16
+# 11006881 0-1 scheduled 2
+# 11006988 0-0 scheduled 2
+# 11008032 1-1 ITER begin J 14
+# 11008145 0-1 scheduled 3
+# 11008275 0-0 scheduled 3
+# 11009194 0-1 ITER begin E 15
+# 11009577 0-0 scheduled 4
+# 11010040 0-0 ITER begin A 17
+# 11035343 0-0 -> TAG 4560
+# 11036138 0-0 <- TAG 4560
+# 11036568 0-0 -> TAG 1230
+# 11039251 0-0 ITER end A 17
+# 11040335 0-0 scheduled 3
+# 11041050 0-0 ITER begin B 17
+# 11058031 0-1 -> TAG 9010
+# 11058816 0-1 <- TAG 9010
+# 11059088 0-1 -> TAG 2340
+# 11059874 0-1 <- TAG 2340
+# 11060045 0-1 ITER end E 15
+# 11060998 0-1 scheduled 1
+# 11061715 0-1 ITER begin H 15
+# TIMER t=11067684 pe=0-0 cyc=4971077
+# FLIT TX t=11068526 src=0-0 dst=1-0 tag=1230 size=311 head=4971455 last=4972140 block=372 gap=1
+# FLIT RX t=11070082 src=0-0 dst=1-0 tag=1230 size=311 head=4971467 last=4972154 stall=375 gap=0
+# 11070692 1-0 <- TAG 1230
+# FLIT END t=11070839 src=0-0 dst=1-0 tag=1230 cyc=4972494
+# 11094813 0-0 -> TAG 7890
+# 11095608 0-0 <- TAG 7890
+# 11095819 0-0 ITER end B 17
+# 11096904 0-0 scheduled 2
+# 11097618 0-0 ITER begin D 17
+# 11102855 0-1 -> TAG 8900
+# 11105536 0-1 ITER end H 15
+# 11106464 0-1 scheduled 2
+# 11107181 0-1 ITER begin I 15
+# 11111611 0-0 -> TAG 3450
+# 11112406 0-0 <- TAG 3450
+# 11112618 0-0 ITER end D 17
+# 11113702 0-0 scheduled 1
+# 11114417 0-0 ITER begin F 17
+# 11149229 1-0 -> TAG 1200
+# 11151910 1-0 ITER end C 16
+# 11152842 1-0 scheduled 0
+# 11153473 1-1 ITER end J 14
+# 11154361 1-1 scheduled 2
+# 11155410 1-1 ITER begin G 16
+# TIMER t=11222322 pe=0-1 cyc=5040533
+# 11228567 0-1 -> TAG 5670
+# FLIT TX t=11223164 src=0-1 dst=1-1 tag=8900 size=2228 head=5040911 last=5043585 block=444 gap=1
+# FLIT RX t=11229148 src=0-1 dst=1-1 tag=8900 size=2228 head=5040923 last=5043599 stall=447 gap=0
+# 11229756 1-1 <- TAG 8900
+# FLIT END t=11229841 src=0-1 dst=1-1 tag=8900 cyc=5043910
+# 11231248 0-1 ITER end I 15
+# 11232332 0-1 scheduled 0
+# 11248086 0-0 -> TAG 6780
+# 11250767 0-0 ITER end F 17
+# 11251929 0-0 scheduled 0
+# TIMER t=11264250 pe=1-0 cyc=5059365
+# FLIT TX t=11265094 src=1-0 dst=0-1 tag=1200 size=303 head=5059744 last=5060548 block=499 gap=1
+# FLIT RX t=11266931 src=1-0 dst=0-1 tag=1200 size=303 head=5059762 last=5060569 stall=503 gap=0
+# 11267603 0-1 <- TAG 1200
+# FLIT END t=11267688 src=1-0 dst=0-1 tag=1200 cyc=5060909
+# 11351474 1-1 -> TAG 1230
+# 11352240 1-1 <- TAG 1230
+# 11352349 1-1 ITER end G 16
+# 11353358 1-1 scheduled 0
+# TIMER t=11423555 pe=0-0 cyc=5130917
+# FLIT TX t=11424401 src=0-0 dst=1-1 tag=6780 size=1698 head=5131297 last=5133274 block=277 gap=1
+# FLIT RX t=11428849 src=0-0 dst=1-1 tag=6780 size=1698 head=5131315 last=5133295 stall=281 gap=0
+# 11429488 1-1 <- TAG 6780
+# FLIT END t=11429573 src=0-0 dst=1-1 tag=6780 cyc=5133620
+# TIMER t=11461386 pe=0-1 cyc=5147909
+# FLIT TX t=11462232 src=0-1 dst=1-1 tag=5670 size=1421 head=5148289 last=5149988 block=276 gap=1
+# FLIT RX t=11466046 src=0-1 dst=1-1 tag=5670 size=1421 head=5148301 last=5150002 stall=279 gap=0
+# 11466645 1-1 <- TAG 5670
+# FLIT END t=11466729 src=0-1 dst=1-1 tag=5670 cyc=5150309
+# TRIGGER-PE 1-1: release acknowledged at 11500301 ns
+# TRIGGER: workflow iteration at 11500306 ns.
+# TRIGGER: next release will be at 11999990 ns
+# TRIGGER-PE 0-1: release acknowledged at 11500306 ns
+# TRIGGER-PE 1-0: release acknowledged at 11500306 ns
+# TIMER t=11504133 pe=0-0 cyc=5167109
+# TIMER t=11504133 pe=0-1 cyc=5167109
+# TIMER t=11504133 pe=1-0 cyc=5167109
+# TIMER t=11504133 pe=1-1 cyc=5167109
+# 11505469 1-0 scheduled 1
+# 11505547 1-1 scheduled 1
+# 11505634 0-1 scheduled 1
+# 11505716 0-0 scheduled 1
+# 11506518 1-0 ITER begin C 17
+# 11506883 0-1 scheduled 2
+# 11506987 0-0 scheduled 2
+# 11508031 1-1 ITER begin J 15
+# 11508147 0-1 scheduled 3
+# 11508274 0-0 scheduled 3
+# 11509196 0-1 ITER begin E 16
+# 11509577 0-0 scheduled 4
+# 11510040 0-0 ITER begin A 18
+# 11529398 0-0 -> TAG 4560
+# 11530193 0-0 <- TAG 4560
+# 11530623 0-0 -> TAG 1230
+# 11533306 0-0 ITER end A 18
+# 11534390 0-0 scheduled 3
+# 11535105 0-0 ITER begin B 18
+# TIMER t=11567684 pe=0-0 cyc=5195653
+# FLIT TX t=11568525 src=0-0 dst=1-0 tag=1230 size=311 head=5196031 last=5196714 block=370 gap=1
+# FLIT RX t=11570077 src=0-0 dst=1-0 tag=1230 size=311 head=5196043 last=5196728 stall=373 gap=0
+# 11570687 1-0 <- TAG 1230
+# FLIT END t=11570834 src=0-0 dst=1-0 tag=1230 cyc=5197068
+# 11574686 0-1 -> TAG 9010
+# 11575472 0-1 <- TAG 9010
+# 11575743 0-1 -> TAG 2340
+# 11576529 0-1 <- TAG 2340
+# 11576701 0-1 ITER end E 16
+# 11577654 0-1 scheduled 1
+# 11578371 0-1 ITER begin H 16
+# 11587176 0-0 -> TAG 7890
+# 11587971 0-0 <- TAG 7890
+# 11588182 0-0 ITER end B 18
+# 11589267 0-0 scheduled 2
+# 11589981 0-0 ITER begin D 18
+# 11603529 0-0 -> TAG 3450
+# 11604324 0-0 <- TAG 3450
+# 11604535 0-0 ITER end D 18
+# 11605620 0-0 scheduled 1
+# 11606334 0-0 ITER begin F 18
+# 11611696 0-1 -> TAG 8900
+# 11614376 0-1 ITER end H 16
+# 11615305 0-1 scheduled 2
+# 11616022 0-1 ITER begin I 16
+# 11652170 1-0 -> TAG 1200
+# 11654850 1-0 ITER end C 17
+# 11655783 1-0 scheduled 0
+# 11686490 1-1 ITER end J 15
+# 11687378 1-1 scheduled 2
+# 11688427 1-1 ITER begin G 17
+# 11706833 0-1 -> TAG 5670
+# 11709348 0-1 ITER end I 16
+# 11709814 0-0 -> TAG 6780
+# 11710433 0-1 scheduled 0
+# 11712494 0-0 ITER end F 18
+# 11713657 0-0 scheduled 0
+# TIMER t=11722322 pe=0-1 cyc=5265109
+# TIMER t=11723284 pe=0-1 cyc=5265541
+# FLIT TX t=11723163 src=0-1 dst=1-1 tag=8900 size=2228 head=5265487 last=5268161 block=444 gap=1
+# FLIT RX t=11729148 src=0-1 dst=1-1 tag=8900 size=2228 head=5265499 last=5268175 stall=447 gap=0
+# 11729756 1-1 <- TAG 8900
+# FLIT END t=11729840 src=0-1 dst=1-1 tag=8900 cyc=5268486
+# TIMER t=11764250 pe=1-0 cyc=5283941
+# FLIT TX t=11765096 src=1-0 dst=0-1 tag=1200 size=303 head=5284321 last=5285127 block=501 gap=1
+# FLIT RX t=11766937 src=1-0 dst=0-1 tag=1200 size=303 head=5284339 last=5285148 stall=505 gap=0
+# 11767609 0-1 <- TAG 1200
+# FLIT END t=11767694 src=1-0 dst=0-1 tag=1200 cyc=5285488
+# 11871111 1-1 -> TAG 1230
+# 11871877 1-1 <- TAG 1230
+# 11871986 1-1 ITER end G 17
+# 11872995 1-1 scheduled 0
+# TIMER t=11923554 pe=0-0 cyc=5355493
+# FLIT TX t=11924400 src=0-0 dst=1-1 tag=6780 size=1698 head=5355873 last=5357850 block=277 gap=1
+# FLIT RX t=11928849 src=0-0 dst=1-1 tag=6780 size=1698 head=5355891 last=5357871 stall=281 gap=0
+# 11929488 1-1 <- TAG 6780
+# FLIT END t=11929572 src=0-0 dst=1-1 tag=6780 cyc=5358196
+# TIMER t=11961385 pe=0-1 cyc=5372485
+# FLIT TX t=11962231 src=0-1 dst=1-1 tag=5670 size=1421 head=5372865 last=5374564 block=276 gap=1
+# FLIT RX t=11966045 src=0-1 dst=1-1 tag=5670 size=1421 head=5372877 last=5374578 stall=279 gap=0
+# 11966644 1-1 <- TAG 5670
+# FLIT END t=11966729 src=0-1 dst=1-1 tag=5670 cyc=5374885
+# TRIGGER-PE 1-0: release acknowledged at 12000301 ns
+# TRIGGER-PE 1-1: release acknowledged at 12000301 ns
+# TRIGGER: workflow iteration at 12000305 ns.
+# TRIGGER: next release will be at 12499989 ns
+# TRIGGER-PE 0-1: release acknowledged at 12000305 ns
+# TIMER t=12004133 pe=0-0 cyc=5391685
+# TIMER t=12004133 pe=0-1 cyc=5391685
+# TIMER t=12004133 pe=1-0 cyc=5391685
+# TIMER t=12004133 pe=1-1 cyc=5391685
+# 12005464 1-0 scheduled 1
+# 12005546 1-1 scheduled 1
+# 12005633 0-1 scheduled 1
+# 12005716 0-0 scheduled 1
+# 12006513 1-0 ITER begin C 18
+# 12006882 0-1 scheduled 2
+# 12006987 0-0 scheduled 2
+# 12008031 1-1 ITER begin J 16
+# 12008147 0-1 scheduled 3
+# 12008274 0-0 scheduled 3
+# 12009196 0-1 ITER begin E 17
+# 12009576 0-0 scheduled 4
+# 12010039 0-0 ITER begin A 19
+# 12031224 0-0 -> TAG 4560
+# 12032018 0-0 <- TAG 4560
+# 12032448 0-0 -> TAG 1230
+# 12035131 0-0 ITER end A 19
+# 12036215 0-0 scheduled 3
+# 12036930 0-0 ITER begin B 19
+# 12060592 0-1 -> TAG 9010
+# 12061378 0-1 <- TAG 9010
+# 12061650 0-1 -> TAG 2340
+# 12062436 0-1 <- TAG 2340
+# 12062607 0-1 ITER end E 17
+# 12063560 0-1 scheduled 1
+# 12064277 0-1 ITER begin H 17
+# TIMER t=12067683 pe=0-0 cyc=5420229
+# FLIT TX t=12068525 src=0-0 dst=1-0 tag=1230 size=311 head=5420607 last=5421291 block=371 gap=1
+# FLIT RX t=12070079 src=0-0 dst=1-0 tag=1230 size=311 head=5420619 last=5421305 stall=374 gap=0
+# 12070689 1-0 <- TAG 1230
+# FLIT END t=12070836 src=0-0 dst=1-0 tag=1230 cyc=5421645
+# 12116705 0-1 -> TAG 8900
+# 12119385 0-1 ITER end H 17
+# 12120314 0-1 scheduled 2
+# 12121031 0-1 ITER begin I 17
+# 12122887 1-0 -> TAG 1200
+# 12125568 1-0 ITER end C 18
+# 12126501 1-0 scheduled 0
+# 12132995 0-0 -> TAG 7890
+# 12133790 0-0 <- TAG 7890
+# 12134002 0-0 ITER end B 19
+# 12135086 0-0 scheduled 2
+# 12135801 0-0 ITER begin D 19
+# 12162262 0-0 -> TAG 3450
+# 12163056 0-0 <- TAG 3450
+# 12163268 0-0 ITER end D 19
+# 12163379 1-1 ITER end J 16
+# 12164268 1-1 scheduled 2
+# 12164352 0-0 scheduled 1
+# 12165067 0-0 ITER begin F 19
+# 12165316 1-1 ITER begin G 18
+# 12197103 0-1 -> TAG 5670
+# 12199619 0-1 ITER end I 17
+# 12200703 0-1 scheduled 0
+# TIMER t=12222321 pe=0-1 cyc=5489685
+# TIMER t=12223285 pe=0-1 cyc=5490118
+# FLIT TX t=12223165 src=0-1 dst=1-1 tag=8900 size=2228 head=5490064 last=5492737 block=443 gap=1
+# FLIT RX t=12229148 src=0-1 dst=1-1 tag=8900 size=2228 head=5490076 last=5492751 stall=446 gap=0
+# 12229755 1-1 <- TAG 8900
+# FLIT END t=12229840 src=0-1 dst=1-1 tag=8900 cyc=5493062
+# 12253451 0-0 -> TAG 6780
+# 12256132 0-0 ITER end F 19
+# 12257294 0-0 scheduled 0
+# TIMER t=12264249 pe=1-0 cyc=5508517
+# FLIT TX t=12265095 src=1-0 dst=0-1 tag=1200 size=303 head=5508897 last=5509701 block=499 gap=1
+# FLIT RX t=12266932 src=1-0 dst=0-1 tag=1200 size=303 head=5508915 last=5509722 stall=503 gap=0
+# 12267604 0-1 <- TAG 1200
+# FLIT END t=12267689 src=1-0 dst=0-1 tag=1200 cyc=5510062
+# 12354702 1-1 -> TAG 1230
+# 12355468 1-1 <- TAG 1230
+# 12355577 1-1 ITER end G 18
+# 12356585 1-1 scheduled 0
+# TIMER t=12423554 pe=0-0 cyc=5580069
+# FLIT TX t=12424395 src=0-0 dst=1-1 tag=6780 size=1698 head=5580447 last=5582424 block=277 gap=1
+# FLIT RX t=12428844 src=0-0 dst=1-1 tag=6780 size=1698 head=5580465 last=5582445 stall=281 gap=0
+# 12429483 1-1 <- TAG 6780
+# FLIT END t=12429567 src=0-0 dst=1-1 tag=6780 cyc=5582770
+# TIMER t=12461385 pe=0-1 cyc=5597061
+# FLIT TX t=12462227 src=0-1 dst=1-1 tag=5670 size=1421 head=5597439 last=5599138 block=276 gap=1
+# FLIT RX t=12466040 src=0-1 dst=1-1 tag=5670 size=1421 head=5597451 last=5599152 stall=279 gap=0
+# 12466639 1-1 <- TAG 5670
+# FLIT END t=12466724 src=0-1 dst=1-1 tag=5670 cyc=5599459
+# TRIGGER: workflow iteration at 12500301 ns.
+# TRIGGER: next release will be at 12999989 ns
+# TRIGGER-PE 0-1: release acknowledged at 12500301 ns
+# TRIGGER-PE 1-0: release acknowledged at 12500301 ns
+# TRIGGER-PE 1-1: release acknowledged at 12500303 ns
+# TIMER t=12504132 pe=0-0 cyc=5616261
+# TIMER t=12504132 pe=0-1 cyc=5616261
+# TIMER t=12504132 pe=1-0 cyc=5616261
+# TIMER t=12504132 pe=1-1 cyc=5616261
+# 12505464 1-0 scheduled 1
+# 12505548 1-1 scheduled 1
+# 12505628 0-1 scheduled 1
+# 12505711 0-0 scheduled 1
+# 12506512 1-0 ITER begin C 19
+# 12506877 0-1 scheduled 2
+# 12506982 0-0 scheduled 2
+# 12508033 1-1 ITER begin J 17
+# 12508142 0-1 scheduled 3
+# 12508269 0-0 scheduled 3
+# 12509191 0-1 ITER begin E 18
+# 12509571 0-0 scheduled 4
+# 12510034 0-0 ITER begin A 20
+# 12537609 0-0 -> TAG 4560
+# 12538403 0-0 <- TAG 4560
+# 12538833 0-0 -> TAG 1230
+# 12541516 0-0 ITER end A 20
+# 12542600 0-0 scheduled 3
+# 12543315 0-0 ITER begin B 20
+# TIMER t=12567683 pe=0-0 cyc=5644805
+# FLIT TX t=12568527 src=0-0 dst=1-0 tag=1230 size=311 head=5645184 last=5645867 block=370 gap=1
+# FLIT RX t=12570079 src=0-0 dst=1-0 tag=1230 size=311 head=5645196 last=5645881 stall=373 gap=0
+# 12570689 1-0 <- TAG 1230
+# FLIT END t=12570836 src=0-0 dst=1-0 tag=1230 cyc=5646221
+# 12575950 0-1 -> TAG 9010
+# 12576736 0-1 <- TAG 9010
+# 12577007 0-1 -> TAG 2340
+# 12577793 0-1 <- TAG 2340
+# 12577965 0-1 ITER end E 18
+# 12578918 0-1 scheduled 1
+# 12579634 0-1 ITER begin H 18
+# 12608237 1-0 -> TAG 1200
+# 12610918 1-0 ITER end C 19
+# 12611851 1-0 scheduled 0
+# 12622511 0-1 -> TAG 8900
+# 12625191 0-1 ITER end H 18
+# 12626120 0-1 scheduled 2
+# 12626837 0-1 ITER begin I 18
+# 12630920 0-0 -> TAG 7890
+# 12631715 0-0 <- TAG 7890
+# 12631926 0-0 ITER end B 20
+# 12633011 0-0 scheduled 2
+# 12633658 1-1 ITER end J 17
+# 12633725 0-0 ITER begin D 20
+# 12634547 1-1 scheduled 2
+# 12635595 1-1 ITER begin G 19
+# 12653507 0-0 -> TAG 3450
+# 12654302 0-0 <- TAG 3450
+# 12654513 0-0 ITER end D 20
+# 12655598 0-0 scheduled 1
+# 12656312 0-0 ITER begin F 20
+# TIMER t=12722321 pe=0-1 cyc=5714261
+# FLIT TX t=12723167 src=0-1 dst=1-1 tag=8900 size=2228 head=5714641 last=5717314 block=443 gap=1
+# FLIT RX t=12729149 src=0-1 dst=1-1 tag=8900 size=2228 head=5714653 last=5717328 stall=446 gap=0
+# 12729757 1-1 <- TAG 8900
+# FLIT END t=12729842 src=0-1 dst=1-1 tag=8900 cyc=5717639
+# 12737149 0-0 -> TAG 6780
+# 12739830 0-0 ITER end F 20
+# 12740992 0-0 scheduled 0
+# 12752431 0-1 -> TAG 5670
+# 12755112 0-1 ITER end I 18
+# 12756196 0-1 scheduled 0
+# TIMER t=12764249 pe=1-0 cyc=5733093
+# FLIT TX t=12765093 src=1-0 dst=0-1 tag=1200 size=303 head=5733472 last=5734276 block=499 gap=1
+# FLIT RX t=12766929 src=1-0 dst=0-1 tag=1200 size=303 head=5733490 last=5734297 stall=503 gap=0
+# 12767602 0-1 <- TAG 1200
+# FLIT END t=12767686 src=1-0 dst=0-1 tag=1200 cyc=5734637
+# 12821641 1-1 -> TAG 1230
+# 12822407 1-1 <- TAG 1230
+# 12822516 1-1 ITER end G 19
+# 12823525 1-1 scheduled 0
+# TIMER t=12923553 pe=0-0 cyc=5804645
+# FLIT TX t=12924397 src=0-0 dst=1-1 tag=6780 size=1698 head=5805024 last=5807001 block=277 gap=1
+# FLIT RX t=12928846 src=0-0 dst=1-1 tag=6780 size=1698 head=5805042 last=5807022 stall=281 gap=0
+# 12929485 1-1 <- TAG 6780
+# FLIT END t=12929569 src=0-0 dst=1-1 tag=6780 cyc=5807347
+# TIMER t=12961385 pe=0-1 cyc=5821637
+# FLIT TX t=12962231 src=0-1 dst=1-1 tag=5670 size=1421 head=5822017 last=5823718 block=278 gap=1
+# FLIT RX t=12966049 src=0-1 dst=1-1 tag=5670 size=1421 head=5822029 last=5823732 stall=281 gap=0
+# 12966648 1-1 <- TAG 5670
+# FLIT END t=12966733 src=0-1 dst=1-1 tag=5670 cyc=5824039
+# TRIGGER: workflow iteration at 13000302 ns.
+# TRIGGER: next release will be at 13499989 ns
+# TRIGGER-PE 0-1: release acknowledged at 13000305 ns
+# TRIGGER-PE 1-0: release acknowledged at 13000305 ns
+# TRIGGER-PE 1-1: release acknowledged at 13000305 ns
+# TIMER t=13004132 pe=0-0 cyc=5840837
+# TIMER t=13004132 pe=0-1 cyc=5840837
+# TIMER t=13004132 pe=1-0 cyc=5840837
+# TIMER t=13004132 pe=1-1 cyc=5840837
+# 13005468 1-0 scheduled 1
+# 13005550 1-1 scheduled 1
+# 13005632 0-1 scheduled 1
+# 13005713 0-0 scheduled 1
+# 13006516 1-0 ITER begin C 20
+# 13006881 0-1 scheduled 2
+# 13006984 0-0 scheduled 2
+# 13008035 1-1 ITER begin J 18
+# 13008146 0-1 scheduled 3
+# 13008271 0-0 scheduled 3
+# 13009195 0-1 ITER begin E 19
+# 13009573 0-0 scheduled 4
+# 13010036 0-0 ITER begin A 21
+# 13034427 0-0 -> TAG 4560
+# 13035222 0-0 <- TAG 4560
+# 13035651 0-0 -> TAG 1230
+# 13038334 0-0 ITER end A 21
+# 13039418 0-0 scheduled 3
+# 13040133 0-0 ITER begin B 21
+# TIMER t=13067683 pe=0-0 cyc=5869381
+# FLIT TX t=13068529 src=0-0 dst=1-0 tag=1230 size=311 head=5869761 last=5870445 block=371 gap=1
+# FLIT RX t=13070083 src=0-0 dst=1-0 tag=1230 size=311 head=5869773 last=5870459 stall=374 gap=0
+# 13070693 1-0 <- TAG 1230
+# FLIT END t=13070840 src=0-0 dst=1-0 tag=1230 cyc=5870799
+# 13078514 0-1 -> TAG 9010
+# 13079300 0-1 <- TAG 9010
+# 13079572 0-1 -> TAG 2340
+# 13080358 0-1 <- TAG 2340
+# 13080529 0-1 ITER end E 19
+# 13081482 0-1 scheduled 1
+# 13082199 0-1 ITER begin H 19
+# 13109125 0-0 -> TAG 7890
+# 13109920 0-0 <- TAG 7890
+# 13110132 0-0 ITER end B 21
+# 13111216 0-0 scheduled 2
+# 13111930 0-0 ITER begin D 21
+# 13116392 0-1 -> TAG 8900
+# 13119073 0-1 ITER end H 19
+# 13120001 0-1 scheduled 2
+# 13120718 0-1 ITER begin I 19
+# 13136165 0-0 -> TAG 3450
+# 13136960 0-0 <- TAG 3450
+# 13137171 0-0 ITER end D 21
+# 13138256 0-0 scheduled 1
+# 13138970 0-0 ITER begin F 21
+# 13184362 1-0 -> TAG 1200
+# 13187043 1-0 ITER end C 20
+# 13187976 1-0 scheduled 0
+# 13189810 1-1 ITER end J 18
+# 13190699 1-1 scheduled 2
+# 13191747 1-1 ITER begin G 20
+# 13213622 0-1 -> TAG 5670
+# 13216138 0-1 ITER end I 19
+# 13217222 0-1 scheduled 0
+# TIMER t=13222321 pe=0-1 cyc=5938837
+# TIMER t=13223287 pe=0-1 cyc=5939271
+# FLIT TX t=13223167 src=0-1 dst=1-1 tag=8900 size=2228 head=5939217 last=5941891 block=444 gap=1
+# FLIT RX t=13229151 src=0-1 dst=1-1 tag=8900 size=2228 head=5939229 last=5941905 stall=447 gap=0
+# 13229759 1-1 <- TAG 8900
+# FLIT END t=13229844 src=0-1 dst=1-1 tag=8900 cyc=5942216
+# TIMER t=13264248 pe=1-0 cyc=5957669
+# 13265092 0-0 -> TAG 6780
+# FLIT TX t=13265095 src=1-0 dst=0-1 tag=1200 size=303 head=5958049 last=5958854 block=500 gap=1
+# FLIT RX t=13266934 src=1-0 dst=0-1 tag=1200 size=303 head=5958067 last=5958875 stall=504 gap=0
+# 13267606 0-1 <- TAG 1200
+# FLIT END t=13267691 src=1-0 dst=0-1 tag=1200 cyc=5959215
+# 13267773 0-0 ITER end F 21
+# 13268935 0-0 scheduled 0
+# 13334312 1-1 -> TAG 1230
+# 13335077 1-1 <- TAG 1230
+# 13335187 1-1 ITER end G 20
+# 13336195 1-1 scheduled 0
+# TIMER t=13423553 pe=0-0 cyc=6029221
+# FLIT TX t=13424395 src=0-0 dst=1-1 tag=6780 size=1698 head=6029599 last=6031574 block=275 gap=1
+# FLIT RX t=13428839 src=0-0 dst=1-1 tag=6780 size=1698 head=6029617 last=6031595 stall=279 gap=0
+# 13429477 1-1 <- TAG 6780
+# FLIT END t=13429562 src=0-0 dst=1-1 tag=6780 cyc=6031920
+# TIMER t=13461384 pe=0-1 cyc=6046213
+# FLIT TX t=13462228 src=0-1 dst=1-1 tag=5670 size=1421 head=6046592 last=6048291 block=276 gap=1
+# FLIT RX t=13466042 src=0-1 dst=1-1 tag=5670 size=1421 head=6046604 last=6048305 stall=279 gap=0
+# 13466641 1-1 <- TAG 5670
+# FLIT END t=13466725 src=0-1 dst=1-1 tag=5670 cyc=6048612
+# TRIGGER: workflow iteration at 13500300 ns.
+# TRIGGER: next release will be at 13999988 ns
+# TRIGGER-PE 1-0: release acknowledged at 13500300 ns
+# TRIGGER-PE 0-1: release acknowledged at 13500302 ns
+# TRIGGER-PE 1-1: release acknowledged at 13500304 ns
+# TIMER t=13504131 pe=0-0 cyc=6065413
+# TIMER t=13504131 pe=0-1 cyc=6065413
+# TIMER t=13504131 pe=1-0 cyc=6065413
+# TIMER t=13504131 pe=1-1 cyc=6065413
+# 13505463 1-0 scheduled 1
+# 13505550 1-1 scheduled 1
+# 13505630 0-1 scheduled 1
+# 13505710 0-0 scheduled 1
+# 13506511 1-0 ITER begin C 21
+# 13506879 0-1 scheduled 2
+# 13506981 0-0 scheduled 2
+# 13508034 1-1 ITER begin J 19
+# 13508143 0-1 scheduled 3
+# 13508268 0-0 scheduled 3
+# 13509192 0-1 ITER begin E 20
+# 13509571 0-0 scheduled 4
+# 13510034 0-0 ITER begin A 22
+# 13528947 0-0 -> TAG 4560
+# 13529742 0-0 <- TAG 4560
+# 13530172 0-0 -> TAG 1230
+# 13532854 0-0 ITER end A 22
+# 13533939 0-0 scheduled 3
+# 13534653 0-0 ITER begin B 22
+# TIMER t=13567682 pe=0-0 cyc=6093957
+# FLIT TX t=13568526 src=0-0 dst=1-0 tag=1230 size=311 head=6094336 last=6095019 block=370 gap=1
+# FLIT RX t=13570078 src=0-0 dst=1-0 tag=1230 size=311 head=6094348 last=6095033 stall=373 gap=0
+# 13570688 1-0 <- TAG 1230
+# FLIT END t=13570835 src=0-0 dst=1-0 tag=1230 cyc=6095373
+# 13584924 0-1 -> TAG 9010
+# 13585710 0-1 <- TAG 9010
+# 13585981 0-1 -> TAG 2340
+# 13586767 0-1 <- TAG 2340
+# 13586939 0-1 ITER end E 20
+# 13587891 0-1 scheduled 1
+# 13588608 0-1 ITER begin H 20
+# 13618460 0-1 -> TAG 8900
+# 13621141 0-1 ITER end H 20
+# 13622069 0-1 scheduled 2
+# 13622786 0-1 ITER begin I 20
+# 13635795 0-0 -> TAG 7890
+# 13636590 0-0 <- TAG 7890
+# 13636801 0-0 ITER end B 22
+# 13637886 0-0 scheduled 2
+# 13638600 0-0 ITER begin D 22
+# 13646308 1-0 -> TAG 1200
+# 13646863 1-1 ITER end J 19
+# 13647751 1-1 scheduled 2
+# 13648799 1-1 ITER begin G 21
+# 13648989 1-0 ITER end C 21
+# 13649922 1-0 scheduled 0
+# 13659718 0-0 -> TAG 3450
+# 13660513 0-0 <- TAG 3450
+# 13660724 0-0 ITER end D 22
+# 13661808 0-0 scheduled 1
+# 13662523 0-0 ITER begin F 22
+# TIMER t=13722320 pe=0-1 cyc=6163413
+# FLIT TX t=13723162 src=0-1 dst=1-1 tag=8900 size=2228 head=6163791 last=6166464 block=443 gap=1
+# FLIT RX t=13729144 src=0-1 dst=1-1 tag=8900 size=2228 head=6163803 last=6166478 stall=446 gap=0
+# 13729752 1-1 <- TAG 8900
+# FLIT END t=13729837 src=0-1 dst=1-1 tag=8900 cyc=6166789
+# 13739965 0-1 -> TAG 5670
+# 13742645 0-1 ITER end I 20
+# 13743729 0-1 scheduled 0
+# TIMER t=13764248 pe=1-0 cyc=6182245
+# FLIT TX t=13765092 src=1-0 dst=0-1 tag=1200 size=303 head=6182624 last=6183430 block=501 gap=1
+# FLIT RX t=13766933 src=1-0 dst=0-1 tag=1200 size=303 head=6182642 last=6183451 stall=505 gap=0
+# 13767606 0-1 <- TAG 1200
+# FLIT END t=13767690 src=1-0 dst=0-1 tag=1200 cyc=6183791
+# 13804744 1-1 -> TAG 1230
+# 13805510 1-1 <- TAG 1230
+# 13805619 1-1 ITER end G 21
+# 13806628 1-1 scheduled 0
+# 13811288 0-0 -> TAG 6780
+# 13813968 0-0 ITER end F 22
+# 13815131 0-0 scheduled 0
+# TIMER t=13923553 pe=0-0 cyc=6253797
+# FLIT TX t=13924396 src=0-0 dst=1-1 tag=6780 size=1698 head=6254176 last=6256151 block=275 gap=1
+# FLIT RX t=13928840 src=0-0 dst=1-1 tag=6780 size=1698 head=6254194 last=6256172 stall=279 gap=0
+# 13929479 1-1 <- TAG 6780
+# FLIT END t=13929564 src=0-0 dst=1-1 tag=6780 cyc=6256497
+# TIMER t=13961384 pe=0-1 cyc=6270789
+# FLIT TX t=13962228 src=0-1 dst=1-1 tag=5670 size=1421 head=6271168 last=6272868 block=277 gap=1
+# FLIT RX t=13966044 src=0-1 dst=1-1 tag=5670 size=1421 head=6271180 last=6272882 stall=280 gap=0
+# 13966643 1-1 <- TAG 5670
+# FLIT END t=13966727 src=0-1 dst=1-1 tag=5670 cyc=6273189
+# TRIGGER-PE 1-1: release acknowledged at 14000299 ns
+# TRIGGER: workflow iteration at 14000302 ns.
+# TRIGGER: next release will be at 14499988 ns
+# TRIGGER-PE 0-1: release acknowledged at 14000302 ns
+# TRIGGER-PE 1-0: release acknowledged at 14000304 ns
+# TIMER t=14004131 pe=0-0 cyc=6289989
+# TIMER t=14004131 pe=0-1 cyc=6289989
+# TIMER t=14004131 pe=1-0 cyc=6289989
+# TIMER t=14004131 pe=1-1 cyc=6289989
+# 14005467 1-0 scheduled 1
+# 14005545 1-1 scheduled 1
+# 14005629 0-1 scheduled 1
+# 14005712 0-0 scheduled 1
+# 14006516 1-0 ITER begin C 22
+# 14006878 0-1 scheduled 2
+# 14006983 0-0 scheduled 2
+# 14008029 1-1 ITER begin J 20
+# 14008143 0-1 scheduled 3
+# 14008270 0-0 scheduled 3
+# 14009192 0-1 ITER begin E 21
+# 14009572 0-0 scheduled 4
+# 14010035 0-0 ITER begin A 23
+# 14026210 0-0 -> TAG 4560
+# 14027005 0-0 <- TAG 4560
+# 14027435 0-0 -> TAG 1230
+# 14030118 0-0 ITER end A 23
+# 14031202 0-0 scheduled 3
+# 14031917 0-0 ITER begin B 23
+# 14065709 0-1 -> TAG 9010
+# 14066495 0-1 <- TAG 9010
+# 14066767 0-1 -> TAG 2340
+# 14067553 0-1 <- TAG 2340
+# TIMER t=14067682 pe=0-0 cyc=6318533
+# 14067724 0-1 ITER end E 21
+# 14068677 0-1 scheduled 1
+# 14069394 0-1 ITER begin H 21
+# FLIT TX t=14068528 src=0-0 dst=1-0 tag=1230 size=311 head=6318913 last=6319597 block=371 gap=1
+# FLIT RX t=14070082 src=0-0 dst=1-0 tag=1230 size=311 head=6318925 last=6319611 stall=374 gap=0
+# 14070692 1-0 <- TAG 1230
+# FLIT END t=14070839 src=0-0 dst=1-0 tag=1230 cyc=6319951
+# 14107677 0-0 -> TAG 7890
+# 14108472 0-0 <- TAG 7890
+# 14108684 0-0 ITER end B 23
+# 14109768 0-0 scheduled 2
+# 14110482 0-0 ITER begin D 23
+# 14116612 0-1 -> TAG 8900
+# 14119292 0-1 ITER end H 21
+# 14119951 1-0 -> TAG 1200
+# 14120221 0-1 scheduled 2
+# 14120938 0-1 ITER begin I 21
+# 14122632 1-0 ITER end C 22
+# 14123565 1-0 scheduled 0
+# 14127592 0-0 -> TAG 3450
+# 14128387 0-0 <- TAG 3450
+# 14128599 0-0 ITER end D 23
+# 14129683 0-0 scheduled 1
+# 14130398 0-0 ITER begin F 23
+# 14183193 1-1 ITER end J 20
+# 14184081 1-1 scheduled 2
+# 14185130 1-1 ITER begin G 22
+# 14209634 0-1 -> TAG 5670
+# 14212150 0-1 ITER end I 21
+# 14213234 0-1 scheduled 0
+# TIMER t=14222320 pe=0-1 cyc=6387989
+# TIMER t=14223286 pe=0-1 cyc=6388423
+# FLIT TX t=14223166 src=0-1 dst=1-1 tag=8900 size=2228 head=6388369 last=6391041 block=442 gap=1
+# FLIT RX t=14229146 src=0-1 dst=1-1 tag=8900 size=2228 head=6388381 last=6391055 stall=445 gap=0
+# 14229754 1-1 <- TAG 8900
+# FLIT END t=14229838 src=0-1 dst=1-1 tag=8900 cyc=6391366
+# 14241425 0-0 -> TAG 6780
+# 14244105 0-0 ITER end F 23
+# 14245267 0-0 scheduled 0
+# TIMER t=14264248 pe=1-0 cyc=6406821
+# FLIT TX t=14265091 src=1-0 dst=0-1 tag=1200 size=303 head=6407200 last=6408006 block=501 gap=1
+# FLIT RX t=14266933 src=1-0 dst=0-1 tag=1200 size=303 head=6407218 last=6408027 stall=505 gap=0
+# 14267605 0-1 <- TAG 1200
+# FLIT END t=14267690 src=1-0 dst=0-1 tag=1200 cyc=6408367
+# 14387874 1-1 -> TAG 1230
+# 14388640 1-1 <- TAG 1230
+# 14388749 1-1 ITER end G 22
+# 14389757 1-1 scheduled 0
+# TIMER t=14423552 pe=0-0 cyc=6478373
+# FLIT TX t=14424398 src=0-0 dst=1-1 tag=6780 size=1698 head=6478753 last=6480730 block=277 gap=1
+# FLIT RX t=14428847 src=0-0 dst=1-1 tag=6780 size=1698 head=6478771 last=6480751 stall=281 gap=0
+# 14429486 1-1 <- TAG 6780
+# FLIT END t=14429570 src=0-0 dst=1-1 tag=6780 cyc=6481076
+# TIMER t=14461383 pe=0-1 cyc=6495365
+# FLIT TX t=14462227 src=0-1 dst=1-1 tag=5670 size=1421 head=6495744 last=6497444 block=277 gap=1
+# FLIT RX t=14466043 src=0-1 dst=1-1 tag=5670 size=1421 head=6495756 last=6497458 stall=280 gap=0
+# 14466642 1-1 <- TAG 5670
+# FLIT END t=14466727 src=0-1 dst=1-1 tag=5670 cyc=6497765
+# TRIGGER-PE 1-1: release acknowledged at 14500299 ns
+# TRIGGER-PE 0-1: release acknowledged at 14500301 ns
+# TRIGGER: workflow iteration at 14500303 ns.
+# TRIGGER: next release will be at 14999987 ns
+# TRIGGER-PE 1-0: release acknowledged at 14500303 ns
+# TIMER t=14504131 pe=0-0 cyc=6514565
+# TIMER t=14504131 pe=0-1 cyc=6514565
+# TIMER t=14504131 pe=1-0 cyc=6514565
+# TIMER t=14504131 pe=1-1 cyc=6514565
+# 14505466 1-0 scheduled 1
+# 14505544 1-1 scheduled 1
+# 14505629 0-1 scheduled 1
+# 14505714 0-0 scheduled 1
+# 14506515 1-0 ITER begin C 23
+# 14506878 0-1 scheduled 2
+# 14506985 0-0 scheduled 2
+# 14508029 1-1 ITER begin J 21
+# 14508143 0-1 scheduled 3
+# 14508272 0-0 scheduled 3
+# 14509191 0-1 ITER begin E 22
+# 14509574 0-0 scheduled 4
+# 14510037 0-0 ITER begin A 24
+# 14524832 0-0 -> TAG 4560
+# 14525627 0-0 <- TAG 4560
+# 14526056 0-0 -> TAG 1230
+# 14528739 0-0 ITER end A 24
+# 14529823 0-0 scheduled 3
+# 14530538 0-0 ITER begin B 24
+# TIMER t=14567681 pe=0-0 cyc=6543109
+# FLIT TX t=14568523 src=0-0 dst=1-0 tag=1230 size=311 head=6543487 last=6544170 block=370 gap=1
+# FLIT RX t=14570075 src=0-0 dst=1-0 tag=1230 size=311 head=6543499 last=6544184 stall=373 gap=0
+# 14570685 1-0 <- TAG 1230
+# FLIT END t=14570832 src=0-0 dst=1-0 tag=1230 cyc=6544524
+# 14573390 0-1 -> TAG 9010
+# 14574176 0-1 <- TAG 9010
+# 14574448 0-1 -> TAG 2340
+# 14575233 0-1 <- TAG 2340
+# 14575405 0-1 ITER end E 22
+# 14576358 0-1 scheduled 1
+# 14577075 0-1 ITER begin H 22
+# 14622556 0-1 -> TAG 8900
+# 14625237 0-1 ITER end H 22
+# 14626165 0-1 scheduled 2
+# 14626882 0-1 ITER begin I 22
+# 14628296 0-0 -> TAG 7890
+# 14629090 0-0 <- TAG 7890
+# 14629302 0-0 ITER end B 24
+# 14630386 0-0 scheduled 2
+# 14631101 0-0 ITER begin D 24
+# 14643562 1-1 ITER end J 21
+# 14644451 1-1 scheduled 2
+# 14645499 1-1 ITER begin G 23
+# 14655781 0-0 -> TAG 3450
+# 14656576 0-0 <- TAG 3450
+# 14656787 0-0 ITER end D 24
+# 14657871 0-0 scheduled 1
+# 14658586 0-0 ITER begin F 24
+# 14666795 1-0 -> TAG 1200
+# 14669475 1-0 ITER end C 23
+# 14670408 1-0 scheduled 0
+# TIMER t=14722319 pe=0-1 cyc=6612565
+# FLIT TX t=14723161 src=0-1 dst=1-1 tag=8900 size=2228 head=6612943 last=6615617 block=444 gap=1
+# FLIT RX t=14729146 src=0-1 dst=1-1 tag=8900 size=2228 head=6612955 last=6615631 stall=447 gap=0
+# 14729753 1-1 <- TAG 8900
+# FLIT END t=14729838 src=0-1 dst=1-1 tag=8900 cyc=6615942
+# 14746153 0-1 -> TAG 5670
+# 14748834 0-1 ITER end I 22
+# 14749918 0-1 scheduled 0
+# TIMER t=14764247 pe=1-0 cyc=6631397
+# FLIT TX t=14765093 src=1-0 dst=0-1 tag=1200 size=303 head=6631777 last=6632581 block=499 gap=1
+# FLIT RX t=14766930 src=1-0 dst=0-1 tag=1200 size=303 head=6631795 last=6632602 stall=503 gap=0
+# 14767602 0-1 <- TAG 1200
+# FLIT END t=14767687 src=1-0 dst=0-1 tag=1200 cyc=6632942
+# 14779676 0-0 -> TAG 6780
+# 14782357 0-0 ITER end F 24
+# 14783519 0-0 scheduled 0
+# 14824844 1-1 -> TAG 1230
+# 14825610 1-1 <- TAG 1230
+# 14825719 1-1 ITER end G 23
+# 14826727 1-1 scheduled 0
+# TIMER t=14923552 pe=0-0 cyc=6702949
+# FLIT TX t=14924398 src=0-0 dst=1-1 tag=6780 size=1698 head=6703329 last=6705304 block=275 gap=1
+# FLIT RX t=14928842 src=0-0 dst=1-1 tag=6780 size=1698 head=6703347 last=6705325 stall=279 gap=0
+# 14929481 1-1 <- TAG 6780
+# FLIT END t=14929565 src=0-0 dst=1-1 tag=6780 cyc=6705650
+# TIMER t=14961383 pe=0-1 cyc=6719941
+# FLIT TX t=14962225 src=0-1 dst=1-1 tag=5670 size=1421 head=6720319 last=6722018 block=276 gap=1
+# FLIT RX t=14966038 src=0-1 dst=1-1 tag=5670 size=1421 head=6720331 last=6722032 stall=279 gap=0
+# 14966637 1-1 <- TAG 5670
+# FLIT END t=14966722 src=0-1 dst=1-1 tag=5670 cyc=6722339
+# TRIGGER-PE 0-1: release acknowledged at 15000299 ns
+# TRIGGER-PE 1-0: release acknowledged at 15000299 ns
+# TRIGGER-PE 1-1: release acknowledged at 15000301 ns
+# TRIGGER: workflow iteration at 15000303 ns.
+# TRIGGER: next release will be at 15499987 ns
+# TIMER t=15004130 pe=0-0 cyc=6739141
+# TIMER t=15004130 pe=0-1 cyc=6739141
+# TIMER t=15004130 pe=1-0 cyc=6739141
+# TIMER t=15004130 pe=1-1 cyc=6739141
+# 15005462 1-0 scheduled 1
+# 15005546 1-1 scheduled 1
+# 15005626 0-1 scheduled 1
+# 15005713 0-0 scheduled 1
+# 15006510 1-0 ITER begin C 24
+# 15006875 0-1 scheduled 2
+# 15006985 0-0 scheduled 2
+# 15008031 1-1 ITER begin J 22
+# 15008140 0-1 scheduled 3
+# 15008271 0-0 scheduled 3
+# 15009189 0-1 ITER begin E 23
+# 15009574 0-0 scheduled 4
+# 15010037 0-0 ITER begin A 25
+# 15033514 0-0 -> TAG 4560
+# 15034309 0-0 <- TAG 4560
+# 15034739 0-0 -> TAG 1230
+# 15037422 0-0 ITER end A 25
+# 15038506 0-0 scheduled 3
+# 15039221 0-0 ITER begin B 25
+# TIMER t=15067681 pe=0-0 cyc=6767685
+# FLIT TX t=15068523 src=0-0 dst=1-0 tag=1230 size=311 head=6768063 last=6768747 block=371 gap=1
+# FLIT RX t=15070077 src=0-0 dst=1-0 tag=1230 size=311 head=6768075 last=6768761 stall=374 gap=0
+# 15070687 1-0 <- TAG 1230
+# FLIT END t=15070834 src=0-0 dst=1-0 tag=1230 cyc=6769101
+# 15077239 0-1 -> TAG 9010
+# 15078025 0-1 <- TAG 9010
+# 15078297 0-1 -> TAG 2340
+# 15079083 0-1 <- TAG 2340
+# 15079254 0-1 ITER end E 23
+# 15080207 0-1 scheduled 1
+# 15080924 0-1 ITER begin H 23
+# 15113289 0-0 -> TAG 7890
+# 15114084 0-0 <- TAG 7890
+# 15114296 0-0 ITER end B 25
+# 15115380 0-0 scheduled 2
+# 15116094 0-0 ITER begin D 25
+# 15120327 0-1 -> TAG 8900
+# 15123007 0-1 ITER end H 23
+# 15123749 1-1 ITER end J 22
+# 15123936 0-1 scheduled 2
+# 15124637 1-1 scheduled 2
+# 15124653 0-1 ITER begin I 23
+# 15125686 1-1 ITER begin G 24
+# 15134986 0-0 -> TAG 3450
+# 15135780 0-0 <- TAG 3450
+# 15135992 0-0 ITER end D 25
+# 15137076 0-0 scheduled 1
+# 15137791 0-0 ITER begin F 25
+# 15143368 1-0 -> TAG 1200
+# 15146049 1-0 ITER end C 24
+# 15146982 1-0 scheduled 0
+# 15219672 0-1 -> TAG 5670
+# 15222188 0-1 ITER end I 23
+# TIMER t=15222319 pe=0-1 cyc=6837141
+# TIMER t=15223281 pe=0-1 cyc=6837573
+# 15224452 0-1 scheduled 0
+# FLIT TX t=15223161 src=0-1 dst=1-1 tag=8900 size=2228 head=6837519 last=6840191 block=442 gap=1
+# FLIT RX t=15229141 src=0-1 dst=1-1 tag=8900 size=2228 head=6837531 last=6840205 stall=445 gap=0
+# 15229749 1-1 <- TAG 8900
+# FLIT END t=15229833 src=0-1 dst=1-1 tag=8900 cyc=6840516
+# TIMER t=15264247 pe=1-0 cyc=6855973
+# 15264910 1-1 -> TAG 1230
+# 15265676 1-1 <- TAG 1230
+# 15265785 1-1 ITER end G 24
+# 15266794 1-1 scheduled 0
+# FLIT TX t=15265091 src=1-0 dst=0-1 tag=1200 size=303 head=6856352 last=6857158 block=501 gap=1
+# FLIT RX t=15266932 src=1-0 dst=0-1 tag=1200 size=303 head=6856370 last=6857179 stall=505 gap=0
+# 15267604 0-1 <- TAG 1200
+# FLIT END t=15267689 src=1-0 dst=0-1 tag=1200 cyc=6857519
+# 15284040 0-0 -> TAG 6780
+# 15286720 0-0 ITER end F 25
+# 15287883 0-0 scheduled 0
+# TIMER t=15423551 pe=0-0 cyc=6927525
+# FLIT TX t=15424393 src=0-0 dst=1-1 tag=6780 size=1698 head=6927903 last=6929880 block=277 gap=1
+# FLIT RX t=15428841 src=0-0 dst=1-1 tag=6780 size=1698 head=6927921 last=6929901 stall=281 gap=0
+# 15429480 1-1 <- TAG 6780
+# FLIT END t=15429565 src=0-0 dst=1-1 tag=6780 cyc=6930226
+# TIMER t=15461383 pe=0-1 cyc=6944517
+# FLIT TX t=15462226 src=0-1 dst=1-1 tag=5670 size=1421 head=6944896 last=6946597 block=278 gap=1
+# FLIT RX t=15466045 src=0-1 dst=1-1 tag=5670 size=1421 head=6944908 last=6946611 stall=281 gap=0
+# 15466644 1-1 <- TAG 5670
+# FLIT END t=15466728 src=0-1 dst=1-1 tag=5670 cyc=6946918
+# TRIGGER: workflow iteration at 15500298 ns.
+# TRIGGER: next release will be at 15999987 ns
+# TRIGGER-PE 0-1: release acknowledged at 15500300 ns
+# TRIGGER-PE 1-1: release acknowledged at 15500300 ns
+# TRIGGER-PE 1-0: release acknowledged at 15500303 ns
+# TIMER t=15504130 pe=0-0 cyc=6963717
+# TIMER t=15504130 pe=0-1 cyc=6963717
+# TIMER t=15504130 pe=1-0 cyc=6963717
+# TIMER t=15504130 pe=1-1 cyc=6963717
+# 15505466 1-0 scheduled 1
+# 15505546 1-1 scheduled 1
+# 15505628 0-1 scheduled 1
+# 15505708 0-0 scheduled 1
+# 15506514 1-0 ITER begin C 25
+# 15506877 0-1 scheduled 2
+# 15506980 0-0 scheduled 2
+# 15508031 1-1 ITER begin J 23
+# 15508142 0-1 scheduled 3
+# 15508267 0-0 scheduled 3
+# 15509190 0-1 ITER begin E 24
+# 15509569 0-0 scheduled 4
+# 15510032 0-0 ITER begin A 26
+# 15528478 0-0 -> TAG 4560
+# 15529273 0-0 <- TAG 4560
+# 15529702 0-0 -> TAG 1230
+# 15532385 0-0 ITER end A 26
+# 15533470 0-0 scheduled 3
+# 15534184 0-0 ITER begin B 26
+# 15561879 0-1 -> TAG 9010
+# 15562665 0-1 <- TAG 9010
+# 15562936 0-1 -> TAG 2340
+# 15563722 0-1 <- TAG 2340
+# 15563894 0-1 ITER end E 24
+# 15564846 0-1 scheduled 1
+# 15565563 0-1 ITER begin H 24
+# TIMER t=15567681 pe=0-0 cyc=6992261
+# FLIT TX t=15568524 src=0-0 dst=1-0 tag=1230 size=311 head=6992640 last=6993325 block=372 gap=1
+# FLIT RX t=15570081 src=0-0 dst=1-0 tag=1230 size=311 head=6992652 last=6993339 stall=375 gap=0
+# 15570691 1-0 <- TAG 1230
+# FLIT END t=15570838 src=0-0 dst=1-0 tag=1230 cyc=6993679
+# 15596408 0-0 -> TAG 7890
+# 15597203 0-0 <- TAG 7890
+# 15597414 0-0 ITER end B 26
+# 15598020 0-1 -> TAG 8900
+# 15598499 0-0 scheduled 2
+# 15599213 0-0 ITER begin D 26
+# 15600701 0-1 ITER end H 24
+# 15601629 0-1 scheduled 2
+# 15602346 0-1 ITER begin I 24
+# 15613841 1-1 ITER end J 23
+# 15614729 1-1 scheduled 2
+# 15615778 1-1 ITER begin G 25
+# 15623003 0-0 -> TAG 3450
+# 15623797 0-0 <- TAG 3450
+# 15624009 0-0 ITER end D 26
+# 15625093 0-0 scheduled 1
+# 15625808 0-0 ITER begin F 26
+# 15655083 1-0 -> TAG 1200
+# 15657764 1-0 ITER end C 25
+# 15658697 1-0 scheduled 0
+# 15680533 0-1 -> TAG 5670
+# 15683049 0-1 ITER end I 24
+# 15684133 0-1 scheduled 0
+# TIMER t=15722319 pe=0-1 cyc=7061717
+# TIMER t=15723280 pe=0-1 cyc=7062149
+# FLIT TX t=15723160 src=0-1 dst=1-1 tag=8900 size=2228 head=7062095 last=7064767 block=442 gap=1
+# FLIT RX t=15729140 src=0-1 dst=1-1 tag=8900 size=2228 head=7062107 last=7064781 stall=445 gap=0
+# 15729748 1-1 <- TAG 8900
+# FLIT END t=15729833 src=0-1 dst=1-1 tag=8900 cyc=7065092
+# 15734942 1-1 -> TAG 1230
+# 15735708 1-1 <- TAG 1230
+# 15735817 1-1 ITER end G 25
+# 15736826 1-1 scheduled 0
+# TIMER t=15764246 pe=1-0 cyc=7080549
+# 15764509 0-0 -> TAG 6780
+# FLIT TX t=15765090 src=1-0 dst=0-1 tag=1200 size=303 head=7080928 last=7081732 block=499 gap=1
+# FLIT RX t=15766927 src=1-0 dst=0-1 tag=1200 size=303 head=7080946 last=7081753 stall=503 gap=0
+# 15767190 0-0 ITER end F 26
+# 15767599 0-1 <- TAG 1200
+# FLIT END t=15767684 src=1-0 dst=0-1 tag=1200 cyc=7082093
+# 15768352 0-0 scheduled 0
+# TIMER t=15923551 pe=0-0 cyc=7152101
+# FLIT TX t=15924393 src=0-0 dst=1-1 tag=6780 size=1698 head=7152479 last=7154454 block=275 gap=1
+# FLIT RX t=15928836 src=0-0 dst=1-1 tag=6780 size=1698 head=7152497 last=7154475 stall=279 gap=0
+# 15929475 1-1 <- TAG 6780
+# FLIT END t=15929560 src=0-0 dst=1-1 tag=6780 cyc=7154800
+# TIMER t=15961382 pe=0-1 cyc=7169093
+# FLIT TX t=15962228 src=0-1 dst=1-1 tag=5670 size=1421 head=7169473 last=7171174 block=278 gap=1
+# FLIT RX t=15966047 src=0-1 dst=1-1 tag=5670 size=1421 head=7169485 last=7171188 stall=281 gap=0
+# 15966645 1-1 <- TAG 5670
+# FLIT END t=15966730 src=0-1 dst=1-1 tag=5670 cyc=7171495
+# TRIGGER: workflow iteration at 16000298 ns.
+# TRIGGER: next release will be at 16499986 ns
+# TRIGGER-PE 0-1: release acknowledged at 16000302 ns
+# TRIGGER-PE 1-0: release acknowledged at 16000302 ns
+# TRIGGER-PE 1-1: release acknowledged at 16000302 ns
+# TIMER t=16004129 pe=0-0 cyc=7188293
+# TIMER t=16004129 pe=0-1 cyc=7188293
+# TIMER t=16004129 pe=1-0 cyc=7188293
+# TIMER t=16004129 pe=1-1 cyc=7188293
+# 16005465 1-0 scheduled 1
+# 16005548 1-1 scheduled 1
+# 16005630 0-1 scheduled 1
+# 16005708 0-0 scheduled 1
+# 16006514 1-0 ITER begin C 26
+# 16006879 0-1 scheduled 2
+# 16006979 0-0 scheduled 2
+# 16008032 1-1 ITER begin J 24
+# 16008144 0-1 scheduled 3
+# 16008266 0-0 scheduled 3
+# 16009192 0-1 ITER begin E 25
+# 16009569 0-0 scheduled 4
+# 16010032 0-0 ITER begin A 27
+# 16031684 0-0 -> TAG 4560
+# 16032478 0-0 <- TAG 4560
+# 16032908 0-0 -> TAG 1230
+# 16035591 0-0 ITER end A 27
+# 16036675 0-0 scheduled 3
+# 16037390 0-0 ITER begin B 27
+# 16054199 0-1 -> TAG 9010
+# 16054985 0-1 <- TAG 9010
+# 16055257 0-1 -> TAG 2340
+# 16056043 0-1 <- TAG 2340
+# 16056214 0-1 ITER end E 25
+# 16057167 0-1 scheduled 1
+# 16057884 0-1 ITER begin H 25
+# TIMER t=16067680 pe=0-0 cyc=7216837
+# FLIT TX t=16068524 src=0-0 dst=1-0 tag=1230 size=311 head=7217216 last=7217901 block=372 gap=1
+# FLIT RX t=16070080 src=0-0 dst=1-0 tag=1230 size=311 head=7217228 last=7217915 stall=375 gap=0
+# 16070690 1-0 <- TAG 1230
+# FLIT END t=16070837 src=0-0 dst=1-0 tag=1230 cyc=7218255
+# 16086868 0-1 -> TAG 8900
+# 16089548 0-1 ITER end H 25
+# 16090477 0-1 scheduled 2
+# 16091193 0-1 ITER begin I 25
+# 16128379 0-0 -> TAG 7890
+# 16129174 0-0 <- TAG 7890
+# 16129385 0-0 ITER end B 27
+# 16130470 0-0 scheduled 2
+# 16131184 0-0 ITER begin D 27
+# 16149630 0-0 -> TAG 3450
+# 16150425 0-0 <- TAG 3450
+# 16150637 0-0 ITER end D 27
+# 16151721 0-0 scheduled 1
+# 16152435 0-0 ITER begin F 27
+# 16160938 1-0 -> TAG 1200
+# 16160965 0-1 -> TAG 5670
+# 16163481 0-1 ITER end I 25
+# 16163619 1-0 ITER end C 26
+# 16164552 1-0 scheduled 0
+# 16164565 0-1 scheduled 0
+# 16206306 1-1 ITER end J 24
+# 16207194 1-1 scheduled 2
+# 16208243 1-1 ITER begin G 26
+# TIMER t=16222318 pe=0-1 cyc=7286293
+# TIMER t=16223282 pe=0-1 cyc=7286726
+# FLIT TX t=16223162 src=0-1 dst=1-1 tag=8900 size=2228 head=7286672 last=7289344 block=442 gap=1
+# FLIT RX t=16229142 src=0-1 dst=1-1 tag=8900 size=2228 head=7286684 last=7289358 stall=445 gap=0
+# 16229750 1-1 <- TAG 8900
+# FLIT END t=16229835 src=0-1 dst=1-1 tag=8900 cyc=7289669
+# 16258431 0-0 -> TAG 6780
+# 16261111 0-0 ITER end F 27
+# 16262273 0-0 scheduled 0
+# TIMER t=16264246 pe=1-0 cyc=7305125
+# FLIT TX t=16265088 src=1-0 dst=0-1 tag=1200 size=303 head=7305503 last=7306309 block=501 gap=1
+# FLIT RX t=16266929 src=1-0 dst=0-1 tag=1200 size=303 head=7305521 last=7306330 stall=505 gap=0
+# 16267601 0-1 <- TAG 1200
+# FLIT END t=16267686 src=1-0 dst=0-1 tag=1200 cyc=7306670
+# 16317388 1-1 -> TAG 1230
+# 16318154 1-1 <- TAG 1230
+# 16318263 1-1 ITER end G 26
+# 16319272 1-1 scheduled 0
+# TIMER t=16423551 pe=0-0 cyc=7376677
+# FLIT TX t=16424392 src=0-0 dst=1-1 tag=6780 size=1698 head=7377055 last=7379032 block=277 gap=1
+# FLIT RX t=16428841 src=0-0 dst=1-1 tag=6780 size=1698 head=7377073 last=7379053 stall=281 gap=0
+# 16429480 1-1 <- TAG 6780
+# FLIT END t=16429564 src=0-0 dst=1-1 tag=6780 cyc=7379378
+# TIMER t=16461382 pe=0-1 cyc=7393669
+# FLIT TX t=16462223 src=0-1 dst=1-1 tag=5670 size=1421 head=7394047 last=7395746 block=276 gap=1
+# FLIT RX t=16466037 src=0-1 dst=1-1 tag=5670 size=1421 head=7394059 last=7395760 stall=279 gap=0
+# 16466636 1-1 <- TAG 5670
+# FLIT END t=16466721 src=0-1 dst=1-1 tag=5670 cyc=7396067
+# TRIGGER: workflow iteration at 16500297 ns.
+# TRIGGER: next release will be at 16999986 ns
+# TRIGGER-PE 0-1: release acknowledged at 16500297 ns
+# TRIGGER-PE 1-0: release acknowledged at 16500300 ns
+# TRIGGER-PE 1-1: release acknowledged at 16500300 ns
+# TIMER t=16504129 pe=0-0 cyc=7412869
+# TIMER t=16504129 pe=0-1 cyc=7412869
+# TIMER t=16504129 pe=1-0 cyc=7412869
+# TIMER t=16504129 pe=1-1 cyc=7412869
+# 16505463 1-0 scheduled 1
+# 16505545 1-1 scheduled 1
+# 16505625 0-1 scheduled 1
+# 16505708 0-0 scheduled 1
+# 16506511 1-0 ITER begin C 27
+# 16506874 0-1 scheduled 2
+# 16506979 0-0 scheduled 2
+# 16508030 1-1 ITER begin J 25
+# 16508139 0-1 scheduled 3
+# 16508266 0-0 scheduled 3
+# 16509187 0-1 ITER begin E 26
+# 16509568 0-0 scheduled 4
+# 16510031 0-0 ITER begin A 28
+# 16527564 0-0 -> TAG 4560
+# 16528359 0-0 <- TAG 4560
+# 16528789 0-0 -> TAG 1230
+# 16531472 0-0 ITER end A 28
+# 16532556 0-0 scheduled 3
+# 16533271 0-0 ITER begin B 28
+# 16550343 0-1 -> TAG 9010
+# 16551129 0-1 <- TAG 9010
+# 16551400 0-1 -> TAG 2340
+# 16552186 0-1 <- TAG 2340
+# 16552358 0-1 ITER end E 26
+# 16553311 0-1 scheduled 1
+# 16554027 0-1 ITER begin H 26
+# TIMER t=16567680 pe=0-0 cyc=7441413
+# FLIT TX t=16568524 src=0-0 dst=1-0 tag=1230 size=311 head=7441792 last=7442476 block=371 gap=1
+# FLIT RX t=16570078 src=0-0 dst=1-0 tag=1230 size=311 head=7441804 last=7442490 stall=374 gap=0
+# 16570688 1-0 <- TAG 1230
+# FLIT END t=16570835 src=0-0 dst=1-0 tag=1230 cyc=7442830
+# 16581274 0-1 -> TAG 8900
+# 16583955 0-1 ITER end H 26
+# 16584883 0-1 scheduled 2
+# 16585600 0-1 ITER begin I 26
+# 16603955 0-0 -> TAG 7890
+# 16604750 0-0 <- TAG 7890
+# 16604961 0-0 ITER end B 28
+# 16606045 0-0 scheduled 2
+# 16606760 0-0 ITER begin D 28
+# 16622534 0-0 -> TAG 3450
+# 16623329 0-0 <- TAG 3450
+# 16623541 0-0 ITER end D 28
+# 16624625 0-0 scheduled 1
+# 16625340 0-0 ITER begin F 28
+# 16651164 0-1 -> TAG 5670
+# 16653680 0-1 ITER end I 26
+# 16654764 0-1 scheduled 0
+# 16658019 1-0 -> TAG 1200
+# 16660083 1-1 ITER end J 25
+# 16660700 1-0 ITER end C 27
+# 16660971 1-1 scheduled 2
+# 16661632 1-0 scheduled 0
+# 16662020 1-1 ITER begin G 27
+# TIMER t=16722318 pe=0-1 cyc=7510869
+# TIMER t=16723280 pe=0-1 cyc=7511301
+# FLIT TX t=16723159 src=0-1 dst=1-1 tag=8900 size=2228 head=7511247 last=7513919 block=442 gap=1
+# FLIT RX t=16729140 src=0-1 dst=1-1 tag=8900 size=2228 head=7511259 last=7513933 stall=445 gap=0
+# 16729747 1-1 <- TAG 8900
+# FLIT END t=16729832 src=0-1 dst=1-1 tag=8900 cyc=7514244
+# 16743914 0-0 -> TAG 6780
+# 16746595 0-0 ITER end F 28
+# 16747757 0-0 scheduled 0
+# TIMER t=16764246 pe=1-0 cyc=7529701
+# FLIT TX t=16765087 src=1-0 dst=0-1 tag=1200 size=303 head=7530079 last=7530884 block=500 gap=1
+# FLIT RX t=16766926 src=1-0 dst=0-1 tag=1200 size=303 head=7530097 last=7530905 stall=504 gap=0
+# 16767599 0-1 <- TAG 1200
+# FLIT END t=16767683 src=1-0 dst=0-1 tag=1200 cyc=7531245
+# 16834685 1-1 -> TAG 1230
+# 16835451 1-1 <- TAG 1230
+# 16835560 1-1 ITER end G 27
+# 16836569 1-1 scheduled 0
+# TIMER t=16923550 pe=0-0 cyc=7601253
+# FLIT TX t=16924396 src=0-0 dst=1-1 tag=6780 size=1698 head=7601633 last=7603610 block=277 gap=1
+# FLIT RX t=16928845 src=0-0 dst=1-1 tag=6780 size=1698 head=7601651 last=7603631 stall=281 gap=0
+# 16929484 1-1 <- TAG 6780
+# FLIT END t=16929568 src=0-0 dst=1-1 tag=6780 cyc=7603956
+# TIMER t=16961381 pe=0-1 cyc=7618245
+# FLIT TX t=16962227 src=0-1 dst=1-1 tag=5670 size=1421 head=7618625 last=7620324 block=276 gap=1
+# FLIT RX t=16966041 src=0-1 dst=1-1 tag=5670 size=1421 head=7618637 last=7620338 stall=279 gap=0
+# 16966640 1-1 <- TAG 5670
+# FLIT END t=16966725 src=0-1 dst=1-1 tag=5670 cyc=7620645
+# TRIGGER-PE 1-1: release acknowledged at 17000297 ns
+# TRIGGER-PE 1-0: release acknowledged at 17000299 ns
+# TRIGGER: workflow iteration at 17000301 ns.
+# TRIGGER: next release will be at 17499985 ns
+# TRIGGER-PE 0-1: release acknowledged at 17000301 ns
+# TIMER t=17004129 pe=0-0 cyc=7637445
+# TIMER t=17004129 pe=0-1 cyc=7637445
+# TIMER t=17004129 pe=1-0 cyc=7637445
+# TIMER t=17004129 pe=1-1 cyc=7637445
+# 17005462 1-0 scheduled 1
+# 17005542 1-1 scheduled 1
+# 17005629 0-1 scheduled 1
+# 17005712 0-0 scheduled 1
+# 17006511 1-0 ITER begin C 28
+# 17006878 0-1 scheduled 2
+# 17006983 0-0 scheduled 2
+# 17008027 1-1 ITER begin J 26
+# 17008143 0-1 scheduled 3
+# 17008270 0-0 scheduled 3
+# 17009192 0-1 ITER begin E 27
+# 17009572 0-0 scheduled 4
+# 17010035 0-0 ITER begin A 29
+# 17032132 0-0 -> TAG 4560
+# 17032927 0-0 <- TAG 4560
+# 17033357 0-0 -> TAG 1230
+# 17036040 0-0 ITER end A 29
+# 17037124 0-0 scheduled 3
+# 17037839 0-0 ITER begin B 29
+# TIMER t=17067679 pe=0-0 cyc=7665989
+# FLIT TX t=17068521 src=0-0 dst=1-0 tag=1230 size=311 head=7666367 last=7667052 block=372 gap=1
+# FLIT RX t=17070077 src=0-0 dst=1-0 tag=1230 size=311 head=7666379 last=7667066 stall=375 gap=0
+# 17070687 1-0 <- TAG 1230
+# 17070830 0-1 -> TAG 9010
+# FLIT END t=17070834 src=0-0 dst=1-0 tag=1230 cyc=7667406
+# 17071616 0-1 <- TAG 9010
+# 17071887 0-1 -> TAG 2340
+# 17072673 0-1 <- TAG 2340
+# 17072845 0-1 ITER end E 27
+# 17073798 0-1 scheduled 1
+# 17074515 0-1 ITER begin H 27
+# 17098371 0-0 -> TAG 7890
+# 17099165 0-0 <- TAG 7890
+# 17099377 0-0 ITER end B 29
+# 17100461 0-0 scheduled 2
+# 17100893 0-1 -> TAG 8900
+# 17101176 0-0 ITER begin D 29
+# 17103574 0-1 ITER end H 27
+# 17104502 0-1 scheduled 2
+# 17105219 0-1 ITER begin I 27
+# 17115614 0-0 -> TAG 3450
+# 17116409 0-0 <- TAG 3450
+# 17116621 0-0 ITER end D 29
+# 17117705 0-0 scheduled 1
+# 17118419 0-0 ITER begin F 29
+# 17125802 1-0 -> TAG 1200
+# 17128483 1-0 ITER end C 28
+# 17129416 1-0 scheduled 0
+# 17168667 0-1 -> TAG 5670
+# 17171183 0-1 ITER end I 27
+# 17172268 0-1 scheduled 0
+# 17176578 1-1 ITER end J 26
+# 17177466 1-1 scheduled 2
+# 17178515 1-1 ITER begin G 28
+# 17214351 0-0 -> TAG 6780
+# 17217032 0-0 ITER end F 29
+# 17218194 0-0 scheduled 0
+# TIMER t=17222317 pe=0-1 cyc=7735445
+# TIMER t=17223284 pe=0-1 cyc=7735879
+# FLIT TX t=17223163 src=0-1 dst=1-1 tag=8900 size=2228 head=7735825 last=7738497 block=442 gap=1
+# FLIT RX t=17229144 src=0-1 dst=1-1 tag=8900 size=2228 head=7735837 last=7738511 stall=445 gap=0
+# 17229751 1-1 <- TAG 8900
+# FLIT END t=17229836 src=0-1 dst=1-1 tag=8900 cyc=7738822
+# TIMER t=17264245 pe=1-0 cyc=7754277
+# FLIT TX t=17265091 src=1-0 dst=0-1 tag=1200 size=303 head=7754657 last=7755462 block=500 gap=1
+# FLIT RX t=17266930 src=1-0 dst=0-1 tag=1200 size=303 head=7754675 last=7755483 stall=504 gap=0
+# 17267603 0-1 <- TAG 1200
+# FLIT END t=17267687 src=1-0 dst=0-1 tag=1200 cyc=7755823
+# 17314400 1-1 -> TAG 1230
+# 17315166 1-1 <- TAG 1230
+# 17315275 1-1 ITER end G 28
+# 17316283 1-1 scheduled 0
+# TIMER t=17423550 pe=0-0 cyc=7825829
+# FLIT TX t=17424396 src=0-0 dst=1-1 tag=6780 size=1698 head=7826209 last=7828186 block=277 gap=1
+# FLIT RX t=17428844 src=0-0 dst=1-1 tag=6780 size=1698 head=7826227 last=7828207 stall=281 gap=0
+# 17429483 1-1 <- TAG 6780
+# FLIT END t=17429568 src=0-0 dst=1-1 tag=6780 cyc=7828532
+# TIMER t=17461381 pe=0-1 cyc=7842821
+# FLIT TX t=17462225 src=0-1 dst=1-1 tag=5670 size=1421 head=7843200 last=7844900 block=277 gap=1
+# FLIT RX t=17466041 src=0-1 dst=1-1 tag=5670 size=1421 head=7843212 last=7844914 stall=280 gap=0
+# 17466640 1-1 <- TAG 5670
+# FLIT END t=17466724 src=0-1 dst=1-1 tag=5670 cyc=7845221
+# TRIGGER-PE 1-0: release acknowledged at 17500297 ns
+# TRIGGER-PE 1-1: release acknowledged at 17500297 ns
+# TRIGGER-PE 0-1: release acknowledged at 17500299 ns
+# TRIGGER: workflow iteration at 17500301 ns.
+# TRIGGER: next release will be at 17999985 ns
+# TIMER t=17504128 pe=0-0 cyc=7862021
+# TIMER t=17504128 pe=0-1 cyc=7862021
+# TIMER t=17504128 pe=1-0 cyc=7862021
+# TIMER t=17504128 pe=1-1 cyc=7862021
+# 17505460 1-0 scheduled 1
+# 17505542 1-1 scheduled 1
+# 17505627 0-1 scheduled 1
+# 17505711 0-0 scheduled 1
+# 17506508 1-0 ITER begin C 29
+# 17506876 0-1 scheduled 2
+# 17506982 0-0 scheduled 2
+# 17508027 1-1 ITER begin J 27
+# 17508140 0-1 scheduled 3
+# 17508269 0-0 scheduled 3
+# 17509189 0-1 ITER begin E 28
+# 17509572 0-0 scheduled 4
+# 17510035 0-0 ITER begin A 30
+# 17537164 0-0 -> TAG 4560
+# 17537959 0-0 <- TAG 4560
+# 17538388 0-0 -> TAG 1230
+# 17541071 0-0 ITER end A 30
+# 17542155 0-0 scheduled 3
+# 17542870 0-0 ITER begin B 30
+# TIMER t=17567679 pe=0-0 cyc=7890565
+# FLIT TX t=17568521 src=0-0 dst=1-0 tag=1230 size=311 head=7890943 last=7891627 block=371 gap=1
+# FLIT RX t=17570075 src=0-0 dst=1-0 tag=1230 size=311 head=7890955 last=7891641 stall=374 gap=0
+# 17570685 1-0 <- TAG 1230
+# FLIT END t=17570832 src=0-0 dst=1-0 tag=1230 cyc=7891981
+# 17581069 0-1 -> TAG 9010
+# 17581855 0-1 <- TAG 9010
+# 17582126 0-1 -> TAG 2340
+# 17582912 0-1 <- TAG 2340
+# 17583084 0-1 ITER end E 28
+# 17584037 0-1 scheduled 1
+# 17584753 0-1 ITER begin H 28
+# 17598326 0-0 -> TAG 7890
+# 17599120 0-0 <- TAG 7890
+# 17599332 0-0 ITER end B 30
+# 17600416 0-0 scheduled 2
+# 17601131 0-0 ITER begin D 30
+# 17628037 0-0 -> TAG 3450
+# 17628832 0-0 <- TAG 3450
+# 17629044 0-0 ITER end D 30
+# 17630128 0-0 scheduled 1
+# 17630842 0-0 ITER begin F 30
+# 17633708 0-1 -> TAG 8900
+# 17636388 0-1 ITER end H 28
+# 17637317 0-1 scheduled 2
+# 17638034 0-1 ITER begin I 28
+# 17640265 1-1 ITER end J 27
+# 17641153 1-1 scheduled 2
+# 17642202 1-1 ITER begin G 29
+# 17663871 1-0 -> TAG 1200
+# 17666552 1-0 ITER end C 29
+# 17667485 1-0 scheduled 0
+# TIMER t=17722317 pe=0-1 cyc=7960021
+# FLIT TX t=17723159 src=0-1 dst=1-1 tag=8900 size=2228 head=7960399 last=7963073 block=444 gap=1
+# FLIT RX t=17729143 src=0-1 dst=1-1 tag=8900 size=2228 head=7960411 last=7963087 stall=447 gap=0
+# 17729751 1-1 <- TAG 8900
+# FLIT END t=17729836 src=0-1 dst=1-1 tag=8900 cyc=7963398
+# 17744385 0-0 -> TAG 6780
+# 17747066 0-0 ITER end F 30
+# 17748228 0-0 scheduled 0
+# 17761513 0-1 -> TAG 5670
+# 17764194 0-1 ITER end I 28
+# TIMER t=17764245 pe=1-0 cyc=7978853
+# 17765278 0-1 scheduled 0
+# FLIT TX t=17765089 src=1-0 dst=0-1 tag=1200 size=303 head=7979232 last=7980257 block=720 gap=1
+# FLIT RX t=17767418 src=1-0 dst=0-1 tag=1200 size=303 head=7979250 last=7980278 stall=724 gap=0
+# 17768090 0-1 <- TAG 1200
+# FLIT END t=17768174 src=1-0 dst=0-1 tag=1200 cyc=7980618
+# 17801486 1-1 -> TAG 1230
+# 17802252 1-1 <- TAG 1230
+# 17802361 1-1 ITER end G 29
+# 17803370 1-1 scheduled 0
+# TIMER t=17923549 pe=0-0 cyc=8050405
+# FLIT TX t=17924393 src=0-0 dst=1-1 tag=6780 size=1698 head=8050784 last=8052761 block=277 gap=1
+# FLIT RX t=17928842 src=0-0 dst=1-1 tag=6780 size=1698 head=8050802 last=8052782 stall=281 gap=0
+# 17929481 1-1 <- TAG 6780
+# FLIT END t=17929565 src=0-0 dst=1-1 tag=6780 cyc=8053107
+# TIMER t=17961381 pe=0-1 cyc=8067397
+# FLIT TX t=17962224 src=0-1 dst=1-1 tag=5670 size=1421 head=8067776 last=8069475 block=276 gap=1
+# FLIT RX t=17966038 src=0-1 dst=1-1 tag=5670 size=1421 head=8067788 last=8069489 stall=279 gap=0
+# 17966637 1-1 <- TAG 5670
+# FLIT END t=17966722 src=0-1 dst=1-1 tag=5670 cyc=8069796
+# TRIGGER: workflow iteration at 18000298 ns.
+# TRIGGER: next release will be at 18499985 ns
+# TRIGGER-PE 0-1: release acknowledged at 18000298 ns
+# TRIGGER-PE 1-0: release acknowledged at 18000301 ns
+# TRIGGER-PE 1-1: release acknowledged at 18000301 ns
+# TIMER t=18004128 pe=0-0 cyc=8086597
+# TIMER t=18004128 pe=0-1 cyc=8086597
+# TIMER t=18004128 pe=1-0 cyc=8086597
+# TIMER t=18004128 pe=1-1 cyc=8086597
+# 18005464 1-0 scheduled 1
+# 18005546 1-1 scheduled 1
+# 18005626 0-1 scheduled 1
+# 18005709 0-0 scheduled 1
+# 18006512 1-0 ITER begin C 30
+# 18006875 0-1 scheduled 2
+# 18006980 0-0 scheduled 2
+# 18008031 1-1 ITER begin J 28
+# 18008140 0-1 scheduled 3
+# 18008267 0-0 scheduled 3
+# 18009188 0-1 ITER begin E 29
+# 18009569 0-0 scheduled 4
+# 18010032 0-0 ITER begin A 31
+# 18030304 0-0 -> TAG 4560
+# 18031099 0-0 <- TAG 4560
+# 18031528 0-0 -> TAG 1230
+# 18034211 0-0 ITER end A 31
+# 18035295 0-0 scheduled 3
+# 18036010 0-0 ITER begin B 31
+# TIMER t=18067679 pe=0-0 cyc=8115141
+# FLIT TX t=18068525 src=0-0 dst=1-0 tag=1230 size=311 head=8115521 last=8116205 block=371 gap=1
+# FLIT RX t=18070079 src=0-0 dst=1-0 tag=1230 size=311 head=8115533 last=8116219 stall=374 gap=0
+# 18070689 1-0 <- TAG 1230
+# FLIT END t=18070836 src=0-0 dst=1-0 tag=1230 cyc=8116559
+# 18086189 0-1 -> TAG 9010
+# 18086975 0-1 <- TAG 9010
+# 18087247 0-1 -> TAG 2340
+# 18088033 0-1 <- TAG 2340
+# 18088204 0-1 ITER end E 29
+# 18089157 0-1 scheduled 1
+# 18089874 0-1 ITER begin H 29
+# 18128743 1-0 -> TAG 1200
+# 18130383 0-0 -> TAG 7890
+# 18131178 0-0 <- TAG 7890
+# 18131390 0-0 ITER end B 31
+# 18131423 1-0 ITER end C 30
+# 18132356 1-0 scheduled 0
+# 18132474 0-0 scheduled 2
+# 18133189 0-0 ITER begin D 31
+# 18134487 0-1 -> TAG 8900
+# 18137167 0-1 ITER end H 29
+# 18138096 0-1 scheduled 2
+# 18138813 0-1 ITER begin I 29
+# 18153861 0-0 -> TAG 3450
+# 18154656 0-0 <- TAG 3450
+# 18154867 0-0 ITER end D 31
+# 18155952 0-0 scheduled 1
+# 18156666 0-0 ITER begin F 31
+# 18193102 1-1 ITER end J 28
+# 18193990 1-1 scheduled 2
+# 18195039 1-1 ITER begin G 30
+# TIMER t=18222317 pe=0-1 cyc=8184597
+# FLIT TX t=18223158 src=0-1 dst=1-1 tag=8900 size=2228 head=8184975 last=8187648 block=443 gap=1
+# FLIT RX t=18229141 src=0-1 dst=1-1 tag=8900 size=2228 head=8184987 last=8187662 stall=446 gap=0
+# 18229748 1-1 <- TAG 8900
+# FLIT END t=18229833 src=0-1 dst=1-1 tag=8900 cyc=8187973
+# 18241252 0-1 -> TAG 5670
+# 18243933 0-1 ITER end I 29
+# 18245017 0-1 scheduled 0
+# 18250082 0-0 -> TAG 6780
+# 18252763 0-0 ITER end F 31
+# 18253925 0-0 scheduled 0
+# TIMER t=18264244 pe=1-0 cyc=8203429
+# FLIT TX t=18265086 src=1-0 dst=0-1 tag=1200 size=303 head=8203807 last=8204612 block=500 gap=1
+# FLIT RX t=18266925 src=1-0 dst=0-1 tag=1200 size=303 head=8203825 last=8204633 stall=504 gap=0
+# 18267597 0-1 <- TAG 1200
+# FLIT END t=18267682 src=1-0 dst=0-1 tag=1200 cyc=8204973
+# 18324244 1-1 -> TAG 1230
+# 18325010 1-1 <- TAG 1230
+# 18325119 1-1 ITER end G 30
+# 18326128 1-1 scheduled 0
+# TIMER t=18423549 pe=0-0 cyc=8274981
+# FLIT TX t=18424393 src=0-0 dst=1-1 tag=6780 size=1698 head=8275360 last=8277335 block=275 gap=1
+# FLIT RX t=18428837 src=0-0 dst=1-1 tag=6780 size=1698 head=8275378 last=8277356 stall=279 gap=0
+# 18429476 1-1 <- TAG 6780
+# FLIT END t=18429560 src=0-0 dst=1-1 tag=6780 cyc=8277681
+# TIMER t=18461380 pe=0-1 cyc=8291973
+# FLIT TX t=18462226 src=0-1 dst=1-1 tag=5670 size=1421 head=8292353 last=8294052 block=276 gap=1
+# FLIT RX t=18466040 src=0-1 dst=1-1 tag=5670 size=1421 head=8292365 last=8294066 stall=279 gap=0
+# 18466639 1-1 <- TAG 5670
+# FLIT END t=18466724 src=0-1 dst=1-1 tag=5670 cyc=8294373
+# TRIGGER-PE 1-1: release acknowledged at 18500296 ns
+# TRIGGER: workflow iteration at 18500298 ns.
+# TRIGGER: next release will be at 18999984 ns
+# TRIGGER-PE 1-0: release acknowledged at 18500298 ns
+# TRIGGER-PE 0-1: release acknowledged at 18500300 ns
+# TIMER t=18504127 pe=0-0 cyc=8311173
+# TIMER t=18504127 pe=0-1 cyc=8311173
+# TIMER t=18504127 pe=1-0 cyc=8311173
+# TIMER t=18504127 pe=1-1 cyc=8311173
+# 18505461 1-0 scheduled 1
+# 18505541 1-1 scheduled 1
+# 18505628 0-1 scheduled 1
+# 18505708 0-0 scheduled 1
+# 18506510 1-0 ITER begin C 31
+# 18506877 0-1 scheduled 2
+# 18506979 0-0 scheduled 2
+# 18508026 1-1 ITER begin J 29
+# 18508142 0-1 scheduled 3
+# 18508266 0-0 scheduled 3
+# 18509190 0-1 ITER begin E 30
+# 18509569 0-0 scheduled 4
+# 18510032 0-0 ITER begin A 32
+# 18530771 0-0 -> TAG 4560
+# 18531566 0-0 <- TAG 4560
+# 18531995 0-0 -> TAG 1230
+# 18534678 0-0 ITER end A 32
+# 18535763 0-0 scheduled 3
+# 18536477 0-0 ITER begin B 32
+# TIMER t=18567678 pe=0-0 cyc=8339717
+# FLIT TX t=18568524 src=0-0 dst=1-0 tag=1230 size=311 head=8340097 last=8340780 block=370 gap=1
+# FLIT RX t=18570076 src=0-0 dst=1-0 tag=1230 size=311 head=8340109 last=8340794 stall=373 gap=0
+# 18570686 1-0 <- TAG 1230
+# FLIT END t=18570833 src=0-0 dst=1-0 tag=1230 cyc=8341134
+# 18583631 0-1 -> TAG 9010
+# 18584416 0-1 <- TAG 9010
+# 18584688 0-1 -> TAG 2340
+# 18585474 0-1 <- TAG 2340
+# 18585645 0-1 ITER end E 30
+# 18586598 0-1 scheduled 1
+# 18587315 0-1 ITER begin H 30
+# 18608854 0-0 -> TAG 7890
+# 18609648 0-0 <- TAG 7890
+# 18609860 0-0 ITER end B 32
+# 18610944 0-0 scheduled 2
+# 18611174 1-0 -> TAG 1200
+# 18611659 0-0 ITER begin D 32
+# 18613854 1-0 ITER end C 31
+# 18614787 1-0 scheduled 0
+# 18622377 0-1 -> TAG 8900
+# 18625057 0-1 ITER end H 30
+# 18625986 0-1 scheduled 2
+# 18626703 0-1 ITER begin I 30
+# 18634558 0-0 -> TAG 3450
+# 18635352 0-0 <- TAG 3450
+# 18635564 0-0 ITER end D 32
+# 18636648 0-0 scheduled 1
+# 18637363 0-0 ITER begin F 32
+# 18666669 1-1 ITER end J 29
+# 18667557 1-1 scheduled 2
+# 18668606 1-1 ITER begin G 31
+# 18720715 0-0 -> TAG 6780
+# TIMER t=18722316 pe=0-1 cyc=8409173
+# 18723396 0-0 ITER end F 32
+# 18724558 0-0 scheduled 0
+# FLIT TX t=18723160 src=0-1 dst=1-1 tag=8900 size=2228 head=8409552 last=8412225 block=443 gap=1
+# FLIT RX t=18729142 src=0-1 dst=1-1 tag=8900 size=2228 head=8409564 last=8412239 stall=446 gap=0
+# 18729750 1-1 <- TAG 8900
+# FLIT END t=18729835 src=0-1 dst=1-1 tag=8900 cyc=8412550
+# 18731257 0-1 -> TAG 5670
+# 18733938 0-1 ITER end I 30
+# 18735022 0-1 scheduled 0
+# TIMER t=18764244 pe=1-0 cyc=8428005
+# FLIT TX t=18765090 src=1-0 dst=0-1 tag=1200 size=303 head=8428385 last=8429190 block=500 gap=1
+# FLIT RX t=18766929 src=1-0 dst=0-1 tag=1200 size=303 head=8428403 last=8429211 stall=504 gap=0
+# 18767602 0-1 <- TAG 1200
+# FLIT END t=18767686 src=1-0 dst=0-1 tag=1200 cyc=8429551
+# 18831230 1-1 -> TAG 1230
+# 18831996 1-1 <- TAG 1230
+# 18832105 1-1 ITER end G 31
+# 18833114 1-1 scheduled 0
+# TIMER t=18923549 pe=0-0 cyc=8499557
+# FLIT TX t=18924395 src=0-0 dst=1-1 tag=6780 size=1698 head=8499937 last=8501914 block=277 gap=1
+# FLIT RX t=18928843 src=0-0 dst=1-1 tag=6780 size=1698 head=8499955 last=8501935 stall=281 gap=0
+# 18929482 1-1 <- TAG 6780
+# FLIT END t=18929567 src=0-0 dst=1-1 tag=6780 cyc=8502260
+# TIMER t=18961380 pe=0-1 cyc=8516549
+# FLIT TX t=18962224 src=0-1 dst=1-1 tag=5670 size=1421 head=8516928 last=8518628 block=277 gap=1
+# FLIT RX t=18966040 src=0-1 dst=1-1 tag=5670 size=1421 head=8516940 last=8518642 stall=280 gap=0
+# 18966639 1-1 <- TAG 5670
+# FLIT END t=18966723 src=0-1 dst=1-1 tag=5670 cyc=8518949
+# TRIGGER-PE 1-0: release acknowledged at 19000295 ns
+# TRIGGER-PE 1-1: release acknowledged at 19000295 ns
+# TRIGGER-PE 0-1: release acknowledged at 19000298 ns
+# TRIGGER: workflow iteration at 19000300 ns.
+# TRIGGER: next release will be at 19499984 ns
+# TIMER t=19004127 pe=0-0 cyc=8535749
+# TIMER t=19004127 pe=0-1 cyc=8535749
+# TIMER t=19004127 pe=1-0 cyc=8535749
+# TIMER t=19004127 pe=1-1 cyc=8535749
+# 19005458 1-0 scheduled 1
+# 19005541 1-1 scheduled 1
+# 19005625 0-1 scheduled 1
+# 19005710 0-0 scheduled 1
+# 19006507 1-0 ITER begin C 32
+# 19006874 0-1 scheduled 2
+# 19006981 0-0 scheduled 2
+# 19008025 1-1 ITER begin J 30
+# 19008139 0-1 scheduled 3
+# 19008268 0-0 scheduled 3
+# 19009188 0-1 ITER begin E 31
+# 19009571 0-0 scheduled 4
+# 19010034 0-0 ITER begin A 33
+# 19027121 0-0 -> TAG 4560
+# 19027916 0-0 <- TAG 4560
+# 19028346 0-0 -> TAG 1230
+# 19031029 0-0 ITER end A 33
+# 19032113 0-0 scheduled 3
+# 19032828 0-0 ITER begin B 33
+# TIMER t=19067678 pe=0-0 cyc=8564293
+# FLIT TX t=19068519 src=0-0 dst=1-0 tag=1230 size=311 head=8564671 last=8565355 block=371 gap=1
+# FLIT RX t=19070073 src=0-0 dst=1-0 tag=1230 size=311 head=8564683 last=8565369 stall=374 gap=0
+# 19070684 1-0 <- TAG 1230
+# FLIT END t=19070830 src=0-0 dst=1-0 tag=1230 cyc=8565709
+# 19082359 0-1 -> TAG 9010
+# 19083145 0-1 <- TAG 9010
+# 19083416 0-1 -> TAG 2340
+# 19084202 0-1 <- TAG 2340
+# 19084374 0-1 ITER end E 31
+# 19085327 0-1 scheduled 1
+# 19086044 0-1 ITER begin H 31
+# 19102377 1-0 -> TAG 1200
+# 19105057 1-0 ITER end C 32
+# 19105990 1-0 scheduled 0
+# 19132277 0-0 -> TAG 7890
+# 19133072 0-0 <- TAG 7890
+# 19133284 0-0 ITER end B 33
+# 19134368 0-0 scheduled 2
+# 19135083 0-0 ITER begin D 33
+# 19137603 0-1 -> TAG 8900
+# 19140284 0-1 ITER end H 31
+# 19141212 0-1 scheduled 2
+# 19141929 0-1 ITER begin I 31
+# 19153083 0-0 -> TAG 3450
+# 19153878 0-0 <- TAG 3450
+# 19154090 0-0 ITER end D 33
+# 19155174 0-0 scheduled 1
+# 19155888 0-0 ITER begin F 33
+# 19179894 1-1 ITER end J 30
+# 19180782 1-1 scheduled 2
+# 19181831 1-1 ITER begin G 32
+# TIMER t=19222316 pe=0-1 cyc=8633749
+# 19225444 0-1 -> TAG 5670
+# 19228125 0-1 ITER end I 31
+# FLIT TX t=19223157 src=0-1 dst=1-1 tag=8900 size=2228 head=8634127 last=8636801 block=444 gap=1
+# FLIT RX t=19229142 src=0-1 dst=1-1 tag=8900 size=2228 head=8634139 last=8636815 stall=447 gap=0
+# 19229209 0-1 scheduled 0
+# 19229750 1-1 <- TAG 8900
+# FLIT END t=19229834 src=0-1 dst=1-1 tag=8900 cyc=8637126
+# 19234209 0-0 -> TAG 6780
+# 19236890 0-0 ITER end F 33
+# 19238052 0-0 scheduled 0
+# TIMER t=19264244 pe=1-0 cyc=8652581
+# FLIT TX t=19265090 src=1-0 dst=0-1 tag=1200 size=303 head=8652961 last=8653765 block=499 gap=1
+# FLIT RX t=19266926 src=1-0 dst=0-1 tag=1200 size=303 head=8652979 last=8653786 stall=503 gap=0
+# 19267599 0-1 <- TAG 1200
+# FLIT END t=19267683 src=1-0 dst=0-1 tag=1200 cyc=8654126
+# 19381235 1-1 -> TAG 1230
+# 19382001 1-1 <- TAG 1230
+# 19382110 1-1 ITER end G 32
+# 19383119 1-1 scheduled 0
+# TIMER t=19423548 pe=0-0 cyc=8724133
+# FLIT TX t=19424390 src=0-0 dst=1-1 tag=6780 size=1698 head=8724511 last=8726486 block=275 gap=1
+# FLIT RX t=19428834 src=0-0 dst=1-1 tag=6780 size=1698 head=8724529 last=8726507 stall=279 gap=0
+# 19429473 1-1 <- TAG 6780
+# FLIT END t=19429557 src=0-0 dst=1-1 tag=6780 cyc=8726832
+# TIMER t=19461379 pe=0-1 cyc=8741125
+# FLIT TX t=19462221 src=0-1 dst=1-1 tag=5670 size=1421 head=8741503 last=8743203 block=277 gap=1
+# FLIT RX t=19466037 src=0-1 dst=1-1 tag=5670 size=1421 head=8741515 last=8743217 stall=280 gap=0
+# 19466636 1-1 <- TAG 5670
+# FLIT END t=19466721 src=0-1 dst=1-1 tag=5670 cyc=8743524
+# TRIGGER: workflow iteration at 19500295 ns.
+# TRIGGER: next release will be at 19999983 ns
+# TRIGGER-PE 0-1: release acknowledged at 19500295 ns
+# TRIGGER-PE 1-0: release acknowledged at 19500295 ns
+# TRIGGER-PE 1-1: release acknowledged at 19500299 ns
+# TIMER t=19504127 pe=0-0 cyc=8760325
+# TIMER t=19504127 pe=0-1 cyc=8760325
+# TIMER t=19504127 pe=1-0 cyc=8760325
+# TIMER t=19504127 pe=1-1 cyc=8760325
+# 19505458 1-0 scheduled 1
+# 19505545 1-1 scheduled 1
+# 19505623 0-1 scheduled 1
+# 19505705 0-0 scheduled 1
+# 19506507 1-0 ITER begin C 33
+# 19506872 0-1 scheduled 2
+# 19506976 0-0 scheduled 2
+# 19508030 1-1 ITER begin J 31
+# 19508136 0-1 scheduled 3
+# 19508263 0-0 scheduled 3
+# 19509185 0-1 ITER begin E 32
+# 19509566 0-0 scheduled 4
+# 19510029 0-0 ITER begin A 34
+# 19525291 0-0 -> TAG 4560
+# 19526086 0-0 <- TAG 4560
+# 19526515 0-0 -> TAG 1230
+# 19529198 0-0 ITER end A 34
+# 19530283 0-0 scheduled 3
+# 19530997 0-0 ITER begin B 34
+# 19564434 0-1 -> TAG 9010
+# 19565219 0-1 <- TAG 9010
+# 19565491 0-1 -> TAG 2340
+# 19566277 0-1 <- TAG 2340
+# 19566448 0-1 ITER end E 32
+# 19567401 0-1 scheduled 1
+# TIMER t=19567677 pe=0-0 cyc=8788869
+# 19568118 0-1 ITER begin H 32
+# FLIT TX t=19568521 src=0-0 dst=1-0 tag=1230 size=311 head=8789248 last=8789931 block=370 gap=1
+# FLIT RX t=19570073 src=0-0 dst=1-0 tag=1230 size=311 head=8789260 last=8789945 stall=373 gap=0
+# 19570683 1-0 <- TAG 1230
+# FLIT END t=19570830 src=0-0 dst=1-0 tag=1230 cyc=8790285
+# 19606653 0-1 -> TAG 8900
+# 19609334 0-1 ITER end H 32
+# 19610262 0-1 scheduled 2
+# 19610979 0-1 ITER begin I 32
+# 19616910 0-0 -> TAG 7890
+# 19617705 0-0 <- TAG 7890
+# 19617917 0-0 ITER end B 34
+# 19619001 0-0 scheduled 2
+# 19619715 0-0 ITER begin D 34
+# 19644841 0-0 -> TAG 3450
+# 19645635 0-0 <- TAG 3450
+# 19645847 0-0 ITER end D 34
+# 19646931 0-0 scheduled 1
+# 19647646 0-0 ITER begin F 34
+# 19673285 1-1 ITER end J 31
+# 19674174 1-1 scheduled 2
+# 19675222 1-1 ITER begin G 33
+# 19675581 1-0 -> TAG 1200
+# 19678261 1-0 ITER end C 33
+# 19679194 1-0 scheduled 0
+# 19682843 0-1 -> TAG 5670
+# 19685359 0-1 ITER end I 32
+# 19686443 0-1 scheduled 0
+# TIMER t=19722315 pe=0-1 cyc=8858325
+# TIMER t=19723279 pe=0-1 cyc=8858758
+# 19723451 0-0 -> TAG 6780
+# 19726131 0-0 ITER end F 34
+# 19727294 0-0 scheduled 0
+# FLIT TX t=19723159 src=0-1 dst=1-1 tag=8900 size=2228 head=8858704 last=8861376 block=442 gap=1
+# FLIT RX t=19729139 src=0-1 dst=1-1 tag=8900 size=2228 head=8858716 last=8861390 stall=445 gap=0
+# 19729747 1-1 <- TAG 8900
+# FLIT END t=19729832 src=0-1 dst=1-1 tag=8900 cyc=8861701
+# TIMER t=19764243 pe=1-0 cyc=8877157
+# FLIT TX t=19765089 src=1-0 dst=0-1 tag=1200 size=303 head=8877537 last=8878341 block=499 gap=1
+# FLIT RX t=19766926 src=1-0 dst=0-1 tag=1200 size=303 head=8877555 last=8878362 stall=503 gap=0
+# 19767598 0-1 <- TAG 1200
+# FLIT END t=19767683 src=1-0 dst=0-1 tag=1200 cyc=8878702
+# 19824488 1-1 -> TAG 1230
+# 19825254 1-1 <- TAG 1230
+# 19825363 1-1 ITER end G 33
+# 19826371 1-1 scheduled 0
+# TIMER t=19923548 pe=0-0 cyc=8948709
+# FLIT TX t=19924392 src=0-0 dst=1-1 tag=6780 size=1698 head=8949088 last=8951065 block=277 gap=1
+# FLIT RX t=19928840 src=0-0 dst=1-1 tag=6780 size=1698 head=8949106 last=8951086 stall=281 gap=0
+# 19929479 1-1 <- TAG 6780
+# FLIT END t=19929564 src=0-0 dst=1-1 tag=6780 cyc=8951411
+# TIMER t=19961379 pe=0-1 cyc=8965701
+# FLIT TX t=19962221 src=0-1 dst=1-1 tag=5670 size=1421 head=8966079 last=8967779 block=277 gap=1
+# FLIT RX t=19966037 src=0-1 dst=1-1 tag=5670 size=1421 head=8966091 last=8967793 stall=280 gap=0
+# 19966636 1-1 <- TAG 5670
+# FLIT END t=19966720 src=0-1 dst=1-1 tag=5670 cyc=8968100
+# TRIGGER-PE 0-1: release acknowledged at 20000295 ns
+# TRIGGER-PE 1-0: release acknowledged at 20000295 ns
+# TRIGGER: workflow iteration at 20000297 ns.
+# TRIGGER: next release will be at 20499983 ns
+# TRIGGER-PE 1-1: release acknowledged at 20000299 ns
+# TIMER t=20004126 pe=0-0 cyc=8984901
+# TIMER t=20004126 pe=0-1 cyc=8984901
+# TIMER t=20004126 pe=1-0 cyc=8984901
+# TIMER t=20004126 pe=1-1 cyc=8984901
+# 20005458 1-0 scheduled 1
+# 20005544 1-1 scheduled 1
+# 20005622 0-1 scheduled 1
+# 20005707 0-0 scheduled 1
+# 20006506 1-0 ITER begin C 34
+# 20006871 0-1 scheduled 2
+# 20006978 0-0 scheduled 2
+# 20008029 1-1 ITER begin J 32
+# 20008136 0-1 scheduled 3
+# 20008265 0-0 scheduled 3
+# 20009185 0-1 ITER begin E 33
+# 20009568 0-0 scheduled 4
+# 20010031 0-0 ITER begin A 35
+# 20024380 0-0 -> TAG 4560
+# 20025175 0-0 <- TAG 4560
+# 20025604 0-0 -> TAG 1230
+# 20028287 0-0 ITER end A 35
+# 20029372 0-0 scheduled 3
+# 20030086 0-0 ITER begin B 35
+# 20055461 0-1 -> TAG 9010
+# 20056247 0-1 <- TAG 9010
+# 20056518 0-1 -> TAG 2340
+# 20057304 0-1 <- TAG 2340
+# 20057476 0-1 ITER end E 33
+# 20058429 0-1 scheduled 1
+# 20059145 0-1 ITER begin H 33
+# TIMER t=20067677 pe=0-0 cyc=9013445
+# FLIT TX t=20068523 src=0-0 dst=1-0 tag=1230 size=311 head=9013825 last=9014508 block=370 gap=1
+# FLIT RX t=20070075 src=0-0 dst=1-0 tag=1230 size=311 head=9013837 last=9014522 stall=373 gap=0
+# 20070683 1-0 <- TAG 1230
+# FLIT END t=20070830 src=0-0 dst=1-0 tag=1230 cyc=9014861
+# 20108968 0-1 -> TAG 8900
+# 20109231 0-0 -> TAG 7890
+# 20110026 0-0 <- TAG 7890
+# 20110237 0-0 ITER end B 35
+# 20111321 0-0 scheduled 2
+# 20111649 0-1 ITER end H 33
+# 20112036 0-0 ITER begin D 35
+# 20112577 0-1 scheduled 2
+# 20113294 0-1 ITER begin I 33
+# 20133599 0-0 -> TAG 3450
+# 20134394 0-0 <- TAG 3450
+# 20134592 1-0 -> TAG 1200
+# 20134605 0-0 ITER end D 35
+# 20135690 0-0 scheduled 1
+# 20136404 0-0 ITER begin F 35
+# 20137273 1-0 ITER end C 34
+# 20138205 1-0 scheduled 0
+# 20169990 1-1 ITER end J 32
+# 20170878 1-1 scheduled 2
+# 20171927 1-1 ITER begin G 34
+# TIMER t=20222315 pe=0-1 cyc=9082901
+# FLIT TX t=20223161 src=0-1 dst=1-1 tag=8900 size=2228 head=9083281 last=9085955 block=444 gap=1
+# FLIT RX t=20229146 src=0-1 dst=1-1 tag=8900 size=2228 head=9083293 last=9085969 stall=447 gap=0
+# 20229753 1-1 <- TAG 8900
+# FLIT END t=20229838 src=0-1 dst=1-1 tag=8900 cyc=9086280
+# 20240981 0-1 -> TAG 5670
+# 20243662 0-1 ITER end I 33
+# 20244746 0-1 scheduled 0
+# 20260010 0-0 -> TAG 6780
+# 20262691 0-0 ITER end F 35
+# 20263853 0-0 scheduled 0
+# TIMER t=20264243 pe=1-0 cyc=9101733
+# FLIT TX t=20265084 src=1-0 dst=0-1 tag=1200 size=303 head=9102111 last=9102915 block=499 gap=1
+# FLIT RX t=20266921 src=1-0 dst=0-1 tag=1200 size=303 head=9102129 last=9102936 stall=503 gap=0
+# 20267594 0-1 <- TAG 1200
+# FLIT END t=20267678 src=1-0 dst=0-1 tag=1200 cyc=9103276
+# 20324532 1-1 -> TAG 1230
+# 20325298 1-1 <- TAG 1230
+# 20325407 1-1 ITER end G 34
+# 20326416 1-1 scheduled 0
+# TIMER t=20423547 pe=0-0 cyc=9173285
+# FLIT TX t=20424389 src=0-0 dst=1-1 tag=6780 size=1698 head=9173663 last=9175640 block=277 gap=1
+# FLIT RX t=20428837 src=0-0 dst=1-1 tag=6780 size=1698 head=9173681 last=9175661 stall=281 gap=0
+# 20429476 1-1 <- TAG 6780
+# FLIT END t=20429561 src=0-0 dst=1-1 tag=6780 cyc=9175986
+# TIMER t=20461379 pe=0-1 cyc=9190277
+# FLIT TX t=20462222 src=0-1 dst=1-1 tag=5670 size=1421 head=9190656 last=9192357 block=278 gap=1
+# FLIT RX t=20466041 src=0-1 dst=1-1 tag=5670 size=1421 head=9190668 last=9192371 stall=281 gap=0
+# 20466640 1-1 <- TAG 5670
+# FLIT END t=20466724 src=0-1 dst=1-1 tag=5670 cyc=9192678
+# TRIGGER: workflow iteration at 20500294 ns.
+# TRIGGER: next release will be at 20999983 ns
+# TRIGGER-PE 0-1: release acknowledged at 20500296 ns
+# TRIGGER-PE 1-0: release acknowledged at 20500296 ns
+# TRIGGER-PE 1-1: release acknowledged at 20500296 ns
+# TIMER t=20504126 pe=0-0 cyc=9209477
+# TIMER t=20504126 pe=0-1 cyc=9209477
+# TIMER t=20504126 pe=1-0 cyc=9209477
+# TIMER t=20504126 pe=1-1 cyc=9209477
+# 20505459 1-0 scheduled 1
+# 20505542 1-1 scheduled 1
+# 20505624 0-1 scheduled 1
+# 20505704 0-0 scheduled 1
+# 20506508 1-0 ITER begin C 35
+# 20506873 0-1 scheduled 2
+# 20506976 0-0 scheduled 2
+# 20508027 1-1 ITER begin J 33
+# 20508138 0-1 scheduled 3
+# 20508263 0-0 scheduled 3
+# 20509186 0-1 ITER begin E 34
+# 20509565 0-0 scheduled 4
+# 20510028 0-0 ITER begin A 36
+# 20523910 0-0 -> TAG 4560
+# 20524705 0-0 <- TAG 4560
+# 20525134 0-0 -> TAG 1230
+# 20527817 0-0 ITER end A 36
+# 20528901 0-0 scheduled 3
+# 20529616 0-0 ITER begin B 36
+# TIMER t=20567677 pe=0-0 cyc=9238021
+# 20568264 0-1 -> TAG 9010
+# 20569050 0-1 <- TAG 9010
+# 20569322 0-1 -> TAG 2340
+# FLIT TX t=20568520 src=0-0 dst=1-0 tag=1230 size=311 head=9238400 last=9239084 block=371 gap=1
+# FLIT RX t=20570074 src=0-0 dst=1-0 tag=1230 size=311 head=9238412 last=9239098 stall=374 gap=0
+# 20570108 0-1 <- TAG 2340
+# 20570279 0-1 ITER end E 34
+# 20570685 1-0 <- TAG 1230
+# FLIT END t=20570831 src=0-0 dst=1-0 tag=1230 cyc=9239438
+# 20571232 0-1 scheduled 1
+# 20571949 0-1 ITER begin H 34
+# 20609616 0-1 -> TAG 8900
+# 20612145 0-0 -> TAG 7890
+# 20612296 0-1 ITER end H 34
+# 20612940 0-0 <- TAG 7890
+# 20613151 0-0 ITER end B 36
+# 20613225 0-1 scheduled 2
+# 20613942 0-1 ITER begin I 34
+# 20614089 1-0 -> TAG 1200
+# 20614235 0-0 scheduled 2
+# 20614950 0-0 ITER begin D 36
+# 20616769 1-0 ITER end C 35
+# 20617702 1-0 scheduled 0
+# 20636947 1-1 ITER end J 33
+# 20637835 1-1 scheduled 2
+# 20638294 0-0 -> TAG 3450
+# 20638884 1-1 ITER begin G 35
+# 20639089 0-0 <- TAG 3450
+# 20639300 0-0 ITER end D 36
+# 20640385 0-0 scheduled 1
+# 20641099 0-0 ITER begin F 36
+# 20713168 0-1 -> TAG 5670
+# 20715684 0-1 ITER end I 34
+# 20716769 0-1 scheduled 0
+# TIMER t=20722315 pe=0-1 cyc=9307477
+# TIMER t=20723281 pe=0-1 cyc=9307911
+# FLIT TX t=20723161 src=0-1 dst=1-1 tag=8900 size=2228 head=9307857 last=9310530 block=443 gap=1
+# FLIT RX t=20729143 src=0-1 dst=1-1 tag=8900 size=2228 head=9307869 last=9310544 stall=446 gap=0
+# 20729751 1-1 <- TAG 8900
+# FLIT END t=20729835 src=0-1 dst=1-1 tag=8900 cyc=9310855
+# 20739547 0-0 -> TAG 6780
+# 20742228 0-0 ITER end F 36
+# 20743390 0-0 scheduled 0
+# TIMER t=20764242 pe=1-0 cyc=9326309
+# 20764750 1-1 -> TAG 1230
+# 20765516 1-1 <- TAG 1230
+# 20765625 1-1 ITER end G 35
+# 20766634 1-1 scheduled 0
+# FLIT TX t=20765086 src=1-0 dst=0-1 tag=1200 size=303 head=9326688 last=9327494 block=501 gap=1
+# FLIT RX t=20766928 src=1-0 dst=0-1 tag=1200 size=303 head=9326706 last=9327515 stall=505 gap=0
+# 20767600 0-1 <- TAG 1200
+# FLIT END t=20767685 src=1-0 dst=0-1 tag=1200 cyc=9327855
+# TIMER t=20923547 pe=0-0 cyc=9397861
+# FLIT TX t=20924391 src=0-0 dst=1-1 tag=6780 size=1698 head=9398240 last=9400215 block=275 gap=1
+# FLIT RX t=20928835 src=0-0 dst=1-1 tag=6780 size=1698 head=9398258 last=9400236 stall=279 gap=0
+# 20929474 1-1 <- TAG 6780
+# FLIT END t=20929558 src=0-0 dst=1-1 tag=6780 cyc=9400561
+# TIMER t=20961378 pe=0-1 cyc=9414853
+# FLIT TX t=20962222 src=0-1 dst=1-1 tag=5670 size=1421 head=9415232 last=9416932 block=277 gap=1
+# FLIT RX t=20966038 src=0-1 dst=1-1 tag=5670 size=1421 head=9415244 last=9416946 stall=280 gap=0
+# 20966637 1-1 <- TAG 5670
+# FLIT END t=20966722 src=0-1 dst=1-1 tag=5670 cyc=9417253
+# END at 21000000000000 (manycore_top time)
+# CHKSUM node 0-0 send_pkts=72 send_ok=72 send_err=0 send_incomplete=0 recv_pkts=0 recv_flits=0 recv_err=0 recv_spurious=0 recv_missing=0
+# CHKSUM node 0-1 send_pkts=68 send_ok=68 send_err=0 send_incomplete=0 recv_pkts=35 recv_flits=10675 recv_err=0 recv_spurious=0 recv_missing=0
+# CHKSUM node 1-0 send_pkts=35 send_ok=35 send_err=0 send_incomplete=0 recv_pkts=36 recv_flits=11268 recv_err=0 recv_spurious=0 recv_missing=0
+# CHKSUM node 1-1 send_pkts=0 send_ok=0 send_err=0 send_incomplete=0 recv_pkts=104 recv_flits=185402 recv_err=0 recv_spurious=0 recv_missing=0
