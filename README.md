@@ -1,9 +1,9 @@
 # ORCA RT-Tools
 
-Pre-runtime analysis of computation and communication for periodic task graphs on best-effort NoC-based manycores: CPU schedule per processing element (PE), contention-free link schedule with time-triggered packet injection, and the lowest clock frequency at which both meet the deadlines. The repository holds the analysis tools, the RTL of the ORCA2 manycore, the UCX-OS kernel, and the pipelines that reproduce every number of the paper.
+Pre-runtime analysis of computation and communication for periodic task graphs on best-effort NoC-based manycores: CPU schedule per processing element (PE), contention-free link schedule with time-triggered packet injection, and the lowest clock frequency at which both meet the deadlines. The repository holds the analysis tools, the RTL of the ORCA2 manycore, the µ-Disco kernel, and the pipelines that reproduce every number of the paper.
 
 [![tests](https://github.com/CCcassiusdjs/orca-rt-tools/actions/workflows/tests.yml/badge.svg)](https://github.com/CCcassiusdjs/orca-rt-tools/actions/workflows/tests.yml) <!-- anon:drop-line -->
-![License](https://img.shields.io/badge/license-AGPL--3.0-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![RTL](https://img.shields.io/badge/RTL-VHDL%20%7C%20SystemVerilog-orange) ![Kernel](https://img.shields.io/badge/kernel-UCX--OS%20(RV32E)-green)
+![License](https://img.shields.io/badge/license-AGPL--3.0-blue) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![RTL](https://img.shields.io/badge/RTL-VHDL%20%7C%20SystemVerilog-orange) ![Kernel](https://img.shields.io/badge/kernel-%C2%B5--Disco%20(RV32E)-green)
 
 | Document | Content |
 |---|---|
@@ -28,7 +28,7 @@ Pre-runtime analysis of computation and communication for periodic task graphs o
 
 ![ORCA2 platform](docs/img/platform.png)
 
-The ORCA2 manycore has one RV32E core (HF-RISC), one dual-port RAM and one DDMA network interface per tile, Hermes routers with XY routing and wormhole switching, and UCX-OS on every core. The phase model releases each task at a tick and delivers its outputs in a later phase; the kernel injects each packet at its instant of the link schedule.
+The ORCA2 manycore has one RV32E core (HF-RISC), one dual-port RAM and one DDMA network interface per tile, Hermes routers with XY routing and wormhole switching, and the µ-Disco kernel, a modified version of [UCX/OS](https://github.com/sjohann81/ucx-os), on every core. The phase model releases each task at a tick and delivers its outputs in a later phase; the kernel injects each packet at its instant of the link schedule.
 
 ![Phase model of application E](docs/img/phase-model.png)
 
@@ -39,7 +39,7 @@ The ORCA2 manycore has one RV32E core (HF-RISC), one dual-port RAM and one DDMA 
 | [`orca-rt-tools/rttools`](orca-rt-tools/rttools) | Analysis tools (ORT/GCM, ORT/GCPA, ORT/BENCH, ORT/FNS, AGS, frequency search, static WCET, terminal interface); `rttools/paper` holds the pipelines of the paper |
 | [`orca-rt-tools/tests`](orca-rt-tools/tests) | Tests of the Python tools and of the stored runs |
 | [`pkt-sim/hw`](pkt-sim/hw) | RTL: Hermes router and NoC (VHDL), RV32E core, DDMA, PE (SystemVerilog) |
-| [`pkt-sim/software/ucx-os`](pkt-sim/software/ucx-os) | UCX-OS kernel, NoC driver with time-triggered injection (`lib/noc_tt.c`), release by tick (`lib/tick_release.c`), applications |
+| [`pkt-sim/software/ucx-os`](pkt-sim/software/ucx-os) | µ-Disco kernel, a modified version of UCX/OS (origin, licence and changes in its [`README.md`](pkt-sim/software/ucx-os/README.md) and [`CHANGES.md`](pkt-sim/software/ucx-os/CHANGES.md)): NoC driver with time-triggered injection (`lib/noc_tt.c`), release by tick (`lib/tick_release.c`), applications |
 | [`apps`](apps) | Task graphs, mappings and costs (application E, CAR, CAR-V, WCET-E) |
 | [`arch`](arch) | NoC platforms (2x2, 2x3, 4x4, 4x5 and 5x5 meshes) |
 | [`experiments`](experiments) | One pipeline per experiment of the paper, each with its `reference*.json` |
@@ -50,7 +50,7 @@ The ORCA2 manycore has one RV32E core (HF-RISC), one dual-port RAM and one DDMA 
 | Use | Software |
 |---|---|
 | Analysis and pipelines | Python 3.10 or later, `pip install -r orca-rt-tools/requirements.txt` |
-| Tests | pytest; gcc with AddressSanitizer for the UCX-OS host tests; Verilator 5 for the SystemVerilog RTL tests; Questa or GHDL 4 for the VHDL RTL tests |
+| Tests | pytest; gcc with AddressSanitizer for the µ-Disco host tests; Verilator 5 for the SystemVerilog RTL tests; Questa or GHDL 4 for the VHDL RTL tests |
 | Zero-load latency pipeline (`experiments/zll`) | Questa or GHDL 4 (`SIM=questa` or `SIM=ghdl`) |
 | New RTL simulation | Questa Sim or ModelSim, riscv64-elf-gcc 12.2.0 |
 
@@ -109,12 +109,12 @@ The `rttools.log2gannt` tool draws the Gantt of an RTL log:
 
 ## Tests
 
-The repository includes tests for the Python tools, the UCX-OS NoC driver and the RTL of the DDMA, the Hermes crossbar, the TCD and the manycore PE.
+The repository includes tests for the Python tools, the µ-Disco NoC driver and the RTL of the DDMA, the Hermes crossbar, the TCD and the manycore PE.
 
 | Part | Location | Tools |
 |---|---|---|
 | Python tools (`rttools`, bench, gff, rgg, log2gannt, appparser, TUI) | `orca-rt-tools/tests` | Python 3.10+, `orca-rt-tools/requirements.txt`, pytest |
-| UCX-OS driver (`lib/noc.c`, `device/ddma.c`) on the host | `pkt-sim/software/ucx-os/tests/host` | gcc with AddressSanitizer and UBSan |
+| µ-Disco driver (`lib/noc.c`, `device/ddma.c`) on the host | `pkt-sim/software/ucx-os/tests/host` | gcc with AddressSanitizer and UBSan |
 | RTL (DDMA, Hermes crossbar, TCD, manycore PE) | `pkt-sim/tests/rtl` | Verilator 5; Questa or GHDL 4 (`TB_SIM`) |
 
 Run all tests:
@@ -188,3 +188,5 @@ The output must show a couple of debugging information, followed by a section na
 ## License
 
 GNU Affero General Public License v3.0 ([`LICENSE`](LICENSE)).
+
+The µ-Disco kernel in [`pkt-sim/software/ucx-os`](pkt-sim/software/ucx-os) keeps the licence of UCX/OS, the GNU General Public License v2 ([`pkt-sim/software/ucx-os/LICENSE`](pkt-sim/software/ucx-os/LICENSE)).
