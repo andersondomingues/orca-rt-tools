@@ -32,7 +32,13 @@ import re
 from rttools.modules.routing import router
 
 TIMER_STEP = 16
-MAX_SLOTS = 8          # NOC_TT_SLOTS of lib/noc_tt.c
+# struct ucx_tt_at of include/lib/noc_tt.h: `ticks` in 16 bits; `count` (a step below the P / 16 steps of a
+# tick) in 16 bits when the tick has at most 65536 steps and in 32 bits when it has more, the width of TIMER1
+# and of its compare register (hw/peripherals/peripherals_minimal.vhd)
+MAX_TICKS = 0xFFFF
+MAX_COUNT = 0xFFFFFFFF
+MAX_SLOTS = 8          # NOC_TT_SLOTS of lib/noc_tt.c (default of the kernel; a table that needs more says so
+                       # in its line "Queue:", from which experiments/exp23/simulate.sh sets the build)
 
 
 class TTError(ValueError):
@@ -75,6 +81,9 @@ def _rows(attempt, period_of, phase_start_of, job_start_of):
         if off < 0:
             raise TTError(f"packet {p['name']}: instant {s} before the start {base} of the phase of its source job")
         s16 = ceil_step(off)
+        if s16 // P > MAX_TICKS or (s16 % P) // TIMER_STEP > MAX_COUNT:
+            raise TTError(f"packet {p['name']}: instant {s16} cycles after the phase of its source job, {P} cycles per "
+                          f"tick: the table holds {MAX_TICKS} ticks and step {MAX_COUNT} of TIMER1")
         out.append({"flow": p["flow"], "k": k, "source": p["source"], "target": p["target"],
                     "src": str(p["path"][0]["data"]["label"])[2:], "dst": str(p["path"][-1]["data"]["label"])[:-2],
                     "release": p["min_start"], "deadline": p["abs_deadline"], "occupancy": p["net_time"],
@@ -294,6 +303,13 @@ def header(name, cmd, inputs, tables, flows, style="array", w_h=None, w_ni=None,
                 "handlers of the packet events of its PE)") if router.tick_deadline() else "start (start of the job that reads each packet)"
     text = HEADER.format(name=name, cmd=cmd, inputs=inputs, w_h=w_h, w_ni=w_ni,
                          costs=costs or "CSV (Capacity column)", deadline=deadline)
+    # entries of the queue of injections of a PE (lib/noc_tt.c): a table above the default of the kernel
+    # names the power of two that its build needs
+    most = max((max(slots(t["rows"], t["hyperperiod"], w_ni).values(), default=0) for t in tables), default=0)
+    if most > MAX_SLOTS:
+        end = text.rindex(" */\n")
+        text = (text[:end] + f" * Queue: NOC_TT_SLOTS {1 << (most - 1).bit_length()} (a PE keeps up to {most} packets "
+                f"that wait for their instant; the build takes the value, make NOC_TT_SLOTS=)\n" + text[end:])
     by_key = {}
     for f in flows:
         by_key[(f.get("app"), int(f["csv_id"] if "csv_id" in f else f["id"]))] = f
@@ -303,8 +319,6 @@ def header(name, cmd, inputs, tables, flows, style="array", w_h=None, w_ni=None,
         rows = t["rows"]
         P = rows[0]["period"] if rows else None
         need = max(slots(rows, t["hyperperiod"], w_ni).values(), default=0)
-        if need > MAX_SLOTS:
-            raise TTError(f"{f_clk} Hz: a PE needs {need} entries of the queue of lib/noc_tt.c (NOC_TT_SLOTS = {MAX_SLOTS})")
         text += ("#if" if first else "#elif") + f" F_CPU == {f_clk}\n"
         first = False
         text += (f"/* {f_clk} Hz: {len(rows)} packets between PEs in a hyperperiod of {t['hyperperiod']} cycles, "

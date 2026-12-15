@@ -1,0 +1,608 @@
+{
+ "_doc": "rttools.paper.revision timing --config config.json (5 December 2026; APP-SYN, APP-SYN-W, APP-CAR-V, APP-CAR and the STR2RTS applications one at a time; the APP-ENG workloads three at a time, each process on its own physical core: at_a_time of each row)",
+ "apps": {
+  "APP-80211A": {
+   "at_a_time": 1,
+   "f_cpu_hz": 531622000.0,
+   "flows": 148,
+   "flows_between_pes": 22,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 548629760.7421875,
+   "model": "APP-80211A",
+   "seconds": [
+    0.6888523360248655,
+    0.6784527590498328,
+    0.6898437400814146,
+    0.6803553879726678,
+    0.6948488089255989
+   ],
+   "seconds_median": 0.6888523360248655,
+   "steps": "1-6",
+   "tasks": 117
+  },
+  "APP-AUDIOBEAM": {
+   "at_a_time": 1,
+   "f_cpu_hz": 510598000.0,
+   "flows": 33,
+   "flows_between_pes": 29,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 728538513.1835938,
+   "model": "APP-AUDIOBEAM",
+   "seconds": [
+    107.19089494505897,
+    106.45760551490821,
+    110.6062894219067,
+    110.34901873103809,
+    106.73611582897138
+   ],
+   "seconds_median": 107.19089494505897,
+   "steps": "1-6",
+   "tasks": 20
+  },
+  "APP-BEAMFORMER": {
+   "at_a_time": 1,
+   "f_cpu_hz": 383595000.0,
+   "flows": 69,
+   "flows_between_pes": 29,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 454841613.76953125,
+   "model": "APP-BEAMFORMER",
+   "seconds": [
+    3.474158685072325,
+    3.350239504012279,
+    3.356185761047527,
+    3.3614917090162635,
+    3.3854541360633448
+   ],
+   "seconds_median": 3.3614917090162635,
+   "steps": "1-6",
+   "tasks": 56
+  },
+  "APP-BITONIC": {
+   "at_a_time": 1,
+   "f_cpu_hz": 555516000.0,
+   "flows": 151,
+   "flows_between_pes": 28,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 570812225.3417969,
+   "model": "APP-BITONIC",
+   "seconds": [
+    0.7259467859985307,
+    0.7087907260283828,
+    0.7126665930263698,
+    0.7092687230324373,
+    0.7157204219838604
+   ],
+   "seconds_median": 0.7126665930263698,
+   "steps": "1-6",
+   "tasks": 122
+  },
+  "APP-CAR": {
+   "at_a_time": 1,
+   "f_cpu_hz": 479352000.0,
+   "flows": 38,
+   "flows_between_pes": 20,
+   "map_matches_stored": true,
+   "mapping_costs": null,
+   "minimum_hz": 526617207.2753906,
+   "model": "CAR-FULL",
+   "seconds": [
+    8.342557383002713,
+    8.612034586025402,
+    8.679571489919908,
+    8.702603064943105,
+    8.645059398026206
+   ],
+   "seconds_median": 8.645059398026206,
+   "steps": "3-6",
+   "tasks": 33
+  },
+  "APP-CAR-V": {
+   "at_a_time": 1,
+   "f_cpu_hz": 380000000.0,
+   "flows": 23,
+   "flows_between_pes": 16,
+   "map_matches_stored": true,
+   "mapping_costs": "graph",
+   "minimum_hz": 441082000.7324219,
+   "model": "CAR-V",
+   "seconds": [
+    0.5132490809774026,
+    0.5100647859508172,
+    0.5032522119581699,
+    0.5034530069679022,
+    0.5167105770669878
+   ],
+   "seconds_median": 0.5100647859508172,
+   "steps": "1-6",
+   "tasks": 23
+  },
+  "APP-CFAR": {
+   "at_a_time": 1,
+   "f_cpu_hz": 378972000.0,
+   "flows": 3,
+   "flows_between_pes": 3,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 409824371.3378906,
+   "model": "APP-CFAR",
+   "seconds": [
+    0.04659155197441578,
+    0.04250029299873859,
+    0.04173852992244065,
+    0.042228121077641845,
+    0.041730078984983265
+   ],
+   "seconds_median": 0.042228121077641845,
+   "steps": "1-6",
+   "tasks": 4
+  },
+  "APP-CFIR": {
+   "at_a_time": 1,
+   "f_cpu_hz": 379992000.0,
+   "flows": 2,
+   "flows_between_pes": 2,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 416568756.1035156,
+   "model": "APP-CFIR",
+   "seconds": [
+    0.040036438032984734,
+    0.035001474898308516,
+    0.03541633591521531,
+    0.03578007104806602,
+    0.03561133402399719
+   ],
+   "seconds_median": 0.03561133402399719,
+   "steps": "1-6",
+   "tasks": 3
+  },
+  "APP-DCALC": {
+   "at_a_time": 1,
+   "f_cpu_hz": 383012000.0,
+   "flows": 101,
+   "flows_between_pes": 27,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 406421661.3769531,
+   "model": "APP-DCALC",
+   "seconds": [
+    0.4809652880067006,
+    0.4883163380436599,
+    0.48120449495036155,
+    0.4911701410310343,
+    0.47788708296138793
+   ],
+   "seconds_median": 0.48120449495036155,
+   "steps": "1-6",
+   "tasks": 84
+  },
+  "APP-DCT": {
+   "at_a_time": 1,
+   "f_cpu_hz": 379504000.0,
+   "flows": 7,
+   "flows_between_pes": 4,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 410213470.4589844,
+   "model": "APP-DCT",
+   "seconds": [
+    0.05682699498720467,
+    0.0531646350864321,
+    0.05425235000438988,
+    0.05415247706696391,
+    0.06829633307643235
+   ],
+   "seconds_median": 0.05425235000438988,
+   "steps": "1-6",
+   "tasks": 7
+  },
+  "APP-DES": {
+   "at_a_time": 1,
+   "f_cpu_hz": 725760000.0,
+   "flows": 598,
+   "flows_between_pes": 15,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 725761413.5742188,
+   "model": "APP-DES",
+   "seconds": [
+    3.413948505069129,
+    3.376427856972441,
+    3.385468029999174,
+    3.3815825949423015,
+    3.3824434640118852
+   ],
+   "seconds_median": 3.3824434640118852,
+   "steps": "1-6",
+   "tasks": 423
+  },
+  "APP-ENG-1": {
+   "at_a_time": 3,
+   "f_cpu_hz": 83947000.0,
+   "flows": 53,
+   "flows_between_pes": 15,
+   "minimum_hz": 87113457.88574219,
+   "model": "seed 1",
+   "seconds": [
+    49.91457978799008,
+    50.333541854983196,
+    50.671423892024904,
+    50.67093262902927,
+    50.6968735109549
+   ],
+   "seconds_median": 50.67093262902927,
+   "steps": "1-6",
+   "tasks": 54
+  },
+  "APP-ENG-10": {
+   "at_a_time": 3,
+   "f_cpu_hz": 88423000.0,
+   "flows": 52,
+   "flows_between_pes": 15,
+   "minimum_hz": 100727958.49609375,
+   "model": "seed 10",
+   "seconds": [
+    70.6609675710788,
+    71.65295852092095,
+    71.58847180602606,
+    71.04342457000166,
+    71.40288706694264
+   ],
+   "seconds_median": 71.40288706694264,
+   "steps": "1-6",
+   "tasks": 53
+  },
+  "APP-ENG-2": {
+   "at_a_time": 3,
+   "f_cpu_hz": 251643000.0,
+   "flows": 46,
+   "flows_between_pes": 15,
+   "minimum_hz": 257690633.74328613,
+   "model": "seed 2",
+   "seconds": [
+    314.65314912295435,
+    316.7670362589415,
+    315.6179570950335,
+    315.9444912120234,
+    317.4339143189136
+   ],
+   "seconds_median": 315.9444912120234,
+   "steps": "1-6",
+   "tasks": 47
+  },
+  "APP-ENG-3": {
+   "at_a_time": 3,
+   "f_cpu_hz": 157067000.0,
+   "flows": 59,
+   "flows_between_pes": 15,
+   "minimum_hz": 310596541.3208008,
+   "model": "seed 3",
+   "seconds": [
+    39.55828541202936,
+    39.973400500952266,
+    39.966173165943474,
+    40.133147247950546,
+    40.02877330908086
+   ],
+   "seconds_median": 39.973400500952266,
+   "steps": "1-6",
+   "tasks": 60
+  },
+  "APP-ENG-4": {
+   "at_a_time": 3,
+   "f_cpu_hz": 309884000.0,
+   "flows": 55,
+   "flows_between_pes": 15,
+   "minimum_hz": 320669604.9194336,
+   "model": "seed 4",
+   "seconds": [
+    98.60469521395862,
+    100.09873733995482,
+    100.0877537020715,
+    99.79358121799305,
+    99.88289152109064
+   ],
+   "seconds_median": 99.88289152109064,
+   "steps": "1-6",
+   "tasks": 56
+  },
+  "APP-ENG-5": {
+   "at_a_time": 3,
+   "f_cpu_hz": 163542000.0,
+   "flows": 52,
+   "flows_between_pes": 15,
+   "minimum_hz": 171437612.91503906,
+   "model": "seed 5",
+   "seconds": [
+    654.2007095699664,
+    657.352949963999,
+    650.1041840550024,
+    626.8005777879152,
+    641.2488280789694
+   ],
+   "seconds_median": 650.1041840550024,
+   "steps": "1-6",
+   "tasks": 53
+  },
+  "APP-ENG-6": {
+   "at_a_time": 3,
+   "f_cpu_hz": 204855000.0,
+   "flows": 57,
+   "flows_between_pes": 15,
+   "minimum_hz": 204855000.0,
+   "model": "seed 6",
+   "seconds": [
+    17.107210922054946,
+    16.904669738025405,
+    16.810724740033038,
+    16.961544989957474,
+    16.90532862499822
+   ],
+   "seconds_median": 16.90532862499822,
+   "steps": "1-6",
+   "tasks": 58
+  },
+  "APP-ENG-7": {
+   "at_a_time": 3,
+   "f_cpu_hz": 92066000.0,
+   "flows": 56,
+   "flows_between_pes": 15,
+   "minimum_hz": 178490260.25390625,
+   "model": "seed 7",
+   "seconds": [
+    108.6716696700314,
+    110.06153883202933,
+    109.91982936300337,
+    109.8594866800122,
+    110.1448601380689
+   ],
+   "seconds_median": 109.91982936300337,
+   "steps": "1-6",
+   "tasks": 57
+  },
+  "APP-ENG-8": {
+   "at_a_time": 3,
+   "f_cpu_hz": 240691000.0,
+   "flows": 57,
+   "flows_between_pes": 15,
+   "minimum_hz": 340050959.62524414,
+   "model": "seed 8",
+   "seconds": [
+    57.460467729950324,
+    58.59446202800609,
+    58.45757588406559,
+    59.03477384301368,
+    58.81842685700394
+   ],
+   "seconds_median": 58.59446202800609,
+   "steps": "1-6",
+   "tasks": 58
+  },
+  "APP-ENG-9": {
+   "at_a_time": 3,
+   "f_cpu_hz": 233001000.0,
+   "flows": 50,
+   "flows_between_pes": 15,
+   "minimum_hz": 402013474.6398926,
+   "model": "seed 9",
+   "seconds": [
+    90.9843319930369,
+    93.16858925996348,
+    92.60316748789046,
+    92.44861505005974,
+    91.52574962296057
+   ],
+   "seconds_median": 92.44861505005974,
+   "steps": "1-6",
+   "tasks": 51
+  },
+  "APP-FFT": {
+   "at_a_time": 1,
+   "f_cpu_hz": 379970000.0,
+   "flows": 26,
+   "flows_between_pes": 16,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 450531005.859375,
+   "model": "APP-FFT",
+   "seconds": [
+    0.4557585719740018,
+    0.45019393402617425,
+    0.45076928997877985,
+    0.45541970001067966,
+    0.45245610701385885
+   ],
+   "seconds_median": 0.45245610701385885,
+   "steps": "1-6",
+   "tasks": 26
+  },
+  "APP-FILTERBANK": {
+   "at_a_time": 1,
+   "f_cpu_hz": 477898000.0,
+   "flows": 59,
+   "flows_between_pes": 22,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 534286499.0234375,
+   "model": "APP-FILTERBANK",
+   "seconds": [
+    0.30635679606348276,
+    0.302836703020148,
+    0.3026227079099044,
+    0.3115388420410454,
+    0.3013992210617289
+   ],
+   "seconds_median": 0.302836703020148,
+   "steps": "1-6",
+   "tasks": 53
+  },
+  "APP-FIR": {
+   "at_a_time": 1,
+   "f_cpu_hz": 424358000.0,
+   "flows": 131,
+   "flows_between_pes": 15,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 424358367.9199219,
+   "model": "APP-FIR",
+   "seconds": [
+    0.6002658719662577,
+    0.5685228639049456,
+    0.5853015780448914,
+    0.5828131859889254,
+    0.5830217329785228
+   ],
+   "seconds_median": 0.5830217329785228,
+   "steps": "1-6",
+   "tasks": 132
+  },
+  "APP-FIRBANK": {
+   "at_a_time": 1,
+   "f_cpu_hz": 583896000.0,
+   "flows": 350,
+   "flows_between_pes": 26,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 583896636.9628906,
+   "model": "APP-FIRBANK",
+   "seconds": [
+    2.0925181499915197,
+    2.0854876030934975,
+    2.109279046067968,
+    2.1777214179746807,
+    2.162083436967805
+   ],
+   "seconds_median": 2.109279046067968,
+   "steps": "1-6",
+   "tasks": 340
+  },
+  "APP-FMRADIO": {
+   "at_a_time": 1,
+   "f_cpu_hz": 509308000.0,
+   "flows": 85,
+   "flows_between_pes": 34,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 706420898.4375,
+   "model": "APP-FMRADIO",
+   "seconds": [
+    245.3743789109867,
+    243.2546459219884,
+    247.42465669999365,
+    244.8166177449748,
+    234.88593676500022
+   ],
+   "seconds_median": 244.8166177449748,
+   "steps": "1-6",
+   "tasks": 67
+  },
+  "APP-MATMULT": {
+   "at_a_time": 1,
+   "f_cpu_hz": 379974000.0,
+   "flows": 23,
+   "flows_between_pes": 16,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 418064117.4316406,
+   "model": "APP-MATMULT",
+   "seconds": [
+    0.21523039205931127,
+    0.21031199803110212,
+    0.20662086305674165,
+    0.19497147400397807,
+    0.19678358698729426
+   ],
+   "seconds_median": 0.20662086305674165,
+   "steps": "1-6",
+   "tasks": 23
+  },
+  "APP-PERFTEST": {
+   "at_a_time": 1,
+   "f_cpu_hz": 379918000.0,
+   "flows": 18,
+   "flows_between_pes": 18,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 448638916.015625,
+   "model": "APP-PERFTEST",
+   "seconds": [
+    1.4534870110219344,
+    1.457331447978504,
+    1.4514297529822215,
+    1.461169600021094,
+    1.4251874249894172
+   ],
+   "seconds_median": 1.4534870110219344,
+   "steps": "1-6",
+   "tasks": 16
+  },
+  "APP-SERPENT": {
+   "at_a_time": 1,
+   "f_cpu_hz": 598523333.3333334,
+   "flows": 266,
+   "flows_between_pes": 15,
+   "map_matches_stored": true,
+   "mapping_costs": "csv",
+   "minimum_hz": 608844757.0800781,
+   "model": "APP-SERPENT",
+   "seconds": [
+    1.3023846569703892,
+    1.2994462079368532,
+    1.310880762990564,
+    1.3037646600278094,
+    1.3122734079370275
+   ],
+   "seconds_median": 1.3037646600278094,
+   "steps": "1-6",
+   "tasks": 234
+  },
+  "APP-SYN": {
+   "at_a_time": 1,
+   "f_cpu_hz": 434900000.0,
+   "flows": 11,
+   "flows_between_pes": 5,
+   "map_matches_stored": false,
+   "mapping_costs": "graph",
+   "minimum_hz": 449150085.44921875,
+   "model": "E",
+   "seconds": [
+    0.08031012199353427,
+    0.07882235303986818,
+    0.07797524193301797,
+    0.07840050896629691,
+    0.07771165994927287
+   ],
+   "seconds_median": 0.07840050896629691,
+   "steps": "1-6",
+   "tasks": 10
+  },
+  "APP-SYN-W": {
+   "at_a_time": 1,
+   "f_cpu_hz": 220528000.0,
+   "flows": 11,
+   "flows_between_pes": 5,
+   "map_matches_stored": true,
+   "mapping_costs": null,
+   "minimum_hz": 234779357.91015625,
+   "model": "WCET-E",
+   "seconds": [
+    0.05709702894091606,
+    0.05694358597975224,
+    0.06345025298651308,
+    0.054985502967610955,
+    0.05512728192843497
+   ],
+   "seconds_median": 0.05694358597975224,
+   "steps": "3-6",
+   "tasks": 10
+  }
+ },
+ "cpu": "Intel(R) Xeon(R) CPU E5-1650 v2 @ 3.50GHz",
+ "python": "3.12.13",
+ "repeats": 5
+}

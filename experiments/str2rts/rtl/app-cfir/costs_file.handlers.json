@@ -1,0 +1,21 @@
+{
+ "_doc": "handlers of one packet event and the handler cycles in t(v) of each task (rttools.wcet, terms send_isr and receive_isr) of the image of the costs file next to this file",
+ "image": {
+  "file": "image.elf",
+  "kind": "elf",
+  "sha256": "eff13719bae292f7c5db58cf64cb08e9d8964d0de8717f010520c2abdb5714bc"
+ },
+ "inject": 622,
+ "receive": 2438,
+ "tasks": {
+  "T001": {
+   "isr": 622
+  },
+  "T002": {
+   "isr": 3060
+  },
+  "T003": {
+   "isr": 2438
+  }
+ }
+}

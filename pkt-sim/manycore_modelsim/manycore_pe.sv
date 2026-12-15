@@ -66,7 +66,30 @@ module manycore_pe #(parameter
   endfunction
 
   int print_file = $fopen(log_filename());
-  
+
+  // Start offset of this PE (simulation option, default 0): with
+  // +PE_START_<k>=<cycles> on the vsim command line (k = node index of the
+  // PE, y * NOC_DIM_X + x), the CPU and the peripherals of this PE leave
+  // reset that many cycles after the reset of the platform, so the boot
+  // code starts the tick timer (TIMER1, hal.c) that many cycles later than
+  // on a PE without the option: a skew between the ticks of the PEs
+  // (experiments/stress). The router, the DDMA, the memories, the registers
+  // of this file and the release generator keep the reset of the platform
+  // (the release requests stay on the time of the platform). Without the
+  // option pe_reset equals reset in every cycle.
+  longint pe_start = 0;
+  longint pe_cycle = 0;             // rising edges of clock before the current one
+  logic pe_reset;
+  initial begin
+    if (!$value$plusargs($sformatf("PE_START_%0d=%%d", (ADDRESS & 'hFF) * NOC_DIM_X + ((ADDRESS >> 8) & 'hFF)), pe_start))
+      pe_start = 0;
+    if (pe_start != 0)
+      $display("PE-START %0d-%0d: CPU and peripherals leave reset %0d cycles after the platform", addr_x(), addr_y(), pe_start);
+  end
+  always @(posedge clock) pe_cycle <= pe_cycle + 1;
+  // the reset of the platform falls between the rising edges 1 and 2 (manycore_top.sv)
+  assign pe_reset = reset | (pe_start != 0 && pe_cycle < pe_start + 2);
+
   // =========================================================
   //                    INTERFACES
   // =========================================================
@@ -78,8 +101,8 @@ module manycore_pe #(parameter
   interface_memory #(MEMORY_WIDTH) mem_if_mmio(clock, reset); // mem and mmio
   interface_memory #(MEMORY_WIDTH) mem_if_boot(clock, reset); // boot rom
 
-  interface_peripherals #(MEMORY_WIDTH) perif_if(clock, reset);
-  interface_core_rv32e  #(MEMORY_WIDTH) cpu_if(clock, reset); // cpu to mmio
+  interface_peripherals #(MEMORY_WIDTH) perif_if(clock, pe_reset);
+  interface_core_rv32e  #(MEMORY_WIDTH) cpu_if(clock, pe_reset); // cpu to mmio
   interface_tcd    #(MEMORY_WIDTH) tcd_if(clock, reset);
   
 
@@ -119,7 +142,7 @@ module manycore_pe #(parameter
   );
 
   core_rv32e #(MEMORY_WIDTH) cpu_mod (
-    .clock(clock), .reset(reset),
+    .clock(clock), .reset(pe_reset),
     .cpu_if(cpu_if.CPU)
   );
 

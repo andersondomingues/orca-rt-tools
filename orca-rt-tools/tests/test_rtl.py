@@ -1,5 +1,5 @@
-"""Runs the RTL tests in pkt-sim/tests/rtl with open-source simulators
-(Verilator, GHDL, Icarus). Each testbench prints "PASS <name>"."""
+"""Runs the RTL tests in pkt-sim/tests/rtl: the SystemVerilog test benches with Verilator and the
+VHDL test benches with Questa or GHDL (TB_SIM of run.sh). Each testbench prints "PASS <name>"."""
 import os
 import shutil
 import subprocess
@@ -13,22 +13,25 @@ RTL = os.path.join(REPO_ROOT, "pkt-sim", "tests", "rtl")
 TESTS = {
     "tb_ddma_send": "verilator",     # DDMA send handshake under backpressure, send with concurrent reception
     "tb_ddma_recv": "verilator",     # DDMA reception timing and destination check
-    "tb_hermes_local": "ghdl",       # Hermes LOCAL to LOCAL route and zero-load latency
+    "tb_hermes_local": "vhdl",       # Hermes LOCAL to LOCAL route and zero-load latency
     "tb_tcd": "verilator",           # TCD hyperperiod counter
     "tb_manycore_pe": "verilator",   # PE address labels, register read, reset of the counters, ITER marker
     "tb_release": "verilator",       # release generator in cycles, clock half period in fs
-    "tb_cpu_cycles": "ghdl",         # cycles per instruction (bound of the instrumentation writes)
+    "tb_cpu_cycles": "vhdl",         # cycles per instruction (bound of the instrumentation writes)
     "tb_release_mask": "verilator",  # release generator on the PEs of RELEASE_MASK (4x4 and 2x2)
     "tb_release_mask_4x5": "verilator",  # the same on the 4x5 mesh of experiments/multiapp
-    "tb_cpu_irq": "ghdl",            # _isr and _interrupt_set: nested interrupts, resume by yield(), _di
-    "tb_timer1_ocr": "ghdl",         # compare interrupt of TIMER1 16 OCR cycles after the tick (lib/noc_tt.c)
+    "tb_cpu_irq": "vhdl",            # _isr and _interrupt_set: nested interrupts, resume by yield(), _di
+    "tb_timer1_ocr": "vhdl",         # compare interrupt of TIMER1 16 OCR cycles after the tick (lib/noc_tt.c)
 }
 
 
 @pytest.mark.parametrize("name", sorted(TESTS))
 def test_rtl(name, tmp_path):
     tool = TESTS[name]
-    if shutil.which(tool) is None:
+    if tool == "vhdl":
+        if shutil.which("vsim") is None and shutil.which("ghdl") is None:
+            pytest.skip("vsim e ghdl ausentes")
+    elif shutil.which(tool) is None:
         pytest.skip(tool + " ausente")
     r = subprocess.run(["sh", os.path.join(RTL, "run.sh"), name],
                        env={**os.environ, "OUT": str(tmp_path)},
@@ -55,9 +58,10 @@ def test_rtl(name, tmp_path):
         for m in (0, 2, 3):
             assert f"PASS tb_cpu_irq GUARD MODE={m}" in r.stdout, out[-4000:]
     if name == "tb_timer1_ocr":
-        # steps 1, 5 and 15 of a tick of 16 steps, and step 0
-        assert r.stdout.count("PASS tb_timer1_ocr") == 4, out[-4000:]
-        for o in (1, 5, 15):
+        # steps 1, 5 and 15 of a tick of 16 steps, step 0, and step 66000 of a tick of 70001 steps
+        # (TIMER1, its CTC and its OCR hold 32 bits)
+        assert r.stdout.count("PASS tb_timer1_ocr") == 5, out[-4000:]
+        for o in (1, 5, 15, 66000):
             assert f"{16 * o} cycles after the tick" in r.stdout, out[-4000:]
     if name == "tb_manycore_pe":
         # the printed iteration markers have the format of the trace parser

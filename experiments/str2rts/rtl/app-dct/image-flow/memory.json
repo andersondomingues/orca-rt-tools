@@ -1,0 +1,78 @@
+{
+ "heap": 49648,
+ "usable": 49632,
+ "in_flight": 2,
+ "per_pe": {
+  "0": {
+   "bytes": 4996,
+   "tasks": 4464,
+   "out_packets": 532,
+   "in_packets": 0
+  },
+  "1": {
+   "bytes": 5556,
+   "tasks": 4464,
+   "out_packets": 28,
+   "in_packets": 1064
+  },
+  "2": {
+   "bytes": 15028,
+   "tasks": 11268,
+   "out_packets": 2640,
+   "in_packets": 1120
+  },
+  "3": {
+   "bytes": 6060,
+   "tasks": 4464,
+   "out_packets": 532,
+   "in_packets": 1064
+  }
+ },
+ "divisors": [
+  {
+   "divisor": 1,
+   "worst_pe": 2,
+   "bytes": 15028,
+   "heap": 49648,
+   "margin": 34604,
+   "fits": true,
+   "largest_payload": 1024
+  },
+  {
+   "divisor": 2,
+   "worst_pe": 2,
+   "bytes": 13228,
+   "heap": 49648,
+   "margin": 36404,
+   "fits": true,
+   "largest_payload": 512
+  },
+  {
+   "divisor": 4,
+   "worst_pe": 2,
+   "bytes": 12332,
+   "heap": 49648,
+   "margin": 37300,
+   "fits": true,
+   "largest_payload": 256
+  },
+  {
+   "divisor": 8,
+   "worst_pe": 2,
+   "bytes": 11884,
+   "heap": 49648,
+   "margin": 37748,
+   "fits": true,
+   "largest_payload": 128
+  },
+  {
+   "divisor": 16,
+   "worst_pe": 2,
+   "bytes": 11652,
+   "heap": 49648,
+   "margin": 37980,
+   "fits": true,
+   "largest_payload": 64
+  }
+ ]
+}

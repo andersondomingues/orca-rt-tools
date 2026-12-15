@@ -1,6 +1,6 @@
-"""Header wait at one Hermes router with GHDL (tb_cont.vhd).
+"""Header wait at one Hermes router (tb_cont.vhd), simulated with Questa or GHDL.
 
-    python3 contention.py <out_dir> [--ghdl ghdl] [--random 2500] [--seed 1]
+    python3 contention.py <out_dir> [--sim auto|questa|ghdl] [--random 2500] [--seed 1]
         [--jobs N] [--reference reference_contention.json]
 
 Cases: every nonempty subset of the five packets of tb_cont.vhd with the
@@ -21,14 +21,14 @@ flit arrives with an error, if a wait exceeds S (n - 1) with S the service
 time of one header, or if metrics.json differs from --reference.
 """
 import argparse
-import concurrent.futures
 import csv
 import json
 import os
 import random
 import re
-import subprocess
 import sys
+
+import simulators
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HERMES = os.path.normpath(os.path.join(HERE, "..", "..", "pkt-sim", "hw", "router", "hermes"))
@@ -51,25 +51,13 @@ def cases(n_random, seed):
     return out
 
 
-def build(ghdl, work):
-    flags = ["--workdir=" + work, "-fsynopsys", "-fexplicit"]
-    os.makedirs(work, exist_ok=True)
-    for f in SOURCES:
-        subprocess.run([ghdl, "-a"] + flags + [os.path.join(HERMES, f + ".vhd")], check=True,
-                       capture_output=True, text=True)
-    subprocess.run([ghdl, "-a"] + flags + [os.path.join(HERE, "tb_cont.vhd")], check=True)
-    subprocess.run([ghdl, "-e"] + flags + ["tb_cont"], check=True, cwd=work)
-    return flags
-
-
-def simulate(ghdl, flags, work, case):
+def generics(case):
     p, en, offs = case
-    g = ["-gP=%d" % p, "-gEN=%d" % en] + ["-gO%d=%d" % (k, o) for k, o in enumerate(offs)]
-    r = subprocess.run([ghdl, "-r"] + flags + ["tb_cont"] + g + ["--ieee-asserts=disable", "--stop-time=100us"],
-                       capture_output=True, text=True, cwd=work)
-    text = r.stdout + r.stderr
-    res = [[int(x) for x in m.groups()] for m in LINE.finditer(text)]
-    return res, "CONT timeout" in text
+    return ["-gP=%d" % p, "-gEN=%d" % en] + ["-gO%d=%d" % (k, o) for k, o in enumerate(offs)]
+
+
+def parse(text):
+    return [[int(x) for x in m.groups()] for m in LINE.finditer(text)], "CONT timeout" in text
 
 
 def flatten(d, prefix=""):
@@ -85,19 +73,25 @@ def flatten(d, prefix=""):
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("out")
-    a.add_argument("--ghdl", default="ghdl")
+    a.add_argument("--sim", choices=("auto", "questa", "ghdl"), default="auto",
+                   help="simulator (auto: Questa when vsim is on the PATH, otherwise GHDL)")
+    a.add_argument("--ghdl", default="ghdl", help="GHDL executable, with --sim ghdl")
     a.add_argument("--random", type=int, default=2500, help="number of random cases (default 2500)")
     a.add_argument("--seed", type=int, default=1)
-    a.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    a.add_argument("--jobs", type=int, default=0,
+                   help="simulations at once (default: 4 vsim processes with Questa, one per CPU with GHDL)")
     a.add_argument("--reference", default=None, help="reference_contention.json")
     args = a.parse_args(argv)
 
     out = os.path.abspath(args.out)
     work = os.path.join(out, "work")
-    flags = build(args.ghdl, work)
+    sim = simulators.choose(args.sim)
+    simulators.build(sim, work, [os.path.join(HERMES, f + ".vhd") for f in SOURCES],
+                     os.path.join(HERE, "tb_cont.vhd"), args.ghdl)
     todo = cases(args.random, args.seed)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        results = list(ex.map(lambda c: simulate(args.ghdl, flags, work, c), todo))
+    texts = simulators.run(sim, work, "tb_cont", [generics(c) for c in todo], 100,
+                           args.jobs or simulators.default_jobs(sim), args.ghdl)
+    results = [parse(t) for t in texts]
 
     problems = []
     worst, samples = {}, {}
@@ -144,8 +138,7 @@ def main(argv=None):
     with open(os.path.join(out, "metrics.json"), "w") as f:
         json.dump(metrics, f, indent=1)
 
-    ghdl_version = subprocess.run([args.ghdl, "--version"], capture_output=True, text=True).stdout.split("\n")[0]
-    lines = [f"Hermes header wait at router 4 of a 3x3 mesh: {ghdl_version.split(' (')[0]}, "
+    lines = [f"Hermes header wait at router 4 of a 3x3 mesh: {simulators.version(sim, args.ghdl)}, "
              f"{len(todo)} runs (seed {args.seed}), p in {{{', '.join(map(str, PS))}}}",
              f"packets {npk}, flits with error {nbad}, runs that lost a packet or timed out {ntimeout}",
              "wait = latency - L0, L0 = 6(m+1) + p + 1; n = headers that cross router 4 in the run",

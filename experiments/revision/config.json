@@ -1,0 +1,64 @@
+{
+ "_doc": "experiments/revision: analysis-only results over every application of the paper (rttools/paper/revision.py; the module docstring states the rules). Paths relative to this file. str2rts: the STR2RTS applications (config of ../str2rts, apps/str2rts) with the model of their runs at the clock of the flow of their image: costs and handlers files, the stored flow of the image (static.json, flow_image) and the job table of the stored run (the fraction of each source task under event-triggered injection) under ../str2rts/rtl/<app>/. ablation: the variants of each application (settings of rttools.paper.revision.SETTINGS; event_triggered: the variant and the fraction of F(u) at which a packet is released at the earliest, null for the start of the phase; run_fraction: also the fraction of the stored run). deadline: applications of ../tt/config.json and the end-to-end deadlines D (ms) of each sweep, from n(v_last) T to (n(v_last) + 1) T in steps of T / 10, with the points that ../ablation/reference.json stores; max_doublings: doublings of the first frequency in a search without a feasible frequency (the default of the search is 32, whose attempts do not fit in memory). timing: tt_apps (paper name: application of ../tt/config.json; steps 1-6 unless listed in steps: the general phase model of CAR-FULL takes the mapping file, as ../tt, and WCET-E keeps the mapping and the creation order of application E, which the clustering of its own costs does not return), the STR2RTS applications and the engine-control workloads (seeds of ../automotive/config.json), median of `repeats` runs.",
+ "f0_hz": 500000000,
+ "str2rts": {
+  "config": "../str2rts/config.json",
+  "apps": "../../apps",
+  "arch": "../../arch",
+  "rtl": "../str2rts/rtl",
+  "costs": "costs_file.json",
+  "stored": "static.json",
+  "jobs": "image-flow/tt_jobs.csv"
+ },
+ "ablation": {
+  "settings": [
+   "flow",
+   "no_wh",
+   "no_wni",
+   "no_handlers",
+   "links_only",
+   "schedule_windows",
+   "no_wni_schedule_windows",
+   "no_wh_schedule_windows"
+  ],
+  "event_triggered": {
+   "event_triggered": null,
+   "event_triggered_b100": 1.0
+  },
+  "run_fraction": true
+ },
+ "deadline": {
+  "include": "../tt/config.json",
+  "stored": "../ablation/reference.json",
+  "max_doublings": 8,
+  "apps": {
+   "E": {
+    "paper_name": "APP-SYN",
+    "deadlines_ms": ["1.5", "1.55", "1.6", "1.65", "1.7", "1.73", "1.75", "1.8", "1.85", "1.9", "1.95", "2"]
+   },
+   "CAR-V": {
+    "paper_name": "APP-CAR-V",
+    "deadlines_ms": ["2", "2.05", "2.1", "2.15", "2.2", "2.25", "2.3", "2.35", "2.4", "2.45", "2.5"]
+   }
+  }
+ },
+ "timing": {
+  "repeats": 5,
+  "tt": "../tt/config.json",
+  "tt_apps": {
+   "APP-SYN": "E",
+   "APP-SYN-W": "WCET-E",
+   "APP-CAR-V": "CAR-V",
+   "APP-CAR": "CAR-FULL"
+  },
+  "steps": {
+   "WCET-E": "3-6",
+   "CAR-FULL": "3-6"
+  },
+  "workloads": {
+   "paper_name": "APP-ENG",
+   "config": "../automotive/config.json",
+   "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  }
+ }
+}

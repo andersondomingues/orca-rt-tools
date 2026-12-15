@@ -359,7 +359,21 @@ noc_packet_t* ucx_noc_receive()
     return NULL;
   }
 
-  return ucx_queue_dequeue(pktdrv_tqueue[task_id]);
+  // Critical section around the queue of the task, in every image. The receive handler
+  // (irq3_handler) enqueues a packet of this task when its reception ends, and both the enqueue
+  // and the dequeue change the element count of the queue. With interrupts enabled here, a
+  // packet that ends its reception between the load and the store of the count in the dequeue
+  // loses its increment, and ucx_noc_probe() later reports an empty queue with packets in it
+  // (APP-AUDIOBEAM of STR2RTS: the join of 15 inputs skipped a phase after 13 iterations). The
+  // images up to tag r11-rc9 dequeue with interrupts enabled; the section was the build option
+  // NOC_QUEUE_DI=1 (-DUCX_NOC_QUEUE_DI) of the first STR2RTS runs, with this same code.
+  // _interrupt_set returns the previous state, so a caller that runs with interrupts disabled
+  // keeps them disabled. The section is one of the sections with interrupts disabled of the
+  // static analysis (orca-rt-tools/rttools/wcet/ucx.py, sections).
+  int32_t state = _di();
+  noc_packet_t *pkt = ucx_queue_dequeue(pktdrv_tqueue[task_id]);
+  _interrupt_set(state);
+  return pkt;
 }
 
 /**
@@ -463,7 +477,11 @@ uint32_t ucx_noc_send(uint16_t target_cpu, uint16_t target_port,
     int32_t res = pktdrv_put_latest(pktdrv_tqueue[target_task], pkt);
     _ei();
 #else
+    // critical section around the queue of the target task, as in ucx_noc_receive(): a packet
+    // of that task from another PE can end its reception during this enqueue
+    int32_t state = _di();
     int32_t res = ucx_queue_enqueue(pktdrv_tqueue[target_task], pkt);
+    _interrupt_set(state);
 #endif
     if (res == 0) {
 #ifndef UCX_NO_INSTRUMENTATION

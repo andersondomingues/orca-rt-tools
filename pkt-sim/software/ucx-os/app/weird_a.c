@@ -131,6 +131,54 @@ void sleep_forever()
 #define SEND_REMOTE(cpu, port, pkt, tag, at) ucx_noc_send(cpu, port, pkt, tag)
 #endif
 
+// Execution times that vary between jobs (built with -DUCX_EXEC_SEED=<seed>,
+// EXEC_SEED of experiments/exp23/simulate.sh; experiments/stress). Without
+// the macro every job of task v runs ucx_sleep(TASK_v_WORKLOAD), and the
+// image does not change. With it, job k of v runs ucx_sleep(n) with
+//   n = W - EXEC_PAY - ((W / 2) * (31 - L)) / 30,   W = TASK_v_WORKLOAD,
+// where the level L in 1..31 is the state of a 5-bit Galois LFSR of maximal
+// length that the task steps once per job: L = 31 gives the whole workload
+// and L = 1 half of it, and 31 consecutive jobs of a task take each level
+// once. The seed selects the feedback taps and the first state of each
+// task (EXEC_TAPS, EXEC_INIT; i = 0 for A to 9 for J), so the sequence
+// depends on the seed and on the task only. EXEC_PAY iterations of the
+// loop of ucx_sleep (10 cycles each: lw, addi, sw, bne) pay for the step
+// and the table read of the job (12 to 18 cycles in the loop of each task,
+// riscv64-elf-gcc 12.2.0), so no job runs longer than the job of the image
+// without the macro.
+#ifdef UCX_EXEC_SEED
+#define EXEC_LEVELS 31
+#define EXEC_PAY 2
+#define EXEC_N(W, L) ((W) - EXEC_PAY - (((W) / 2) * (EXEC_LEVELS - (L))) / (EXEC_LEVELS - 1))
+#define EXEC_ROW(W) { 0, \
+  EXEC_N(W, 1), EXEC_N(W, 2), EXEC_N(W, 3), EXEC_N(W, 4), EXEC_N(W, 5), EXEC_N(W, 6), EXEC_N(W, 7), EXEC_N(W, 8), \
+  EXEC_N(W, 9), EXEC_N(W, 10), EXEC_N(W, 11), EXEC_N(W, 12), EXEC_N(W, 13), EXEC_N(W, 14), EXEC_N(W, 15), EXEC_N(W, 16), \
+  EXEC_N(W, 17), EXEC_N(W, 18), EXEC_N(W, 19), EXEC_N(W, 20), EXEC_N(W, 21), EXEC_N(W, 22), EXEC_N(W, 23), EXEC_N(W, 24), \
+  EXEC_N(W, 25), EXEC_N(W, 26), EXEC_N(W, 27), EXEC_N(W, 28), EXEC_N(W, 29), EXEC_N(W, 30), EXEC_N(W, 31) }
+// taps of the six primitive polynomials of degree 5 (right-shift Galois form)
+#define EXEC_TAPS(i) \
+  (((UCX_EXEC_SEED) + (i)) % 6 == 0 ? 0x12 : ((UCX_EXEC_SEED) + (i)) % 6 == 1 ? 0x14 : \
+   ((UCX_EXEC_SEED) + (i)) % 6 == 2 ? 0x17 : ((UCX_EXEC_SEED) + (i)) % 6 == 3 ? 0x1B : \
+   ((UCX_EXEC_SEED) + (i)) % 6 == 4 ? 0x1D : 0x1E)
+#define EXEC_INIT(i) (1 + ((UCX_EXEC_SEED) * 7 + (i) * 11) % EXEC_LEVELS)
+#define EXEC_STEP(s, taps) (((s) >> 1) ^ (-((s) & 1u) & (taps)))
+#define EXEC_STATE(i) uint32_t ex = EXEC_INIT(i)
+#define WORK(i, name) ucx_sleep(exec_##name[ex = EXEC_STEP(ex, EXEC_TAPS(i))])
+static const uint16_t exec_A[EXEC_LEVELS + 1] = EXEC_ROW(TASK_A_WORKLOAD);
+static const uint16_t exec_B[EXEC_LEVELS + 1] = EXEC_ROW(TASK_B_WORKLOAD);
+static const uint16_t exec_C[EXEC_LEVELS + 1] = EXEC_ROW(TASK_C_WORKLOAD);
+static const uint16_t exec_D[EXEC_LEVELS + 1] = EXEC_ROW(TASK_D_WORKLOAD);
+static const uint16_t exec_E[EXEC_LEVELS + 1] = EXEC_ROW(TASK_E_WORKLOAD);
+static const uint16_t exec_F[EXEC_LEVELS + 1] = EXEC_ROW(TASK_F_WORKLOAD);
+static const uint16_t exec_G[EXEC_LEVELS + 1] = EXEC_ROW(TASK_G_WORKLOAD);
+static const uint16_t exec_H[EXEC_LEVELS + 1] = EXEC_ROW(TASK_H_WORKLOAD);
+static const uint16_t exec_I[EXEC_LEVELS + 1] = EXEC_ROW(TASK_I_WORKLOAD);
+static const uint16_t exec_J[EXEC_LEVELS + 1] = EXEC_ROW(TASK_J_WORKLOAD);
+#else
+#define EXEC_STATE(i)
+#define WORK(i, name) ucx_sleep(TASK_##name##_WORKLOAD)
+#endif
+
 // Iteration markers (include/device/cacc.h): each task writes
 // ITER_BEGIN(task, k) after it has the input of iteration k and
 // ITER_END(task, k) after its last send of iteration k. The packets carry
@@ -147,6 +195,7 @@ void task_a()
   noc_packet_t *pkt2 = create_pkt(COMM_AC_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(0);
   uint32_t k = 0;
 
   do {
@@ -161,7 +210,7 @@ void task_a()
     ITER_BEGIN('A', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_A_WORKLOAD); 
+    WORK(0, A); 
 
     // tprintf("A->B\n");
     ucx_noc_send(CPU_B, PORT_B, pkt1, COMM_AB_WORKLOAD);
@@ -183,6 +232,7 @@ void task_b()
   noc_packet_t *pkt = create_pkt(COMM_BD_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(1);
   uint32_t k = 0;
   
   do {
@@ -191,7 +241,7 @@ void task_b()
     ITER_BEGIN('B', ++k);
   
     // simulate processing
-    ucx_sleep(TASK_B_WORKLOAD);
+    WORK(1, B);
 
     // tprintf("B->D\n");
     ucx_noc_send(CPU_D, PORT_D, pkt, COMM_BD_WORKLOAD);
@@ -213,6 +263,7 @@ void task_c()
   printf("x\n");
 
   int it = ITERATIONS;
+  EXEC_STATE(2);
   uint32_t k = 0;
 
   do {
@@ -221,7 +272,7 @@ void task_c()
     ITER_BEGIN('C', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_C_WORKLOAD);
+    WORK(2, C);
 
     // tprintf("C->E\n");
     SEND_REMOTE(CPU_E, PORT_E, pkt, COMM_CE_WORKLOAD, TT_AT_C_E);
@@ -240,6 +291,7 @@ void task_d()
   noc_packet_t *pkt = create_pkt(COMM_DF_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(3);
   uint32_t k = 0;
 
   do {
@@ -248,7 +300,7 @@ void task_d()
     ITER_BEGIN('D', ++k);
     
     // simulate processing
-    ucx_sleep(TASK_D_WORKLOAD);
+    WORK(3, D);
 
     // tprintf("D->F\n");
     ucx_noc_send(CPU_F, PORT_F, pkt, COMM_DF_WORKLOAD);
@@ -268,6 +320,7 @@ void task_e()
   noc_packet_t *pkt2 = create_pkt(COMM_EH_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(4);
   uint32_t k = 0;
 
   do 
@@ -277,7 +330,7 @@ void task_e()
     ITER_BEGIN('E', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_E_WORKLOAD);
+    WORK(4, E);
 
     // tprintf("E->I\n");
     ucx_noc_send(CPU_I, PORT_I, pkt1, COMM_EI_WORKLOAD);
@@ -300,6 +353,7 @@ void task_f()
   noc_packet_t *pkt = create_pkt(COMM_FG_WORKLOAD);
   
   int it = ITERATIONS;
+  EXEC_STATE(5);
   uint32_t k = 0;
 
   do 
@@ -309,7 +363,7 @@ void task_f()
     ITER_BEGIN('F', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_F_WORKLOAD);
+    WORK(5, F);
 
     // tprintf("F->G\n");
     SEND_REMOTE(CPU_G, PORT_G, pkt, COMM_FG_WORKLOAD, TT_AT_F_G);
@@ -328,6 +382,7 @@ void task_g()
   noc_packet_t *pkt = create_pkt(COMM_GJ_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(6);
   uint32_t k = 0;
 
   do
@@ -337,7 +392,7 @@ void task_g()
     ITER_BEGIN('G', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_G_WORKLOAD);
+    WORK(6, G);
 
     // tprintf("G->J\n");
     ucx_noc_send(CPU_J, PORT_J, pkt, COMM_GJ_WORKLOAD);
@@ -356,6 +411,7 @@ void task_h()
   noc_packet_t *pkt = create_pkt(COMM_HJ_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(7);
   uint32_t k = 0;
 
   do
@@ -365,7 +421,7 @@ void task_h()
     ITER_BEGIN('H', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_H_WORKLOAD);
+    WORK(7, H);
 
     // tprintf("H->J\n");
     SEND_REMOTE(CPU_J, PORT_J, pkt, COMM_HJ_WORKLOAD, TT_AT_H_J);
@@ -385,6 +441,7 @@ void task_i()
   noc_packet_t *pkt = create_pkt(COMM_IJ_WORKLOAD);
 
   int it = ITERATIONS;
+  EXEC_STATE(8);
   uint32_t k = 0;
 
   do
@@ -394,7 +451,7 @@ void task_i()
     ITER_BEGIN('I', ++k);
 
     // simulate processing
-    ucx_sleep(TASK_I_WORKLOAD);
+    WORK(8, I);
 
     // tprintf("I->J\n");
     SEND_REMOTE(CPU_J, PORT_J, pkt, COMM_IJ_WORKLOAD, TT_AT_I_J);
@@ -451,6 +508,7 @@ void task_j()
   uint32_t done = 0;
 
   int it = ITERATIONS;
+  EXEC_STATE(9);
 
   do
   {
@@ -469,7 +527,7 @@ void task_j()
     // simulate processing; J marks each iteration it runs, also the
     // second one of a run that serves two
     ITER_BEGIN('J', done + 1);
-    ucx_sleep(TASK_J_WORKLOAD);
+    WORK(9, J);
     done++;
     ITER_END('J', done);
 

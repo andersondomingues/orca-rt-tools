@@ -1,0 +1,24 @@
+repo_commit=6c95cc3f955d1f8bad8d2952f27b3388155f164e
+repo_state=dirty
+repo_tag=none
+src_sha256=011c32bfa64d399dacd72cfde792a2994060668f8c69b3509eb7ae6186d7bbb0
+sim_ns=20000000 monitor=1
+app=weird_a mesh=2x2 generics=-gCLOCK_HALF_PERIOD_FS=1101438 -gRELEASE_CYCLES=226976 -gWARMUP_CYCLES=1361856 -gRELEASE_MASK=15
+vsim_opts=+PE_START_1=3333 +PE_START_2=10000 +PE_START_3=6667
+vsim=Questa Sim-64 vsim 2025.3 Simulator 2025.09 Sep 15 2025
+gcc=riscv64-elf-gcc (Arch Linux Repositories) 12.2.0
+date=2026-12-07T11:30:05Z
+f_clk_hz=453952000
+f_tick_hz=2000
+clock_half_period_fs=1101438
+clock_hz_exact=453952015.456
+release_cycles=226976
+warmup_cycles=1361856
+tt_table=weird_a_tt_skew10000.h tt_table_sha256=1ef99fc6dafe7e6b49f9e7be3465c4d5e60e96d8b5e1d322866a507ffd54ab3b
+skew_bound_cycles=10000
+isr=no_nesting
+crt0=guard_readback
+injection=tt
+costs=max_csv_static costs_file=weird_a.json costs_sha256=79a7b27c8da8c9e8c330376c34789188a4a842bba7f93bf55c37d81ab048b2c1
+release=tick
+deadline=tick

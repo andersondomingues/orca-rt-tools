@@ -1,8 +1,8 @@
-"""Event-triggered bound of rttools/modules/routing/wctt.py against GHDL
-(tb_poll.vhd): packets of four sources compete for the LOCAL output of
+"""Event-triggered bound of rttools/modules/routing/wctt.py against the RTL of the router
+(tb_poll.vhd, simulated with Questa or GHDL): packets of four sources compete for the LOCAL output of
 router 4 of a 3x3 mesh.
 
-    python3 polling.py <out_dir> [--ghdl ghdl] [--random 600] [--seed 1]
+    python3 polling.py <out_dir> [--sim auto|questa|ghdl] [--random 600] [--seed 1]
         [--jobs N] [--reference reference_polling.json]
 
 Cases: --random cases with a random number of packets per source (0 to 6,
@@ -19,14 +19,14 @@ flit arrives with an error, if a latency exceeds the bound of the polling
 rule, or if metrics.json differs from --reference.
 """
 import argparse
-import concurrent.futures
 import csv
 import json
 import os
 import random
 import re
-import subprocess
 import sys
+
+import simulators
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(HERE, "..", "..", "orca-rt-tools")))
@@ -83,42 +83,37 @@ def bounds(p, ns, arbitration):
     return wctt.wctt(packets, wait="bound", ni="off", arbitration=arbitration)
 
 
-def build(ghdl, work):
-    flags = ["--workdir=" + work, "-fsynopsys", "-fexplicit"]
-    os.makedirs(work, exist_ok=True)
-    for f in SOURCES:
-        subprocess.run([ghdl, "-a"] + flags + [os.path.join(HERMES, f + ".vhd")], check=True,
-                       capture_output=True, text=True)
-    subprocess.run([ghdl, "-a"] + flags + [os.path.join(HERE, "tb_poll.vhd")], check=True)
-    subprocess.run([ghdl, "-e"] + flags + ["tb_poll"], check=True, cwd=work)
-    return flags
-
-
-def simulate(ghdl, flags, work, case):
+def generics(case):
     p, ns, offs = case
-    g = ["-gP=%d" % p] + ["-gN%d=%d" % (k, n) for k, n in enumerate(ns)] + \
+    return ["-gP=%d" % p] + ["-gN%d=%d" % (k, n) for k, n in enumerate(ns)] + \
         ["-gO%d=%d" % (k, o) for k, o in enumerate(offs)]
-    r = subprocess.run([ghdl, "-r"] + flags + ["tb_poll"] + g + ["--ieee-asserts=disable", "--stop-time=200us"],
-                       capture_output=True, text=True, cwd=work)
-    text = r.stdout + r.stderr
+
+
+def parse(text):
     return [[int(x) for x in m.groups()] for m in LINE.finditer(text)], "POLL timeout" in text
 
 
 def main(argv=None):
     a = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     a.add_argument("out")
-    a.add_argument("--ghdl", default="ghdl")
+    a.add_argument("--sim", choices=("auto", "questa", "ghdl"), default="auto",
+                   help="simulator (auto: Questa when vsim is on the PATH, otherwise GHDL)")
+    a.add_argument("--ghdl", default="ghdl", help="GHDL executable, with --sim ghdl")
     a.add_argument("--random", type=int, default=600)
     a.add_argument("--seed", type=int, default=1)
-    a.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    a.add_argument("--jobs", type=int, default=0,
+                   help="simulations at once (default: 4 vsim processes with Questa, one per CPU with GHDL)")
     a.add_argument("--reference", default=None)
     args = a.parse_args(argv)
     out = os.path.abspath(args.out)
     work = os.path.join(out, "work")
-    flags = build(args.ghdl, work)
+    sim = simulators.choose(args.sim)
+    simulators.build(sim, work, [os.path.join(HERMES, f + ".vhd") for f in SOURCES],
+                     os.path.join(HERE, "tb_poll.vhd"), args.ghdl)
     todo = cases(args.random, args.seed)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as ex:
-        results = list(ex.map(lambda c: simulate(args.ghdl, flags, work, c), todo))
+    texts = simulators.run(sim, work, "tb_poll", [generics(c) for c in todo], 200,
+                           args.jobs or simulators.default_jobs(sim), args.ghdl)
+    results = [parse(t) for t in texts]
 
     problems = []
     npk = nbad = ntimeout = above_rr = above_poll = overtaken = 0

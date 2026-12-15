@@ -1,5 +1,5 @@
 """Static WCET of the bodies of rttools.ucxgen --bodies against the cycles of
-the HF-RISC RTL (GHDL, pkt-sim/tests/rtl/tb_cpu_trace.vhd on
+the HF-RISC RTL (Questa or GHDL, pkt-sim/tests/rtl/tb_cpu_trace.vhd on
 wcet_bodies.hex): every measured call takes at most the WCET of its
 wrapper, and the largest call takes at least 95 % of it."""
 import os
@@ -29,8 +29,8 @@ def test_stored_trace():
 
 
 def test_ghdl_trace(tmp_path):
-    if shutil.which("ghdl") is None:
-        pytest.skip("ghdl ausente")
+    if shutil.which("vsim") is None and shutil.which("ghdl") is None:
+        pytest.skip("vsim e ghdl ausentes")
     r = subprocess.run(["sh", os.path.join(RTL, "run.sh"), "tb_cpu_trace"],
                        env={**os.environ, "OUT": str(tmp_path)}, capture_output=True, text=True, timeout=1200)
     assert r.returncode == 0, (r.stdout + r.stderr)[-3000:]

@@ -1,5 +1,7 @@
 #!/bin/sh
-# RTL tests with open-source simulators (Verilator, GHDL, Icarus).
+# RTL tests. The SystemVerilog test benches run with Verilator. The VHDL test benches (Hermes
+# router, HF-RISC core, TIMER1) run with Questa or GHDL: TB_SIM=questa (vlib, vcom and vsim on
+# the PATH) or TB_SIM=ghdl; default: questa when vsim is on the PATH, otherwise ghdl.
 # Usage: pkt-sim/tests/rtl/run.sh [test...]
 # Each test prints "PASS <name>" when it passes.
 set -e
@@ -19,8 +21,26 @@ vl() { # vl <top> <arquivos...>
 	"$OUT/obj_$top/V$top" +verilator+rand+reset+2 +verilator+seed+7
 }
 
+TB_SIM=${TB_SIM:-$(command -v vsim > /dev/null 2>&1 && echo questa || echo ghdl)}
+HERMES_SRC=$(for f in Hermes_package Hermes_buffer Hermes_switchcontrol Hermes_crossbar RouterCC TopNOC; do printf '%s ' "$HW/router/hermes/$f.vhd"; done)
+CPU_SRC=$(for f in bshifter alu reg_bank control int_control datapath cpu; do printf '%s ' "$HW/cpu/core_rv32e/$f.vhd"; done)
+
+questa_vhdl() { # questa_vhdl <name> <test bench> <run time> <sources> <generics...>: the lines that the test bench prints
+	w=$1; tb=$2; time=$3; srcs=$4; shift 4
+	W="$OUT/questa_$w"
+	mkdir -p "$W"
+	(cd "$W" && { [ -d work ] || vlib work > /dev/null; } \
+		&& vcom -quiet -93 -explicit -work work $srcs "$T/$tb.vhd" \
+		&& vsim -c -quiet -nolog "work.$tb" "$@" \
+			-do "set NumericStdNoWarnings 1; set StdArithNoWarnings 1; run $time; quit -f" 2>&1) \
+		| sed -e 's/^# \*\* Note: //' -e 's/^# //'
+}
+
 ghdl_hermes() { # ghdl_hermes <nome> <generics...>
 	name=$1; shift
+	if [ "$TB_SIM" = questa ]; then
+		questa_vhdl hermes tb_hermes_local "700 ns" "$HERMES_SRC" "$@" | grep -E "PASS|FAIL|wrong" || true; return
+	fi
 	W="$OUT/ghdl_hermes"
 	mkdir -p "$W"
 	for f in Hermes_package Hermes_buffer Hermes_switchcontrol Hermes_crossbar RouterCC TopNOC; do
@@ -32,7 +52,18 @@ ghdl_hermes() { # ghdl_hermes <nome> <generics...>
 		| grep -E "PASS|FAIL|wrong" | sed 's/.*(report note): //' || true
 }
 
+questa_timer() { # questa_timer <test bench> <generics...>: the report lines of the test bench
+	tb=$1; shift
+	W="$OUT/questa_$tb"
+	mkdir -p "$W"
+	(cd "$W" && { [ -d work ] || vlib work > /dev/null; } \
+		&& vcom -quiet -93 -explicit -work work "$HW/peripherals/peripherals_minimal.vhd" "$T/$tb.vhd" \
+		&& vsim -c -quiet "work.$tb" "$@" -do "run -all; quit -f" 2>&1) \
+		| sed -n 's/^# \*\* Note: //p' | grep -E "TICK|OCR|PASS|FAIL" || true
+}
+
 ghdl_timer1() { # ghdl_timer1 <CTC> <expected tick in cycles>
+	if [ "$TB_SIM" = questa ]; then questa_timer tb_timer1 -gCTC="$1" -gEXPECT="$2"; return; fi
 	W="$OUT/ghdl_timer1"
 	mkdir -p "$W"
 	ghdl -a --workdir="$W" -fsynopsys -fexplicit "$HW/peripherals/peripherals_minimal.vhd"
@@ -43,6 +74,7 @@ ghdl_timer1() { # ghdl_timer1 <CTC> <expected tick in cycles>
 }
 
 ghdl_timer1_ocr() { # ghdl_timer1_ocr <CTC> <OCR>
+	if [ "$TB_SIM" = questa ]; then questa_timer tb_timer1_ocr -gCTC="$1" -gOCR="$2"; return; fi
 	W="$OUT/ghdl_timer1_ocr"
 	mkdir -p "$W"
 	ghdl -a --workdir="$W" -fsynopsys -fexplicit "$HW/peripherals/peripherals_minimal.vhd"
@@ -53,6 +85,9 @@ ghdl_timer1_ocr() { # ghdl_timer1_ocr <CTC> <OCR>
 }
 
 ghdl_cpu() { # cycles per instruction of the HF-RISC core (tb_cpu_cycles.vhd)
+	if [ "$TB_SIM" = questa ]; then
+		questa_vhdl cpu tb_cpu_cycles "1 ms" "$CPU_SRC" -gHEX="$T/cpu_cycles.hex" | grep -E "^(CPI|PASS|FAIL)" || true; return
+	fi
 	W="$OUT/ghdl_cpu"
 	mkdir -p "$W"
 	for f in bshifter alu reg_bank control int_control datapath cpu; do
@@ -65,6 +100,9 @@ ghdl_cpu() { # cycles per instruction of the HF-RISC core (tb_cpu_cycles.vhd)
 }
 
 ghdl_trace() { # cycle trace of wcet_bodies.hex (tb_cpu_trace.vhd): MARK and DONE lines
+	if [ "$TB_SIM" = questa ]; then
+		questa_vhdl trace tb_cpu_trace "20 ms" "$CPU_SRC" -gHEX="${TRACE_HEX:-$T/wcet_bodies.hex}" | grep -E "^(MARK|DONE|TIMEOUT)" || true; return
+	fi
 	W="$OUT/ghdl_trace"
 	mkdir -p "$W"
 	for f in bshifter alu reg_bank control int_control datapath cpu; do
@@ -79,12 +117,17 @@ ghdl_trace() { # cycle trace of wcet_bodies.hex (tb_cpu_trace.vhd): MARK and DON
 ghdl_cpu_irq() { # interrupt return of _isr and _interrupt_set of crt0.s on the HF-RISC core (tb_cpu_irq.vhd)
 	W="$OUT/ghdl_cpu_irq"
 	mkdir -p "$W"
-	for f in bshifter alu reg_bank control int_control datapath cpu; do
-		ghdl -a --workdir="$W" -fsynopsys -fexplicit "$HW/cpu/core_rv32e/$f.vhd" 2>/dev/null
-	done
-	ghdl -a --workdir="$W" -fsynopsys -fexplicit "$T/tb_cpu_irq.vhd"
-	ghdl -e --workdir="$W" -fsynopsys -fexplicit tb_cpu_irq
+	if [ "$TB_SIM" != questa ]; then
+		for f in bshifter alu reg_bank control int_control datapath cpu; do
+			ghdl -a --workdir="$W" -fsynopsys -fexplicit "$HW/cpu/core_rv32e/$f.vhd" 2>/dev/null
+		done
+		ghdl -a --workdir="$W" -fsynopsys -fexplicit "$T/tb_cpu_irq.vhd"
+		ghdl -e --workdir="$W" -fsynopsys -fexplicit tb_cpu_irq
+	fi
 	irq() { # irq <hex> <mode>
+		if [ "$TB_SIM" = questa ]; then
+			questa_vhdl cpu_irq tb_cpu_irq "20 ms" "$CPU_SRC" -gHEX="$T/$1" -gMODE=$2 -gCOUNT=400 | grep -E "^(PASS|FAIL)" || true; return
+		fi
 		(cd "$W" && ghdl -r --workdir="$W" -fsynopsys -fexplicit tb_cpu_irq -gHEX="$T/$1" -gMODE=$2 \
 			-gCOUNT=400 --stop-time=20ms 2>&1) | grep -E "^(PASS|FAIL)" || true
 	}
@@ -152,11 +195,16 @@ for t in ${*:-tb_ddma_send tb_ddma_recv tb_hermes_local tb_tcd tb_manycore_pe tb
 	tb_timer1)
 		# TB_TIMER1_CTC, TB_TIMER1_EXPECT: TIMER1CTC and the expected tick
 		# (default: hal.c at 500 MHz and F_TICK = 2000, 250000 cycles)
-		ghdl_timer1 "${TB_TIMER1_CTC:-15624}" "${TB_TIMER1_EXPECT:-250000}" ;;
+		ghdl_timer1 "${TB_TIMER1_CTC:-15624}" "${TB_TIMER1_EXPECT:-250000}"
+		# a tick above the 16 * 65536 cycles of a 16-bit counter: 2 ms at 724.328 MHz
+		# (APP-DES of STR2RTS), TIMER1CTC = 90540
+		if [ -z "${TB_TIMER1_CTC:-}" ]; then ghdl_timer1 90540 1448656; fi ;;
 	tb_timer1_ocr)
 		# compare interrupt of TIMER1 at steps 1, 5 and 15 of a tick of 16
 		# steps, and at step 0 (pending from the write of TIMER1OCR)
-		for o in 1 5 15 0; do ghdl_timer1_ocr 15 "$o"; done ;;
+		for o in 1 5 15 0; do ghdl_timer1_ocr 15 "$o"; done
+		# a tick and a step above 16 bits: step 66000 of a tick of 70001 steps
+		ghdl_timer1_ocr 70000 66000 ;;
 	tb_cpu_cycles) ghdl_cpu ;;
 	tb_cpu_trace) ghdl_trace ;;
 	tb_cpu_irq) ghdl_cpu_irq ;;

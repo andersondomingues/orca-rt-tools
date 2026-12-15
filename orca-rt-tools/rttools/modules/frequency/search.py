@@ -13,6 +13,12 @@ from rttools.modules.routing import router
 
 HANDLER_ROUNDS = 64
 
+# Ceiling of the bracket of search_minimum_frequency (Hz): the doubling stops before a candidate
+# above it. A problem without a feasible frequency (for instance an end-to-end deadline at or below
+# n(v_last) T) otherwise doubles the candidate up to max_doublings times, and the candidate
+# instants of AGS, at a fixed step in cycles, grow with the frequency.
+MAX_FREQUENCY = 1e12
+
 
 # Handler windows of Eq. (7) from the link schedule (ablation): when the windows [F(u), a] fail, schedule_at also accepts the
 # candidate when the windows [s, s + o_i] of the schedule pass
@@ -49,7 +55,9 @@ def schedule_windows_fit(instance, noc, mapping, problem, sched):
     for i, p in enumerate(packets):
         starts = [sched[r][i] for r in range(len(links)) if sched[r][i] is not None]
         if not starts:
-            continue
+            # AGS left this packet without a start (it is in the skip list, so the candidate is not
+            # feasible): the windows of an incomplete link schedule accept no candidate
+            return False
         s = min(starts)
         o = max(occ[r][i] for r in range(len(links)) if occ[r][i] is not None)
         a, b = win.get(p["flow"], (s, s + o))
@@ -120,6 +128,8 @@ def schedule_at(app, noc, mapping, appname, frequency, cfg):
             return None
         from rttools.modules.backend.ags import search3
         search3.GUARD = router.release_guard(router.tick_cycles(instance))
+        # the link schedule repeats every hyperperiod and keeps the release order of each flow
+        search3.PERIODIC = search3.RELEASE_ORDER = True
         try:
             problem, result = ags.agsExport(
                 packets,
@@ -134,6 +144,7 @@ def schedule_at(app, noc, mapping, appname, frequency, cfg):
             )
         finally:
             search3.GUARD = None
+            search3.PERIODIC = search3.RELEASE_ORDER = False
         sched, skipped = (None, set()) if result is None else result
         if sched is not None and not release.handlers_fit(instance, mapping) and not (
                 SCHEDULE_WINDOWS and schedule_windows_fit(instance, noc, mapping, problem, sched)):
@@ -204,7 +215,7 @@ def search_minimum_frequency(app, noc, mapping, appname, cfg, on_attempt=None, f
     below `upper` without one. It starts at f0 = cfg["frequency"] with
     lower = 0. While no attempt is feasible, the search doubles the
     candidate (lower = c, c = 2c), at most cfg.get("max_doublings", 32)
-    times. Afterwards each step tries the midpoint c of the interval: a
+    times and never above cfg.get("max_frequency", MAX_FREQUENCY). Afterwards each step tries the midpoint c of the interval: a
     feasible attempt sets upper = c, any other attempt sets lower = c, so a
     feasible frequency is never discarded. The search stops when the
     interval converges and returns the attempt at `upper`.
@@ -252,7 +263,11 @@ def search_minimum_frequency(app, noc, mapping, appname, cfg, on_attempt=None, f
 
     # bracket: find a feasible upper bound
     center = cfg["frequency"]
+    ceiling = cfg.get("max_frequency", MAX_FREQUENCY)
     for _ in range(cfg.get("max_doublings", 32) + 1):
+        if center > ceiling:
+            error("No schedule up to " + str(ceiling) + "Hz; the search stops.")
+            break
         attempt, ok = attempt_at(center)
         if ok:
             best, upper = attempt, center

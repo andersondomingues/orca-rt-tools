@@ -1,0 +1,20 @@
+{
+ "_doc": "static t(v) (rttools.wcet) of the image; the analysis flow takes max(t(v) of the CSV, this t(v)) (rttools/wcet/costs.py, rule max)",
+ "image": {
+  "file": "image.elf",
+  "kind": "elf",
+  "sha256": "eff13719bae292f7c5db58cf64cb08e9d8964d0de8717f010520c2abdb5714bc"
+ },
+ "scheduler_cycles": 1400,
+ "tasks": {
+  "T001": {
+   "t": 8199
+  },
+  "T002": {
+   "t": 186961
+  },
+  "T003": {
+   "t": 8829
+  }
+ }
+}

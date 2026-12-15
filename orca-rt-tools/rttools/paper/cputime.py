@@ -63,8 +63,9 @@ def num(x):
 def kernel_events(log_path, swap, period_cycles):
     """{lane: {"tick": [t], "compare": [t], "packets": [(t_head, t_end)]}} in
     raw units of the log. A TIMER line is a tick when its cycle count has the
-    residue modulo period_cycles of most TIMER lines of the log (the ticks of
-    all PEs share one residue; a compare line falls off it)."""
+    residue modulo period_cycles of most TIMER lines of its PE (a compare line
+    falls off it; the ticks of the PEs of a run share one residue unless the
+    timers start at different cycles, experiments/stress)."""
     timers = []
     acks = {}
     rx = {}
@@ -98,12 +99,13 @@ def kernel_events(log_path, swap, period_cycles):
                     head = heads.pop(0) if heads else t
                     packets.setdefault(dst, []).append((head, t))
     res = {}
-    for _, _, cyc in timers:
-        res[cyc % period_cycles] = res.get(cyc % period_cycles, 0) + 1
-    tick_res = max(res, key=res.get) if res else None
+    for _, pe, cyc in timers:
+        r = res.setdefault(pe, {})
+        r[cyc % period_cycles] = r.get(cyc % period_cycles, 0) + 1
+    tick_res = {pe: max(r, key=r.get) for pe, r in res.items()}
     ev = {}
     for t, pe, cyc in timers:
-        kind = "tick" if cyc % period_cycles == tick_res else "compare"
+        kind = "tick" if cyc % period_cycles == tick_res[pe] else "compare"
         ev.setdefault(pe, {"tick": [], "compare": [], "packets": []})[kind].append(t)
     for pe, lst in packets.items():
         ev.setdefault(pe, {"tick": [], "compare": [], "packets": []})["packets"] = lst
