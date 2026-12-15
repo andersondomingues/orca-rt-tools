@@ -123,7 +123,7 @@ The static cost is above the cost of the CSV only for tasks with small bodies an
 ## Runs at the clock of the image (`run_image_flow.sh`), 18 November 2026
 
 The runs of the tables above with the costs of the CSV ("table clock") are kept as they were made, with
-the kernel before the correction of the queue of a task. They are not the procedure of the paper. The
+the kernel before the change to the queue of a task. They are not the procedure of the paper. The
 procedure is the one of `experiments/tt`: build the image, compute its static t(v) and handler terms
 (`static_costs.py`), take the clock of the flow with t(v) = max(CSV, static), and simulate at that clock
 (`IMAGE_FLOW=1 pilot.sh`, results in `app-<name>/image-flow/`). `run_image_flow.sh <work dir> [<jobs>]`

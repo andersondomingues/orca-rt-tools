@@ -37,7 +37,7 @@
 # after static_costs.py on the image of the first: the clock of the flow with t(v) = max(CSV, static)
 # and the handler terms of that image, rtl/<app dir>/static.json, and the injection table with those
 # costs, the procedure of the runs of experiments/tt; work in <work dir>/<name>_image, results in
-# rtl/<app dir>/image-flow/), RAM_BYTES (power of two: fixes the RAM of each PE instead of the search
+# rtl/<app dir>/image-flow/), RAM_BYTES (power of two: sets the RAM of each PE instead of the search
 # above), STEP=prepare (stop after the generation: no toolchain needed) or STEP=build (stop after the
 # build and the heap check: no simulation).
 set -euo pipefail

@@ -55,7 +55,7 @@ end-to-end deadline D of every task set to each value from n(v_last) T to
 ablation.deadline_sweep, with the attempts of the search). A search without
 a feasible frequency reports the attempts and the highest frequency tried.
 The sweep limits the doublings of the first frequency (`max_doublings` of
-the config, 8: 500 MHz to 128 GHz): AGS lists the candidate instants of a
+the config, 8: up to 256 times the first frequency): AGS lists the candidate instants of a
 packet at a fixed step in cycles (search3.candidates), so the memory of an
 attempt grows with the frequency, about 5 GB at 5.2e14 Hz for application E,
 and the 32 doublings of the default (2.1e18 Hz) do not fit in memory.

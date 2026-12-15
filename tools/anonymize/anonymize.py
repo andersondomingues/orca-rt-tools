@@ -150,7 +150,7 @@ CORRECTION_PATTERNS = [r"\bfix(es|ing)?\b", r"\bthe fix", r"\bfixed (rtl|version
                        r"\bregression\b", r"\bno longer\b", r"\bprevious (version|code|search|expression)\b",
                        r"\bformer\b"]
 # third-party and legacy files whose own comments stay (not part of the analysis flow)
-CORRECTION_SKIP = ["LICENSE", "**/LICENSE", "**/modelsim.ini", "pkt-sim/software/hfrisc-software/**",
+CORRECTION_SKIP = ["LICENSE", "**/LICENSE", "**/LICENSE-*.txt", "**/modelsim.ini", "pkt-sim/software/hfrisc-software/**",
                    "pkt-sim/software/ucx-os/arch/common/stm32/**", "**/fixed.h", "**/test_fixed.c",
                    "orca-rt-tools/rttools/modules/__rt_tools_old/**", "orca-rt-tools/rttools/porca/**"]
 
