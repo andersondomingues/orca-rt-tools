@@ -24,11 +24,13 @@ def inputs(tmp_path):
     return tmp_path, ["SAMPLE_GRAPH.csv", "SAMPLE_GRAPH-ONTO-hermes2x2.map", "hermes-2x2.gml"]
 
 
+# Values other than the defaults (2000 and 500) that keep the search short:
+# a pruning factor of 1 makes the search of the sample graph run for minutes.
 @pytest.mark.parametrize("extra", [
     ["1000000"],
-    ["1000000", "1"],
-    ["1000000", "1", "2000"],
-    ["1000000", "1", "2000", "False"],
+    ["1000000", "1000"],
+    ["1000000", "1000", "100"],
+    ["1000000", "1000", "100", "False"],
 ])
 def test_optional_args_do_not_raise(inputs, extra):
     cwd, files = inputs
